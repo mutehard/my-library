@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mBml04ct0LqcwFavVJc5m+UsUJT7DylF3rIjHSAPLR4='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2KT4tOj6ajzm6iBJbhWccBwpqgjSjnvdlkQGJqBge4w='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v1.0</title>
+<title>My Library v1.2</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -51,7 +51,8 @@ input, select, textarea { font-size: 17px; }
 svg { flex: none; }
 
 
-#app { position: fixed; inset: 0; display: flex; flex-direction: column; }
+
+#app { position: fixed; top: 0; left: 0; right: 0; height: var(--hauteur, 100%); display: flex; flex-direction: column; }
 .tete { background: var(--head); color: var(--headink); padding-top: var(--sat); position: relative; flex: none; z-index: 2; }
 .tete::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-top: 1px solid var(--gold); border-bottom: 2px solid var(--gold); pointer-events: none; }
 .etageres { height: 80px; overflow: hidden; }
@@ -63,8 +64,8 @@ svg { flex: none; }
 .ic { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; border-radius: 12px; color: var(--goldtext); padding: 0; }
 .ic:active { background: rgba(255, 255, 255, .08); }
 #vue { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px max(16px, var(--sar)) 24px max(16px, var(--sal)); }
-.tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--tabbg); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + var(--sab)); }
-.tabs button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12.5px; color: var(--tabink); min-height: 50px; padding: 4px 0; }
+.tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--tabbg); border-top: 1px solid var(--line); padding: 4px 6px max(6px, calc(var(--sab) - 12px)); }
+.tabs button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12.5px; color: var(--tabink); min-height: 48px; padding: 3px 0; }
 .tabs button.on { color: var(--tabon); font-weight: 700; }
 .tabs svg { width: 26px; height: 26px; }
 
@@ -141,7 +142,7 @@ button.puce { min-height: 44px; }
 .cov.cf { width: 124px; font-size: 14px; padding: 10px; }
 
 
-#sheets .sheet { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: var(--bg); }
+#sheets .sheet { position: fixed; top: 0; left: 0; right: 0; height: var(--hauteur, 100%); z-index: 10; display: flex; flex-direction: column; background: var(--bg); }
 .sheet.entre { animation: entre .22s ease-out; }
 @keyframes entre { from { transform: translateX(28%); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sheet.entre { animation: none; } }
@@ -217,7 +218,7 @@ label.champ:first-child { margin-top: 0; }
 
 .bienvenue { min-height: 100%; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
 .bienvenue h2 { font: 400 32px/1.1 var(--fT); margin: 0; text-align: center; }
-.gate { position: fixed; inset: 0; z-index: 50; background: var(--head); color: var(--headink); padding: calc(var(--sat) + 28px) 24px calc(var(--sab) + 28px); overflow-y: auto; }
+.gate { position: fixed; top: 0; left: 0; right: 0; height: var(--hauteur, 100%); z-index: 50; background: var(--head); color: var(--headink); padding: calc(var(--sat) + 28px) 24px calc(var(--sab) + 28px); overflow-y: auto; }
 .gate h1 { font: 400 32px/1.1 var(--fT); color: var(--goldtext); margin: 16px 0 12px; }
 .gate ol { padding-left: 22px; }
 .gate li { margin-bottom: 10px; }
@@ -226,8 +227,8 @@ label.champ:first-child { margin-top: 0; }
 .gate .doux { color: #C8D2C9; }
 
 
-.toast { position: fixed; left: 50%; bottom: calc(96px + var(--sab)); transform: translateX(-50%); z-index: 60; background: #0E241D; color: #F3EBDD; border: 1px solid #9C8049; padding: 12px 16px; border-radius: 12px; font-size: 15.5px; max-width: min(92vw, 420px); text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
-.attente { position: fixed; inset: 0; z-index: 55; background: var(--voile); display: grid; place-items: center; }
+.toast { position: fixed; left: 50%; top: calc(var(--hauteur, 100vh) - 84px - var(--sab)); transform: translate(-50%, -100%); z-index: 60; background: #0E241D; color: #F3EBDD; border: 1px solid #9C8049; padding: 12px 16px; border-radius: 12px; font-size: 15.5px; max-width: min(92vw, 420px); text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+.attente { position: fixed; top: 0; left: 0; right: 0; height: var(--hauteur, 100%); z-index: 55; background: var(--voile); display: grid; place-items: center; }
 .attente div { background: var(--paper); color: var(--ink); border-radius: 14px; padding: 18px 22px; display: flex; gap: 12px; align-items: center; max-width: 86vw; }
 .roue { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accentink); animation: tourne 1s linear infinite; flex: none; }
 @keyframes tourne { to { transform: rotate(360deg); } }
@@ -258,11 +259,14 @@ label.champ:first-child { margin-top: 0; }
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '1.0';
+const VERSION = '1.2';
 /* Quoi de neuf : pour chaque version qui change quelque chose pour l'utilisatrice, une note en
    mots simples (vouvoiement). Ajouter la nouvelle note EN TÊTE à chaque livraison. Rien pour la
    v1.0 : c'est la première installation. */
-const NOUVEAUTES = [];
+const NOUVEAUTES = [
+  { v: '1.2', titre: 'Les livres français mieux trouvés', texte: 'Quand Google ne répond pas, l’appli interroge maintenant le catalogue de la Bibliothèque nationale de France, qui connaît presque tous les livres publiés en France, même anciens. Ces fiches n’ont pas de couverture : vous pouvez la photographier depuis la fiche du livre.' },
+  { v: '1.2', titre: 'La barre du bas à sa place', texte: 'Les onglets Accueil, Bibliothèque et Envies sont collés au bas de l’écran, et la barre est plus fine.' }
+];
 const KEY = 'my-library.v1';
 let DB = null;
 
@@ -523,16 +527,17 @@ document.addEventListener('load', ev => {
 /* =========================================================================
    3. Sources en ligne (cahier 5.2)
    =========================================================================
-   Seuls des ISBN, des titres et des noms d'auteurs partent vers Google Books et Open Library :
+   Seuls des ISBN, des titres et des noms d'auteurs partent vers Google Books, Open Library et la BnF :
    jamais un nom de personne du carnet, une note ni un avis. Une requête à la fois, au moins
    300 ms d'écart, 10 s d'attente au plus. Aucune clé d'API. */
 const GOOGLE_BOOKS = 'https://www.googleapis.com/books/v1/volumes';
 const OL_LIVRES = 'https://openlibrary.org/api/books';
 const OL_RECHERCHE = 'https://openlibrary.org/search.json';
+const BNF_SRU = 'https://catalogue.bnf.fr/api/SRU';
 let dernierAppel = 0, chaineAppels = Promise.resolve();
 function erreurReseau(type) { const e = new Error(type); e.reseau = type; return e; }
-function appelJson(url) {
-  if (![GOOGLE_BOOKS, OL_LIVRES, OL_RECHERCHE].some(b => url.indexOf(b + '?') === 0)) return Promise.reject(erreurReseau('adresse'));
+function appelSource(url, format) {
+  if (![GOOGLE_BOOKS, OL_LIVRES, OL_RECHERCHE, BNF_SRU].some(b => url.indexOf(b + '?') === 0)) return Promise.reject(erreurReseau('adresse'));
   const p = chaineAppels.then(async () => {
     const reste = dernierAppel + 300 - Date.now();
     if (reste > 0) await pause(reste);
@@ -542,7 +547,7 @@ function appelJson(url) {
       const r = await fetch(url, { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
       if (r.status === 429 || r.status === 403) throw erreurReseau('quota');
       if (!r.ok) throw erreurReseau(r.status === 404 ? 'introuvable' : 'reseau');
-      return await r.json();
+      return format === 'texte' ? await r.text() : await r.json();
     } catch (e) {
       if (e && e.reseau) throw e;
       throw erreurReseau(e && e.name === 'AbortError' ? 'delai' : 'reseau');
@@ -551,8 +556,11 @@ function appelJson(url) {
   chaineAppels = p.catch(() => {});
   return p;
 }
-/* Par ISBN : Google Books, puis Open Library si rien. null = introuvable ; une erreur réseau
-   (pas de réseau, quota, délai) est levée pour que l'appelant mette l'ISBN « à compléter ». */
+function appelJson(url) { return appelSource(url, 'json'); }
+function appelTexte(url) { return appelSource(url, 'texte'); }
+function urlBnf(requete, nombre) {
+  return BNF_SRU + '?version=1.2&operation=searchRetrieve&query=' + encodeURIComponent(requete) + '&recordSchema=dublincore&maximumRecords=' + nombre;
+}
 /* Google Books sans clé a un quota anonyme partagé : constaté épuisé (429) dès le premier essai
    du lot 1. Quand Google refuse ou se tait, on passe à Open Library, et Google est laissé de côté
    10 minutes pour ne pas gaspiller une requête par livre pendant une rafale. */
@@ -567,32 +575,46 @@ async function essayerGoogle(url) {
     return { erreur: e };
   }
 }
-/* Par ISBN : Google Books d'abord (genres, résumés), Open Library ensuite. Une erreur n'est
-   remontée que si les DEUX sources ont échoué ; « introuvable » (null) seulement si les deux
-   ont répondu sans livre. */
+/* Par ISBN : Google Books d'abord (genres, résumés), puis la BnF et Open Library, la BnF en premier
+   pour un ISBN de l'espace francophone (978-2, 979-10). null = aucune source n'a le livre ; une
+   erreur (pas de réseau, délai) n'est levée que si aucune source n'a pu répondre, pour que
+   l'appelant mette l'ISBN « à compléter ». Le quota de Google seul ne compte pas comme une erreur. */
 async function chercherParIsbn(isbn13) {
+  const erreurs = [];
   const g = await essayerGoogle(GOOGLE_BOOKS + '?q=isbn:' + encodeURIComponent(isbn13));
+  if (g.erreur) erreurs.push(g.erreur);
   const f = g.json ? ficheDepuisGoogle(g.json, isbn13, DB.reglages.genres) : null;
   if (f) return f;
-  let o = null;
-  try { o = await appelJson(OL_LIVRES + '?bibkeys=ISBN:' + encodeURIComponent(isbn13) + '&format=json&jscmd=data'); }
-  catch (e) { if (e.reseau !== 'introuvable') throw (g.erreur && g.erreur.reseau === 'reseau' ? g.erreur : e); }
-  const fo = ficheDepuisOpenLibrary(o, isbn13);
-  if (fo) return fo;
-  if (g.erreur && g.erreur.reseau !== 'quota') throw g.erreur;
+  const bnf = async () => ficheDepuisBnf(await appelTexte(urlBnf(requeteBnfIsbn(isbn13), 1)), isbn13);
+  const ol = async () => ficheDepuisOpenLibrary(await appelJson(OL_LIVRES + '?bibkeys=ISBN:' + encodeURIComponent(isbn13) + '&format=json&jscmd=data'), isbn13);
+  for (const source of estIsbnFrancophone(isbn13) ? [bnf, ol] : [ol, bnf]) {
+    try { const r = await source(); if (r) return r; }
+    catch (e) { if (e.reseau !== 'introuvable') erreurs.push(e); }
+  }
+  const grave = erreurs.find(e => e.reseau !== 'quota');
+  if (grave) throw grave;
   return null;
 }
-/* Par titre et auteur : 20 résultats au plus de Google Books, Open Library si aucun. */
+/* Par titre et auteur : 20 résultats au plus de Google Books ; sinon la BnF (livres français,
+   y compris d'avant l'ISBN) puis Open Library, mis bout à bout. */
 async function chercherParTexte(titre, auteur) {
   const q = requeteGoogleTexte(titre, auteur);
   const g = await essayerGoogle(GOOGLE_BOOKS + '?q=' + encodeURIComponent(q) + '&maxResults=20&printType=books');
   const r = g.json ? resultatsGoogle(g.json, DB.reglages.genres) : [];
   if (r.length) return r;
+  let bnf = [], ol = [], erreur = null;
+  const qb = requeteBnfTexte(titre, auteur);
+  if (qb) {
+    try { bnf = resultatsBnf(await appelTexte(urlBnf(qb, 12))); }
+    catch (e) { if (e.reseau !== 'introuvable') erreur = e; }
+  }
   const p = [];
   if (nettoyerEspaces(titre)) p.push('title=' + encodeURIComponent(nettoyerEspaces(titre)));
   if (nettoyerEspaces(auteur)) p.push('author=' + encodeURIComponent(nettoyerEspaces(auteur)));
-  const o = await appelJson(OL_RECHERCHE + '?' + p.join('&') + '&limit=20&fields=title,author_name,first_publish_year,publisher,isbn,cover_i,number_of_pages_median');
-  return resultatsOpenLibrary(o);
+  try { ol = resultatsOpenLibrary(await appelJson(OL_RECHERCHE + '?' + p.join('&') + '&limit=12&fields=title,author_name,first_publish_year,publisher,isbn,cover_i,number_of_pages_median')); }
+  catch (e) { if (e.reseau !== 'introuvable') erreur = erreur || e; }
+  if (!bnf.length && !ol.length && erreur) throw erreur;
+  return bnf.concat(ol).slice(0, 24);
 }
 function messageReseau(e) {
   const t = e && e.reseau;
@@ -1171,6 +1193,96 @@ function ficheDepuisOpenLibrary(json, isbn13) {
   f.source = 'openlibrary';
   return f;
 }
+/* ---- Catalogue général de la BnF (SRU, notices Dublin Core) ----
+   Tout livre publié en France y est déposé (dépôt légal) : c'est la source sûre des livres
+   français, récents ou anciens, qu'Open Library connaît mal (constaté : 9782330206116, Actes Sud
+   2025). Ni couverture ni résumé. Le XML est lu ici comme du texte, sans DOMParser, pour que le
+   bloc reste pur et testable sur des réponses enregistrées. */
+const LANGUES_MARC = { fre: 'fr', eng: 'en', ger: 'de', spa: 'es', ita: 'it', por: 'pt', dut: 'nl', gle: 'ga', gla: 'gd',
+  wel: 'cy', bre: 'br', lat: 'la', gre: 'el', grc: 'el', rus: 'ru', jpn: 'ja', chi: 'zh', ara: 'ar', swe: 'sv', dan: 'da',
+  nor: 'no', fin: 'fi', pol: 'pl', cat: 'ca', oci: 'oc', baq: 'eu', heb: 'he' };
+function texteXml(s) {
+  const car = n => (n > 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : '');
+  return String(s || '').replace(/&#x([0-9a-f]+);/gi, (m, h) => car(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => car(+d))
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+}
+/* Une notice par <srw:record> : { title: [...], creator: [...], ... } (champs dc répétables). */
+function noticesDublinCore(xml) {
+  return String(xml || '').split('<srw:record>').slice(1).map(b => {
+    const d = {}, re = /<dc:([a-z]+)(?:\s[^>]*)?>([\s\S]*?)<\/dc:\1>/g;
+    let m;
+    while ((m = re.exec(b))) (d[m[1]] = d[m[1]] || []).push(nettoyerEspaces(texteXml(m[2])));
+    return d;
+  });
+}
+/* « Arikawa, Hiro (1972-....). Auteur du texte » → { nom: 'Hiro Arikawa', role: 'Auteur du texte' }.
+   La BnF écrit « Nom, Prénom particule » : « Du Maurier, Daphne », « La Fontaine, Jean de ». Le rôle
+   est le dernier segment après « . » s'il contient une minuscule (pas les initiales « P. D. »). */
+function personneBnf(s) {
+  let t = nettoyerEspaces(s), role = '';
+  const i = t.lastIndexOf('. ');
+  if (i > 0) {
+    const q = t.slice(i + 2);
+    if (q.length > 3 && /[a-zà-ÿ]/.test(q) && q.indexOf(',') < 0 && q.indexOf('(') < 0) { role = q; t = t.slice(0, i); }
+  }
+  t = nettoyerEspaces(t.replace(/\([^)]*\)/g, ''));
+  const v = t.indexOf(', ');
+  return { nom: v > 0 ? nettoyerEspaces(t.slice(v + 2) + ' ' + t.slice(0, v)) : t, role: role };
+}
+/* « Titre : sous-titre / mentions de responsabilité » ; quelques notices anciennes écrivent
+   « Titre , by Auteur [édition] ». */
+function titreBnf(s) {
+  let t = nettoyerEspaces(s);
+  const sl = t.indexOf(' / ');
+  if (sl > 0) t = t.slice(0, sl);
+  t = nettoyerEspaces(t.replace(/\s*\[[^\]]*\]\s*$/, '').replace(/\s+,\s*by\s.*$/i, ''));
+  const dp = t.indexOf(' : ');
+  if (dp <= 0) return { titre: t, sousTitre: '' };
+  return { titre: t.slice(0, dp), sousTitre: nettoyerEspaces(t.slice(dp + 3).split(' ; ')[0]) };
+}
+function ficheDepuisNoticeBnf(d, isbn13) {
+  if (!d || !(d.title || [])[0]) return null;
+  const t = titreBnf(d.title[0]);
+  if (!t.titre) return null;
+  const f = ficheVide();
+  f.titre = t.titre; f.sousTitre = t.sousTitre;
+  const gens = (d.creator || []).map(personneBnf).filter(p => p.nom);
+  const auteurs = gens.filter(p => !p.role || /auteur|autrice/i.test(p.role));
+  f.auteurs = (auteurs.length ? auteurs : gens).map(p => p.nom).slice(0, 6);
+  f.editeur = nettoyerEspaces(String((d.publisher || [])[0] || '').replace(/\([^)]*\)/g, ''));
+  f.annee = anneeDe((d.date || [])[0]);
+  const pg = /(\d+)\s*(?:p\.|pages)/.exec((d.format || []).join(' '));
+  f.pages = pg ? entierOuNull(pg[1]) : null;
+  const col = (d.description || []).find(x => /^Collection\s*:/i.test(x));
+  if (col) f.collection = nettoyerEspaces(col.replace(/^Collection\s*:\s*/i, '').split(' ; ')[0]);
+  const lg = String((d.language || [])[0] || '').toLowerCase();
+  f.langue = lg ? langueEnClair(LANGUES_MARC[lg] || lg) : '';
+  let i13 = isbn13 && isbn13Valide(isbn13) ? isbn13 : '';
+  for (const x of i13 ? [] : (d.identifier || [])) {
+    const m = /^ISBN\s+([0-9Xx-]+)/.exec(x), a = m ? analyserIsbn(m[1]) : null;
+    if (a && a.ok) { i13 = a.isbn13; break; }
+  }
+  f.isbn13 = i13; f.isbn10 = i13 ? isbn13Vers10(i13) : '';
+  f.couverture = i13 ? { source: 'openlibrary', url: urlCouvertureOL(i13), photoId: '' } : { source: '', url: '', photoId: '' };
+  f.source = 'bnf';
+  return f;
+}
+function ficheDepuisBnf(xml, isbn13) { return ficheDepuisNoticeBnf(noticesDublinCore(xml)[0], isbn13); }
+function resultatsBnf(xml) { return noticesDublinCore(xml).map(d => ficheDepuisNoticeBnf(d, '')).filter(Boolean).slice(0, 20); }
+/* Les livres anciens ne sont catalogués que sous leur ISBN à 10 chiffres : on demande les deux. */
+function requeteBnfIsbn(isbn13) {
+  const i10 = isbn13Vers10(isbn13);
+  return 'bib.isbn adj "' + isbn13 + '"' + (i10 ? ' or bib.isbn adj "' + i10 + '"' : '');
+}
+function requeteBnfTexte(titre, auteur) {
+  const net = x => nettoyerEspaces(String(x || '').replace(/["\\]/g, ' '));
+  const c = [];
+  if (net(titre)) c.push('bib.title all "' + net(titre) + '"');
+  if (net(auteur)) c.push('bib.author all "' + net(auteur) + '"');
+  return c.length ? c.join(' and ') + ' and bib.doctype any "a"' : '';
+}
+/* Préfixes de l'espace francophone (978-2, 979-10) : la BnF passe avant Open Library. */
+function estIsbnFrancophone(isbn13) { return /^(9782|97910)/.test(String(isbn13 || '')); }
 function resultatsOpenLibrary(json) {
   return ((json && json.docs) || []).filter(d => d && d.title).slice(0, 20).map(d => {
     const f = ficheVide();
@@ -1223,7 +1335,7 @@ function livreAssaini(x, genres) {
     etiquettes: dedoublonnerEtiquettes((Array.isArray(x.etiquettes) ? x.etiquettes : []).map(e => txt(e, 60))),
     resume: couperResume(x.resume),
     couverture: { source: src, url: src === 'photo' ? '' : urlImage(cv.url), photoId: src === 'photo' && typeof cv.photoId === 'string' ? cv.photoId.slice(0, 64) : '' },
-    source: ['google', 'openlibrary', 'import', 'manuel'].indexOf(x.source) >= 0 ? x.source : 'manuel',
+    source: ['google', 'openlibrary', 'bnf', 'import', 'manuel'].indexOf(x.source) >= 0 ? x.source : 'manuel',
     editionApprochee: !!x.editionApprochee,
     exemplaire: Math.max(1, entierOuNull(x.exemplaire) || 1),
     note: String(x.note == null ? '' : x.note).slice(0, 2000),
@@ -1724,7 +1836,7 @@ FEUILLES.resultat = {
         '<button class="btn s" data-act="deCote" data-v="envie">Mettre de côté pour les envies</button></div>';
     }
     if (!e.fiche) {
-      return '<div class="carte situation">' + ico('alerte', 20) + '<span>Livre introuvable dans Google Books et Open Library.</span></div>' +
+      return '<div class="carte situation">' + ico('alerte', 20) + '<span>Livre introuvable dans Google Books, Open Library et le catalogue de la BnF.</span></div>' +
         '<p class="doux">ISBN ' + esc(e.isbn13) + '. Cherchez-le par son titre, ou saisissez sa fiche à la main.</p>' +
         '<div class="pile"><button class="btn p" data-act="rechercheTexte">Chercher par titre ou auteur</button>' +
         '<button class="btn s" data-act="manuel" data-isbn="' + esc(e.isbn13) + '">Saisir à la main</button></div>';
@@ -2804,6 +2916,21 @@ try {
    (cahier 5.12, première couche). */
 const EST_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const INSTALLEE = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+/* Vraie hauteur de l'écran pour une appli installée sur iPhone (voir le CSS de #app). iOS donne
+   screen.width et screen.height en portrait quelle que soit l'orientation. Dans Safari, la barre
+   d'outils prend sa place : on garde la fenêtre annoncée. */
+function poserHauteur() {
+  let h = window.innerHeight;
+  if (EST_IOS && INSTALLEE && screen.width && screen.height) {
+    const paysage = window.innerWidth > window.innerHeight;
+    const ecran = paysage ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+    if (ecran > h && ecran - h < 120) h = ecran;
+  }
+  document.documentElement.style.setProperty('--hauteur', h + 'px');
+}
+poserHauteur();
+window.addEventListener('resize', poserHauteur);
+window.addEventListener('orientationchange', () => setTimeout(poserHauteur, 300));
 if (EST_IOS && !INSTALLEE) {
   const g = $('#gate');
   g.innerHTML = '<div class="lg">' + iconeSvg() + '</div><h1>Installez My Library</h1>' +
