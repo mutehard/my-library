@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2KT4tOj6ajzm6iBJbhWccBwpqgjSjnvdlkQGJqBge4w='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9OnCxirfMtRNdlvh0Rn+AcE3mb/hSNWO6AvJypfGx4Q='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v1.2</title>
+<title>My Library v1.3</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,7 +26,7 @@
   --fT: "Libre Caslon Display", Baskerville, "Iowan Old Style", Georgia, serif;
   --fB: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --fI: "Libre Caslon Text", Baskerville, "Iowan Old Style", Georgia, serif;
-  --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
+  --sat: env(safe-area-inset-top, 0px); --sab: max(0px, calc(env(safe-area-inset-bottom, 0px) - var(--trou, 0px)));
   --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px);
   color-scheme: light dark;
 }
@@ -64,7 +64,8 @@ svg { flex: none; }
 .ic { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; border-radius: 12px; color: var(--goldtext); padding: 0; }
 .ic:active { background: rgba(255, 255, 255, .08); }
 #vue { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px max(16px, var(--sar)) 24px max(16px, var(--sal)); }
-.tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--tabbg); border-top: 1px solid var(--line); padding: 4px 6px max(6px, calc(var(--sab) - 12px)); }
+
+.tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); background: none; padding: 2px 6px max(4px, calc(var(--sab) - 12px)); }
 .tabs button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12.5px; color: var(--tabink); min-height: 48px; padding: 3px 0; }
 .tabs button.on { color: var(--tabon); font-weight: 700; }
 .tabs svg { width: 26px; height: 26px; }
@@ -259,11 +260,12 @@ label.champ:first-child { margin-top: 0; }
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '1.2';
+const VERSION = '1.3';
 /* Quoi de neuf : pour chaque version qui change quelque chose pour l'utilisatrice, une note en
    mots simples (vouvoiement). Ajouter la nouvelle note EN TÊTE à chaque livraison. Rien pour la
    v1.0 : c'est la première installation. */
 const NOUVEAUTES = [
+  { v: '1.3', titre: 'Une barre du bas plus légère', texte: 'Les onglets Accueil, Bibliothèque et Envies n’ont plus de fond : seuls les boutons restent, en bas de l’écran.' },
   { v: '1.2', titre: 'Les livres français mieux trouvés', texte: 'Quand Google ne répond pas, l’appli interroge maintenant le catalogue de la Bibliothèque nationale de France, qui connaît presque tous les livres publiés en France, même anciens. Ces fiches n’ont pas de couverture : vous pouvez la photographier depuis la fiche du livre.' },
   { v: '1.2', titre: 'La barre du bas à sa place', texte: 'Les onglets Accueil, Bibliothèque et Envies sont collés au bas de l’écran, et la barre est plus fine.' }
 ];
@@ -2916,17 +2918,19 @@ try {
    (cahier 5.12, première couche). */
 const EST_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const INSTALLEE = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-/* Vraie hauteur de l'écran pour une appli installée sur iPhone (voir le CSS de #app). iOS donne
+/* Hauteur de la fenêtre et bande morte du bas pour une appli installée sur iPhone (voir le CSS de #app). iOS donne
    screen.width et screen.height en portrait quelle que soit l'orientation. Dans Safari, la barre
    d'outils prend sa place : on garde la fenêtre annoncée. */
 function poserHauteur() {
-  let h = window.innerHeight;
+  const h = window.innerHeight;
+  let trou = 0;
   if (EST_IOS && INSTALLEE && screen.width && screen.height) {
     const paysage = window.innerWidth > window.innerHeight;
     const ecran = paysage ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
-    if (ecran > h && ecran - h < 120) h = ecran;
+    if (ecran > h && ecran - h < 120) trou = ecran - h;
   }
   document.documentElement.style.setProperty('--hauteur', h + 'px');
+  document.documentElement.style.setProperty('--trou', trou + 'px');
 }
 poserHauteur();
 window.addEventListener('resize', poserHauteur);
