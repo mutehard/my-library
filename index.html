@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RELpm2F6ONTl2Rje6E6gvENeV1/4nfxJ3x1jjD8OLNc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P760YIT/taT6kic2X/t5dIjOkHrIxxt/SpSw3OCWmQQ='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v3.5</title>
+<title>My Library v3.6</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -352,11 +352,12 @@ button.chiffres:focus-visible { outline: 2px solid var(--accentink); outline-off
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '3.5';
+const VERSION = '3.6';
 /* Quoi de neuf : une note en mots simples (vouvoiement), EN TÊTE, pour chaque version qui
    apporte à l'utilisatrice quelque chose à découvrir ou une nouvelle façon de faire. Rien pour
    une correction discrète ni une retouche d'illustration (v3.2 à v3.4), rien pour la v1.0. */
 const NOUVEAUTES = [
+  { v: '3.6', titre: 'Scannez vos livres pour préciser leur édition', texte: 'Les livres de votre inventaire portent une édition approchée. Scannez un de vos livres : l’appli le reconnaît et propose « C’est mon exemplaire ». La fiche prend alors le bon éditeur, la bonne année et la bonne couverture, puis « Scanner le suivant » permet d’enchaîner.' },
   { v: '3.5', titre: 'Le scan vous dit si vous l’avez déjà', texte: 'Scannez un livre, en librairie comme chez vous : un bandeau dit tout de suite si vous l’avez déjà, dans une autre édition, s’il est sur vos envies ou s’il complète une de vos séries. Rien n’est ajouté sans votre accord, et « Scanner le suivant » permet d’enchaîner.' },
   { v: '3.1', titre: 'De vraies illustrations', texte: 'Des étagères de vieux livres en haut de l’accueil, une nouvelle icône, et le chat endormi qui vous attend dans les écrans encore vides.' },
   { v: '3.0', titre: 'Suivez vos lectures', texte: 'Sur la fiche d’un livre, touchez « À lire », « En cours » ou « Lu ». Quand il est lu, donnez-lui des étoiles et écrivez votre avis. Les livres en cours vous attendent en haut de l’accueil.' },
@@ -2261,15 +2262,21 @@ function bandeTomes(se, n) {
   let h = ''; for (let i = 1; i <= max; i++) h += '<i class="' + (i === n ? 'ici' : eus[i] ? 'eu' : '') + '">' + i + '</i>';
   return '<div class="tomes" aria-hidden="true">' + h + '</div>';
 }
-function bandeauConnu(ls) {
+function bandeauConnu(ls, e) {
   const lignes = ls.map(l => [situationCourte(l), lectureCourte(l)].filter(Boolean).join(' · ') + (ls.length > 1 ? ' (exemplaire ' + (+l.exemplaire || 1) + ')' : ''));
+  if (e && e.precisee) lignes.push('Édition précisée d’après votre exemplaire');
+  else if (e && e.confirmee) lignes.push('Édition confirmée par le scan');
   if (ls.some(l => l.statut === 'bibliotheque')) return bandeau('fort', 'ok', 'Vous l’avez déjà', lignes);
   const v = ls.find(l => l.statut === 'envie');
   if (v) return bandeau('doux', 'envies', 'Il est sur vos envies', [v.ajouteLe ? 'Ajouté à votre liste le ' + dateEnClair(v.ajouteLe) : '']);
   if (ls.some(l => l.statut === 'emprunte')) return bandeau('neutre', 'livre', 'Vous l’avez emprunté', lignes);
   return bandeau('neutre', 'alerte', 'Vous ne l’avez plus', lignes);
 }
+/* Une édition approchée (inventaire par photos, import) n'est qu'une édition plausible : le livre
+   scanné est sans doute l'exemplaire lui-même, pas une autre édition. */
+function approchee(v) { return (v.type === 'edition' || v.type === 'tomeEu') && !!v.livre.editionApprochee; }
 function bandeauTrouve(v) {
+  if (approchee(v)) return bandeau('fort', 'ok', 'Vous l’avez déjà', ['Sa fiche porte une édition approchée : si c’est votre exemplaire, précisez-la.'], miniLivre(v.livre, situationCourte(v.livre)));
   if (v.type === 'edition') return bandeau('fort', 'alerte', 'Vous l’avez dans une autre édition', [], miniLivre(v.livre, situationCourte(v.livre)));
   if (v.type === 'envie') return bandeau('doux', 'envies', 'Il est sur vos envies', ['Dans une autre édition'], miniLivre(v.livre, v.livre.ajouteLe ? 'Ajouté le ' + dateEnClair(v.livre.ajouteLe) : 'Sur votre liste d’envies'));
   if (v.type === 'tomeEu') return bandeau('fort', 'alerte', 'Vous avez déjà le tome ' + v.tome, [v.serie.nom + ', dans une autre édition'], miniLivre(v.livre, situationCourte(v.livre)));
@@ -2289,7 +2296,7 @@ FEUILLES.resultat = {
          maison se prête ; un livre qu'on n'a pas (envie ou archivé) peut nous être prêté. */
       const libre = ls.find(l => l.statut === 'bibliotheque' && !ligneOuverte(l.id, DB.prets));
       const empruntable = !ls.some(l => l.statut === 'bibliotheque' || ligneOuverte(l.id, DB.prets));
-      return bandeauConnu(ls) +
+      return bandeauConnu(ls, e) +
         '<div class="fiche-hd">' + couv(l0, 'cf') + '<div><h2>' + esc(l0.titre) + '</h2><p><b>' + esc(auteursCourts(l0)) + '</b>' +
         ([l0.editeur, l0.annee].filter(Boolean).length ? '<br>' + esc([l0.editeur, l0.annee].filter(Boolean).join(' · ')) : '') + '</p></div></div>' +
         '<div class="pile" style="margin-top:18px">' +
@@ -2332,6 +2339,8 @@ FEUILLES.resultat = {
     if (e.fiche && e.destination === 'emprunte') return '<button class="btn p" data-act="ajouterFiche" data-v="emprunte">Ajouter à l’emprunt</button>';
     if (!e.fiche || (e.existants && e.existants.length)) return suivant;
     const dest = e.destination === 'envie' ? 'envie' : 'bibliotheque', v = e.verdict || {};
+    if (approchee(v)) return '<button class="btn p" data-act="monExemplaire" data-id="' + esc(v.livre.id) + '">C’est mon exemplaire</button>' +
+      '<button class="btn s" data-act="ajouterFiche" data-v="' + dest + '">Ajouter quand même cette édition</button>' + suivant;
     if (v.type === 'edition' || v.type === 'tomeEu') return '<button class="btn s" data-act="ajouterFiche" data-v="' + dest + '">Ajouter quand même cette édition</button>' + suivant;
     if (v.type === 'envie') return '<button class="btn p" data-act="acheteEdition" data-id="' + esc(v.livre.id) + '">Je l’ai acheté</button>' + suivant;
     return '<button class="btn p" data-act="ajouterFiche" data-v="' + dest + '">' + (dest === 'envie' ? 'Ajouter aux envies' : 'Ajouter à la bibliothèque') + '</button>' +
@@ -3166,6 +3175,12 @@ function livreScannePourPret(s, isbn13) {
 function traiterIsbn(isbn13, destination, depuisScan) {
   const existants = destination === 'emprunte' ? [] : livresDeIsbn(DB.livres, isbn13).map(l => l.id);
   const s = ouvrir('resultat', { isbn13: isbn13, existants: existants, destination: destination || 'bibliotheque', chargement: !existants.length, depuisScan: !!depuisScan });
+  /* Même ISBN qu'une édition approchée : c'était la bonne, le scan le confirme. */
+  const aConfirmer = existants.map(livreDe).filter(l => l && l.editionApprochee);
+  if (aConfirmer.length) {
+    aConfirmer.forEach(l => { l.editionApprochee = false; l.modifieLe = maintenant(); });
+    if (save(true)) { s.etat.confirmee = true; redessiner(s); rendreVues(); }
+  }
   if (!existants.length) lancerRechercheIsbn(s);
 }
 async function lancerRechercheIsbn(s) {
@@ -3207,6 +3222,13 @@ function ajouterExemplaire(id) {
 }
 /* « Scanner pour préciser l'édition » (cahier 5.7) : la fiche prend les informations de
    l'exemplaire réel ; genre, étiquettes, note, photo et date d'ajout restent. */
+function appliquerEdition(l, f) {
+  ['titre', 'sousTitre', 'auteurs', 'editeur', 'annee', 'pages', 'langue', 'resume', 'isbn13', 'isbn10'].forEach(k => { if (f[k] || k === 'sousTitre') l[k] = f[k]; });
+  if (l.couverture.source !== 'photo') l.couverture = f.couverture;
+  if (!l.genre && f.genre) l.genre = f.genre;
+  l.editionApprochee = false; l.source = f.source; l.modifieLe = maintenant();
+  l.exemplaire = 1; l.exemplaire = prochainExemplaire(DB.livres.filter(x => x.id !== l.id), l.isbn13);
+}
 async function preciserEdition(id, isbn13) {
   const l = livreDe(id);
   if (!l) return;
@@ -3215,11 +3237,7 @@ async function preciserEdition(id, isbn13) {
     const f = await chercherParIsbn(isbn13);
     attente(false);
     if (!f) { toast('Cette édition est introuvable : la fiche n’a pas changé.'); return; }
-    ['titre', 'sousTitre', 'auteurs', 'editeur', 'annee', 'pages', 'langue', 'resume', 'isbn13', 'isbn10'].forEach(k => { if (f[k] || k === 'sousTitre') l[k] = f[k]; });
-    if (l.couverture.source !== 'photo') l.couverture = f.couverture;
-    if (!l.genre && f.genre) l.genre = f.genre;
-    l.editionApprochee = false; l.source = f.source; l.modifieLe = maintenant();
-    l.exemplaire = 1; l.exemplaire = prochainExemplaire(DB.livres.filter(x => x.id !== l.id), l.isbn13);
+    appliquerEdition(l, f);
     save(true);
     toast('Fiche mise à jour d’après votre exemplaire.');
     rendreVues(); if (haut()) redessiner();
@@ -3586,6 +3604,19 @@ const ACTIONS = {
     const id = l.couverture.photoId;
     if (save(true) && id) { oublierPhoto(id); photoSupprimer(id).catch(() => {}); }
     fermer(); toast('Livre supprimé.');
+  },
+  /* L'exemplaire scanné est le livre de la maison : sa fiche prend l'édition déjà trouvée (pas de
+     nouvelle recherche), et la feuille devient celle d'un livre connu, prête pour le suivant. */
+  monExemplaire: el => {
+    const s = haut(), e = s.etat, l = livreDe(el.dataset.id);
+    if (!l || !e.fiche) return;
+    const avant = JSON.parse(JSON.stringify(l));
+    appliquerEdition(l, e.fiche);
+    if (!save(true)) { Object.keys(l).forEach(k => delete l[k]); Object.assign(l, avant); return; }
+    e.existants = [l.id]; e.verdict = null; e.fiche = null; e.precisee = true;
+    s.el.querySelector('.sh-hd b').textContent = FEUILLES.resultat.titre(e);
+    redessiner(s); rendreVues();
+    toast('Fiche mise à jour d’après votre exemplaire.');
   },
   scanSuivant: () => {
     const s = haut(); if (!s || s.type !== 'resultat') return;
