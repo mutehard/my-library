@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yq/8TZQZ1xZuFNrSJrPmSww+pbQVmaO2qZvT//7WhIA='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LIivU/3sf8I/DWmrYwcN9Yef4dHLlCC0SdGCoEwkQgw='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v2.2</title>
+<title>My Library v3.0</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -250,6 +250,25 @@ label.champ:first-child { margin-top: 0; }
 .retirer { width: 44px; height: 44px; border: 0; background: none; color: var(--alert); display: grid; place-items: center; flex: none; }
 
 
+.lec { padding: 12px 14px; }
+.lec .puces { margin: 0; }
+.etoiles { display: flex; gap: 2px; margin: 10px 0 0 -6px; }
+.etoiles button { width: 44px; height: 44px; border: 0; background: none; font-size: 27px; line-height: 1; color: var(--field); padding: 0; }
+.etoiles button.on { color: var(--accentink); }
+.lec .avis { font: italic 400 16.5px/1.45 var(--fI); white-space: pre-line; margin: 10px 0 0; }
+.lec .lu-le { font-size: 14.5px; color: var(--muted); margin-top: 6px; }
+.cov-vide { flex: none; width: 44px; aspect-ratio: 2 / 3; border-radius: 2px 4px 4px 2px; border: 1.5px dashed var(--field); display: grid; place-items: center; font: 400 15px var(--fT); color: var(--muted); }
+.li.manque .tx b { color: var(--muted); font-weight: 600; }
+.barres { padding: 6px 14px 12px; }
+.br { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; padding-top: 10px; font-size: 15.5px; }
+.br .br-n { font-variant-numeric: tabular-nums; font-weight: 600; }
+.br .br-n small { font-weight: 400; color: var(--muted); }
+.br i.doux { background: var(--muted); opacity: .5; }
+.br i { grid-column: 1 / -1; display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--accent); min-width: 4px; }
+button.chiffres { all: unset; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; width: 100%; cursor: pointer; }
+button.chiffres:focus-visible { outline: 2px solid var(--accentink); outline-offset: 3px; border-radius: 14px; }
+
+
 .calme { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 10px 0; }
 .calme svg { width: 230px; max-width: 70%; height: auto; }
 .calme b { font: 400 24px/1.2 var(--fT); }
@@ -299,11 +318,14 @@ label.champ:first-child { margin-top: 0; }
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '2.2';
+const VERSION = '3.0';
 /* Quoi de neuf : pour chaque version qui change quelque chose pour l'utilisatrice, une note en
    mots simples (vouvoiement). Ajouter la nouvelle note EN TÊTE à chaque livraison. Rien pour la
    v1.0 : c'est la première installation. */
 const NOUVEAUTES = [
+  { v: '3.0', titre: 'Suivez vos lectures', texte: 'Sur la fiche d’un livre, touchez « À lire », « En cours » ou « Lu ». Quand il est lu, donnez-lui des étoiles et écrivez votre avis. Les livres en cours vous attendent en haut de l’accueil.' },
+  { v: '3.0', titre: 'Vos séries et leurs tomes manquants', texte: 'Dans la Bibliothèque, touchez « Séries » : chaque série montre ses tomes dans l’ordre, et ceux qui vous manquent. Indiquez le nombre de tomes parus pour voir aussi les suivants.' },
+  { v: '3.0', titre: 'Des statistiques', texte: 'Touchez les chiffres en bas de l’accueil : livres lus par année, genres, auteurs les plus présents, et vos prêts.' },
   { v: '2.2', titre: 'Une allure plus nette', texte: 'Même bibliothèque de cuir vert et d’or, en plus épuré : moins de traits et d’ornements, des boutons plus lisibles, des rappels plus visibles.' },
   { v: '2.1', titre: 'Prêter dès le scan', texte: 'Quand vous scannez un livre déjà dans votre bibliothèque, vous pouvez le prêter tout de suite. Si c’est un livre de vos envies qu’on vous prête, touchez « On me le prête » : l’emprunt est prérempli.' },
   { v: '2.0', titre: 'Les prêts arrivent', texte: 'Un nouvel onglet Prêts note les livres que vous prêtez et ceux qu’on vous prête. Touchez « Prêter ce livre » sur sa fiche, ou scannez plusieurs livres d’un coup. Quand un livre tarde à revenir, l’accueil vous le signale ; quand il revient, scannez-le ou touchez « Il est revenu ».' },
@@ -1086,7 +1108,7 @@ function filtrerLivres(livres, f, prets) {
   const e = f && f.etiquette ? normaliser(f.etiquette) : '';
   return (livres || []).filter(l => (!f || !f.genre || l.genre === f.genre) &&
     (!e || (l.etiquettes || []).some(x => normaliser(x) === e)) && (!f || !f.aRanger || aRanger(l)) &&
-    (!f || !f.pretes || estPrete(l.id, prets)));
+    (!f || !f.pretes || estPrete(l.id, prets)) && (!f || !f.lecture || correspondLecture(l, f.lecture)));
 }
 
 /* ---- 5.3 Doublons, situation d'un livre ---- */
@@ -1499,7 +1521,7 @@ function auteursDepuisSaisie(s) { return String(s || '').split('\n').map(nettoye
 
 /* ---- Base ---- */
 function baseVide(maintenant) {
-  return { schema: 1, livres: [], auteurs: {}, personnes: [], prets: [], aCompleter: [],
+  return { schema: 1, livres: [], auteurs: {}, personnes: [], prets: [], aCompleter: [], series: {},
     reglages: { genres: GENRES_DEPART.slice(), delaiSurveillance: 90, vue: 'liste', tri: 'auteur' },
     sauvegarde: { derniereLe: '', modifsDepuis: 0, premiereModifNonSauveeLe: '' },
     nouveautesVues: '', accueilFait: false, creeLe: maintenant || '' };
@@ -1520,6 +1542,9 @@ function assainirBase(brut, maintenant) {
     if (!l || !l.id || ids[l.id]) { erreurs.push('livre ' + (i + 1) + ' illisible'); return; }
     ids[l.id] = 1; b.livres.push(l);
   });
+  /* Tomes parus, saisis à la main (lot 3) : { cléDeSérie: { total } }, 1 à 500. */
+  const se = brut.series && typeof brut.series === 'object' && !Array.isArray(brut.series) ? brut.series : {};
+  Object.keys(se).forEach(k => { const t = parseInt(se[k] && se[k].total, 10); if (normaliser(k) && t >= 1 && t <= 500) b.series[normaliser(k)] = { total: t }; });
   const a = brut.auteurs && typeof brut.auteurs === 'object' ? brut.auteurs : {};
   Object.keys(a).forEach(k => {
     const v = a[k];
@@ -1673,14 +1698,110 @@ function rechargerAuRetour(cacheeLe, maintenant, typesOuverts, sansSaisie) {
   if (!(cacheeLe > 0) || !(maintenant - cacheeLe >= DELAI_RECHARGE)) return false;
   return (typesOuverts || []).every(x => (sansSaisie || []).indexOf(x) >= 0);
 }
+/* ---- Lot 3 : suivi de lecture ---- */
+const STATUTS_LECTURE = { a_lire: 'À lire', en_cours: 'En cours', lu: 'Lu' };
+/* Filtre de lecture : un statut, ou « non_lu » (tout sauf lu, statut vide compris). */
+function correspondLecture(l, filtre) {
+  const st = (l.lecture && l.lecture.statut) || '';
+  return filtre === 'non_lu' ? st !== 'lu' : st === filtre;
+}
+/* Nouvelle lecture après un changement de statut. Passer à « lu » date la lecture du jour si elle
+   n'avait pas de date ; quitter « lu » efface la date. Note et avis restent (une relecture ne
+   les perd pas). Un statut vide efface aussi la note : « pas de suivi » veut dire rien. */
+function lectureAvecStatut(lec, statut, aujourdhuiIso) {
+  const l = Object.assign({ statut: '', note5: 0, avis: '', luLe: '' }, lec || {});
+  const st = STATUTS_LECTURE[statut] ? statut : '';
+  return { statut: st, note5: st ? l.note5 : 0, avis: l.avis, luLe: st === 'lu' ? (l.luLe || aujourdhuiIso) : '' };
+}
+/* Livres en cours de lecture (les siens et les empruntés), le dernier modifié d'abord. */
+function livresEnCours(livres) {
+  return (livres || []).filter(l => (l.statut === 'bibliotheque' || l.statut === 'emprunte') && l.lecture && l.lecture.statut === 'en_cours')
+    .sort((a, b) => String(b.modifieLe).localeCompare(String(a.modifieLe)));
+}
+
+/* ---- Lot 3 : séries et tomes manquants ---- */
+const TOME_MAX_TROUS = 150;     // au-delà, un « tome » est sans doute une année : pas de trous
+/* Tomes absents entre 1 et le plus grand connu (ou le total saisi, s'il est plus grand). Seuls
+   les tomes entiers comptent : « 3bis » ou « HS » ne bouchent ni n'ouvrent de trou. */
+function tomesManquants(numeros, total) {
+  /* tomeNumero rend 1e9 pour un tome sans chiffre (« HS ») : ce n'est pas un numéro. */
+  const ent = (numeros || []).filter(n => Number.isInteger(n) && n >= 1 && n < 1e9);
+  const haut = Math.max(ent.length ? Math.max.apply(null, ent) : 0, total > 0 ? total : 0);
+  if (!haut || haut > TOME_MAX_TROUS) return [];
+  const a = {}; ent.forEach(n => { a[n] = 1; });
+  const r = []; for (let i = 1; i <= haut; i++) if (!a[i]) r.push(i);
+  return r;
+}
+/* Séries de la maison : livres de la bibliothèque et empruntés en cours. Les envies de la série
+   sont rattachées pour dire « sur votre liste » devant un tome manquant. */
+function seriesDe(livres, totaux, corrections) {
+  const g = {};
+  (livres || []).forEach(l => {
+    const k = normaliser(l.serie);
+    if (!k || ['bibliotheque', 'envie'].indexOf(l.statut) < 0) return;
+    const x = g[k] || (g[k] = { cle: k, noms: {}, livres: [], envies: [] });
+    (l.statut === 'envie' ? x.envies : x.livres).push(l);
+    if (l.statut !== 'envie') x.noms[l.serie] = (x.noms[l.serie] || 0) + 1;
+  });
+  return Object.keys(g).map(k => g[k]).filter(x => x.livres.length).map(x => {
+    const nom = Object.keys(x.noms).sort((a, b) => x.noms[b] - x.noms[a] || a.localeCompare(b))[0];
+    const livresTries = trierLivres(x.livres, 'auteur', corrections).sort((a, b) => tomeNumero(a.tome) - tomeNumero(b.tome));
+    const total = totaux && totaux[x.cle] ? totaux[x.cle].total : 0;
+    const manquants = tomesManquants(x.livres.map(l => tomeNumero(l.tome)), total);
+    const enEnvie = {}; x.envies.forEach(l => { const n = tomeNumero(l.tome); if (Number.isInteger(n)) enEnvie[n] = l.id; });
+    const auteurs = []; livresTries.forEach(l => (l.auteurs || []).slice(0, 1).forEach(a => { if (auteurs.indexOf(a) < 0) auteurs.push(a); }));
+    return { cle: x.cle, nom: nom, auteurs: auteurs, livres: livresTries, total: total, manquants: manquants, enEnvie: enEnvie,
+      complete: !manquants.length && total > 0 && x.livres.some(l => tomeNumero(l.tome) === total) };
+  }).sort((a, b) => comparerTextes(normaliser(a.nom), normaliser(b.nom)));
+}
+/* « 3 tomes · manque le 2 », « manquent les 2, 5 et 6 », « complète (12 tomes) ». */
+function resumeSerie(s) {
+  const n = s.livres.length + (s.livres.length > 1 ? ' tomes' : ' tome');
+  if (s.complete) return 'Complète · ' + n;
+  if (!s.manquants.length) return n + (s.total ? ' sur ' + s.total : '');
+  const m = s.manquants.length > 6 ? s.manquants.slice(0, 5).join(', ') + '… (' + s.manquants.length + ')' : listeEnClair(s.manquants.map(String));
+  return n + ' · ' + (s.manquants.length > 1 ? 'manquent les ' : 'manque le ') + m;
+}
+function listeEnClair(t) { return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1]; }
+
+/* ---- Lot 3 : statistiques ---- */
+function statistiques(db) {
+  const livres = db.livres || [], biblio = livres.filter(l => l.statut === 'bibliotheque');
+  /* Lus par année : tout livre lu, même archivé ou emprunté depuis rendu (il a été lu). */
+  const parAn = {}; let lusSansDate = 0;
+  livres.forEach(l => {
+    if (!l.lecture || l.lecture.statut !== 'lu') return;
+    if (!l.lecture.luLe) { lusSansDate++; return; }
+    const an = l.lecture.luLe.slice(0, 4), x = parAn[an] || (parAn[an] = { annee: an, livres: 0, pages: 0 });
+    x.livres++; x.pages += +l.pages > 0 ? +l.pages : 0;
+  });
+  const lusParAnnee = Object.keys(parAn).sort().reverse().map(k => parAn[k]);
+  const genres = {}; biblio.forEach(l => { const k = l.genre || ''; genres[k] = (genres[k] || 0) + 1; });
+  const parGenre = Object.keys(genres).map(k => ({ genre: k, livres: genres[k] })).sort((a, b) => (a.genre ? 0 : 1) - (b.genre ? 0 : 1) || b.livres - a.livres || a.genre.localeCompare(b.genre));  // « Sans genre » en dernier : ce n'est pas un genre
+  const auts = {}; biblio.forEach(l => (l.auteurs || []).forEach(a => { const k = normaliser(a); if (!k) return; (auts[k] || (auts[k] = { auteur: a, livres: 0 })).livres++; }));
+  const auteurs = Object.keys(auts).map(k => auts[k]).sort((a, b) => b.livres - a.livres || a.auteur.localeCompare(b.auteur)).slice(0, 10);
+  /* Prêts sortants seulement : ce qu'on prête, pas ce qu'on emprunte. */
+  const sortants = (db.prets || []).filter(p => p.sens === 'sortant'), parLivre = {}, parPersonne = {}, durees = [];
+  let lignes = 0;
+  sortants.forEach(p => p.lignes.forEach(lg => {
+    lignes++; parLivre[lg.livreId] = (parLivre[lg.livreId] || 0) + 1; parPersonne[p.personneId] = (parPersonne[p.personneId] || 0) + 1;
+    if (lg.issue === 'rendu' && lg.le) durees.push(joursEntre(p.datePret, lg.le));
+  }));
+  const top = o => Object.keys(o).map(k => ({ id: k, fois: o[k] })).sort((a, b) => b.fois - a.fois).slice(0, 5);
+  return { lusParAnnee: lusParAnnee, lusSansDate: lusSansDate, lusTotal: livres.filter(l => l.lecture && l.lecture.statut === 'lu').length,
+    parGenre: parGenre, auteurs: auteurs,
+    prets: { fiches: sortants.length, livres: lignes, dureeMoyenne: durees.length ? Math.round(durees.reduce((a, b) => a + b, 0) / durees.length) : 0,
+      livresTop: top(parLivre), personnesTop: top(parPersonne) } };
+}
 /* </METIER> */
 
 /* =========================================================================
    5. Rendus et feuilles
    ========================================================================= */
 let ONGLET = 'accueil';
-const filtresVides = () => ({ genre: '', etiquette: '', aRanger: false, pretes: false });
-const ETAT_VUES = { accueil: { q: '' }, bibliotheque: { q: '', filtres: filtresVides() }, envies: { q: '', filtres: filtresVides() }, prets: { seg: 'sortant', toutHisto: false } };
+const filtresVides = () => ({ genre: '', etiquette: '', aRanger: false, pretes: false, lecture: '' });
+const FILTRES_LECTURE = { a_lire: 'À lire', en_cours: 'En cours', lu: 'Lus', non_lu: 'Non lus' };
+const ETAT_VUES = { accueil: { q: '' }, bibliotheque: { q: '', filtres: filtresVides(), mode: 'livres' }, envies: { q: '', filtres: filtresVides() }, prets: { seg: 'sortant', toutHisto: false } };
 const STATUT_VUE = { bibliotheque: 'bibliotheque', envies: 'envie' };
 
 function livreDe(id) { return DB.livres.find(l => l.id === id) || null; }
@@ -1794,18 +1915,22 @@ function resultatsAccueil() {
   }
   const biblio = livresDe('bibliotheque'), envies = livresDe('envie');
   const recents = trierLivres(biblio.concat(envies), 'ajout', DB.auteurs).slice(0, 12);
-  const pretes = lignesOuvertes(DB.prets, 'sortant').length, empruntes = livresDe('emprunte');
+  const pretes = lignesOuvertes(DB.prets, 'sortant').length, empruntes = livresDe('emprunte'), enCours = livresEnCours(DB.livres);
+  const lus = DB.livres.filter(l => l.lecture && l.lecture.statut === 'lu').length;
   const chiffre = (n, un, plusieurs) => '<div><b>' + n + '</b><span>' + (n > 1 ? plusieurs : un) + '</span></div>';
   return '<div class="pile" style="margin-top:12px"><button class="btn p scan-gros" data-act="scan">' + ico('code', 28) + 'Scanner un livre</button></div>' +
     '<div class="centre"><button class="lien" data-act="ajouter">Autres façons d’ajouter un livre</button></div>' +
     bandeauSauvegarde() + bandeauACompleter() + bandeauxPrets() +
     (DB.livres.length ? '' : calme('Votre bibliothèque attend son premier livre', 'Scannez le code-barres au dos d’un livre : sa fiche se remplit toute seule.')) +
+    (enCours.length ? '<div class="sec">En cours de lecture</div><div class="ajouts">' + enCours.slice(0, 12).map(l =>
+      '<button class="gl" data-act="fiche" data-id="' + esc(l.id) + '">' + couv(l, 'cg') + '<small>' + esc(l.titre) + '</small></button>').join('') + '</div>' : '') +
     (empruntes.length ? '<div class="sec">Emprunts en cours</div><div class="carte">' + trierLivres(empruntes, 'auteur', DB.auteurs).slice(0, 5).map(l => ligneLivre(l)).join('') + '</div>' +
       (empruntes.length > 5 ? '<div class="centre"><button class="lien" data-act="voirPrets" data-v="entrant">Voir les ' + empruntes.length + ' emprunts</button></div>' : '') : '') +
     (recents.length ? '<div class="sec">Derniers ajouts</div><div class="ajouts">' + recents.map(l =>
       '<button class="gl" data-act="fiche" data-id="' + esc(l.id) + '">' + couv(l, 'cg') + '<small>' + esc(l.titre) + '</small></button>').join('') + '</div>' : '') +
-    (DB.livres.length ? '<div class="chiffres">' + chiffre(biblio.length, 'livre', 'livres') + chiffre(pretes, 'prêté', 'prêtés') +
-      chiffre(empruntes.length, 'emprunté', 'empruntés') + chiffre(envies.length, 'envie', 'envies') + '</div>' : '');
+    (DB.livres.length ? '<button class="chiffres" data-act="stats" aria-label="Voir les statistiques">' + chiffre(biblio.length, 'livre', 'livres') + chiffre(lus, 'lu', 'lus') +
+      chiffre(pretes, 'prêté', 'prêtés') + chiffre(envies.length, 'envie', 'envies') + '</button>' +
+      '<div class="centre"><button class="lien" data-act="stats">Voir les statistiques</button></div>' : '');
 }
 function vueListe(vue) {
   const e = ETAT_VUES[vue], r = DB.reglages, f = e.filtres;
@@ -1814,7 +1939,11 @@ function vueListe(vue) {
   if (f.etiquette) actifs.push(['etiquette', f.etiquette]);
   if (f.aRanger) actifs.push(['aRanger', 'À ranger']);
   if (f.pretes) actifs.push(['pretes', 'Prêtés']);
-  return '<div class="recherche">' + ico('chercher', 20) + '<input type="search" data-rech="' + vue + '" value="' + esc(e.q) +
+  if (f.lecture) actifs.push(['lecture', FILTRES_LECTURE[f.lecture]]);
+  const bascule = vue === 'bibliotheque' ? '<div class="seg large" role="group" aria-label="Livres ou séries" style="margin-bottom:12px">' +
+    [['livres', 'Livres'], ['series', 'Séries']].map(([v, n]) => '<button class="' + (e.mode === v ? 'on' : '') + '" data-act="modeBiblio" data-v="' + v + '">' + n + '</button>').join('') + '</div>' : '';
+  if (vue === 'bibliotheque' && e.mode === 'series') return bascule + vueSeries();
+  return bascule + '<div class="recherche">' + ico('chercher', 20) + '<input type="search" data-rech="' + vue + '" value="' + esc(e.q) +
     '" placeholder="Titre, auteur, série, ISBN…" enterkeyhint="search" autocomplete="off" autocorrect="off" aria-label="Chercher">' +
     (e.q ? '<button class="ic" data-act="effacerRech" data-v="' + vue + '" aria-label="Effacer">' + ico('effacer', 20) + '</button>' : '') + '</div>' +
     '<div class="outils"><select data-chg="tri" aria-label="Ordre">' +
@@ -1852,6 +1981,23 @@ function resultatsListe(vue) {
   });
   vider();
   return html + (grille ? '</div>' : '');
+}
+/* ---- Séries (lot 3) : une ligne par série, les incomplètes disent ce qui manque ---- */
+function seriesMaison() { return seriesDe(DB.livres, DB.series, DB.auteurs); }
+function vueSeries() {
+  const se = seriesMaison();
+  if (!se.length) return calme('Aucune série pour l’instant', 'Indiquez la série et le tome sur la fiche d’un livre : la série apparaîtra ici, avec ses tomes manquants.');
+  const inc = se.filter(x => x.manquants.length).length;
+  return '<p class="compte">' + esc(pluriel(se.length, 'série') + (inc ? ' · ' + pluriel(inc, 'incomplète') : '')) + '</p><div class="carte">' +
+    se.map(x => '<div class="li" data-act="serie" data-v="' + esc(x.cle) + '" role="button" tabindex="0">' + couv(x.livres[0], 'c40') +
+      '<span class="tx"><b>' + esc(x.nom) + '</b><small>' + esc(x.auteurs.slice(0, 2).join(', ') || 'Auteur inconnu') + '</small>' +
+      '<small class="' + (x.complete ? 'ok' : '') + '">' + esc(resumeSerie(x)) + '</small></span></div>').join('') + '</div>';
+}
+/* Barres horizontales d'une seule série de valeurs : libellé et nombre en texte, barre fine dessous. */
+function barres(lignes) {
+  const max = Math.max.apply(null, lignes.map(x => x.n).concat([1]));
+  return '<div class="carte barres">' + lignes.map(x => '<div class="br"><span>' + esc(x.label) + '</span><span class="br-n">' + x.n + (x.detail ? ' <small>' + esc(x.detail) + '</small>' : '') + '</span>' +
+    '<i' + (x.doux ? ' class="doux"' : '') + ' style="width:' + Math.max(1, Math.round(100 * x.n / max)) + '%"></i></div>').join('') + '</div>';
 }
 let minuterieRech = 0;
 function majResultats(vue) {
@@ -2155,7 +2301,10 @@ FEUILLES.fiche = {
       (l.editionApprochee ? '<div class="bandeau"><span>Édition approchée : la fiche peut décrire une autre édition que votre exemplaire.</span><button class="btn s mini" data-act="preciser" data-id="' + esc(l.id) + '">Scanner</button></div>' : '') +
       ((l.genre || (l.etiquettes || []).length) ? '<div class="puces" style="margin-top:12px">' + (l.genre ? '<span class="puce on">' + esc(l.genre) + '</span>' : '') +
         (l.etiquettes || []).map(t => '<span class="puce">' + esc(t) + '</span>').join('') + '</div>' : '<div class="puces" style="margin-top:12px"><span class="puce">Sans genre</span></div>') +
+      (l.statut !== 'envie' ? blocLecture(l) : '') +
       (infos.length ? '<dl class="carte infos" style="margin-top:12px">' + infos.join('') + '</dl>' : '') +
+      (l.serie && (l.statut === 'bibliotheque' || l.statut === 'envie') && seriesMaison().some(x => x.cle === normaliser(l.serie))
+        ? '<button class="lien" data-act="serie" data-v="' + esc(normaliser(l.serie)) + '">Voir la série « ' + esc(l.serie) + ' »</button>' : '') +
       (l.note ? '<div class="sec">Note</div><div class="carte note-main">' + esc(l.note) + '</div>' : '') +
       (l.resume ? '<div class="sec">Résumé</div><div class="carte resume' + (e.resumeOuvert ? '' : ' plie') + '">' + esc(l.resume) + '</div>' +
         (l.resume.length > 280 ? '<button class="lien" data-act="replierResume">' + (e.resumeOuvert ? 'Replier le résumé' : 'Lire tout le résumé') + '</button>' : '') : '') +
@@ -2446,11 +2595,82 @@ FEUILLES.filtres = {
         etiq.map(x => '<button class="puce' + (normaliser(f.etiquette) === normaliser(x.nom) ? ' on' : '') + '" data-act="filtre" data-k="etiquette" data-v="' + esc(x.nom) + '">' + esc(x.nom) + '</button>').join('') + '</div>' : '') +
       '<label class="champ">À ranger</label><div class="carte"><label class="choix"><input type="checkbox" data-act="filtre" data-k="aRanger"' + (f.aRanger ? ' checked' : '') + '>' +
       '<span>Seulement les livres à ranger (' + nRanger + ')<br><small class="doux">Sans genre, sans auteur, ou édition approchée.</small></span></label></div>' +
+      (e.vue === 'bibliotheque' ? '<label class="champ">Lecture</label><div class="puces"><button class="puce' + (f.lecture ? '' : ' on') + '" data-act="filtre" data-k="lecture" data-v="">Tous</button>' +
+        Object.keys(FILTRES_LECTURE).map(k => '<button class="puce' + (f.lecture === k ? ' on' : '') + '" data-act="filtre" data-k="lecture" data-v="' + k + '">' + FILTRES_LECTURE[k] + ' · ' + base.filter(l => correspondLecture(l, k)).length + '</button>').join('') + '</div>' : '') +
       (e.vue === 'bibliotheque' ? '<label class="champ">Prêtés</label><div class="carte"><label class="choix"><input type="checkbox" data-act="filtre" data-k="pretes"' + (f.pretes ? ' checked' : '') + '>' +
         '<span>Seulement les livres prêtés (' + nPretes + ')</span></label></div>' : '');
   },
   pied: e => '<button class="btn p" data-act="fermer">Voir ' + esc(pluriel(livresDeLaVue(e.vue).length, 'livre')) + '</button>' +
     '<button class="btn s" data-act="effacerFiltres" data-v="' + e.vue + '">Effacer les filtres</button>'
+};
+
+/* ---- Lecture sur la fiche (lot 3) : statut d'un toucher, note quand c'est lu, avis à part ---- */
+function blocLecture(l) {
+  const lec = l.lecture || {}, st = lec.statut || '';
+  return '<div class="sec">Lecture</div><div class="carte lec"><div class="puces" role="group" aria-label="Statut de lecture">' +
+    Object.keys(STATUTS_LECTURE).map(k => '<button class="puce' + (st === k ? ' on' : '') + '" data-act="lectureStatut" data-id="' + esc(l.id) + '" data-v="' + k + '" aria-pressed="' + (st === k) + '">' + STATUTS_LECTURE[k] + '</button>').join('') + '</div>' +
+    (st === 'lu' ? '<div class="etoiles" role="group" aria-label="Ma note">' + [1, 2, 3, 4, 5].map(n =>
+        '<button class="' + (n <= lec.note5 ? 'on' : '') + '" data-act="noteLecture" data-id="' + esc(l.id) + '" data-v="' + n + '" aria-label="' + n + ' sur 5">' + (n <= lec.note5 ? '★' : '☆') + '</button>').join('') + '</div>' +
+      (lec.luLe ? '<div class="lu-le">Lu le ' + esc(dateEnClair(lec.luLe)) + '</div>' : '') : '') +
+    (lec.avis ? '<p class="avis">' + esc(lec.avis) + '</p>' : '') +
+    (st ? '<button class="lien" data-act="lectureAvis" data-id="' + esc(l.id) + '" style="padding-left:0">' + (lec.avis ? 'Modifier mon avis' : 'Écrire un avis') + (st === 'lu' ? ' ou la date' : '') + '</button>' :
+      '<div class="aide">Touchez un statut pour suivre la lecture de ce livre.</div>') + '</div>';
+}
+FEUILLES.lecture = {
+  titre: () => 'Mon avis',
+  init: e => { const l = livreDe(e.id), lec = (l && l.lecture) || {}; e.avis = lec.avis || ''; e.luLe = lec.luLe || ''; e.lu = lec.statut === 'lu'; },
+  corps: e => (e.lu ? champ('Lu le', '<input type="date" data-k="luLe" value="' + esc(e.luLe) + '" max="' + aujourdhui() + '">') : '') +
+    champ('Mon avis', '<textarea data-k="avis" rows="6" autocapitalize="sentences" maxlength="2000">' + esc(e.avis) + '</textarea>', 'Pour vous seule : ce qui vous a plu, à qui le conseiller…') + erreurHtml(e.erreur),
+  pied: () => '<button class="btn p" data-act="enregistrerLecture">Enregistrer</button>'
+};
+
+/* ---- Fiche d'une série (lot 3) : les tomes dans l'ordre, les manquants à leur place ---- */
+FEUILLES.serie = {
+  titre: e => { const x = seriesMaison().find(y => y.cle === e.cle); return x ? x.nom : 'Série'; },
+  corps: e => {
+    const x = seriesMaison().find(y => y.cle === e.cle);
+    if (!x) return '<p class="doux">Cette série n’a plus de livre dans la bibliothèque.</p>';
+    const rangs = x.livres.map(l => ({ n: tomeNumero(l.tome), l: l })).concat(x.manquants.map(n => ({ n: n, l: null })))
+      .sort((a, b) => a.n - b.n);
+    return '<p class="doux" style="margin-top:0">' + esc(x.auteurs.join(', ')) + '</p>' +
+      '<div class="carte situation">' + ico('livre', 20) + '<span>' + esc(resumeSerie(x)) + '</span></div>' +
+      '<div class="carte" style="margin-top:12px">' + rangs.map(r => r.l ? ligneLivre(r.l) :
+        '<div class="li manque"' + (x.enEnvie[r.n] ? ' data-act="fiche" data-id="' + esc(x.enEnvie[r.n]) + '" role="button" tabindex="0"' : '') + '><span class="cov-vide">' + r.n + '</span>' +
+        '<span class="tx"><b>Tome ' + r.n + '</b><small class="' + (x.enEnvie[r.n] ? 'ok' : '') + '">' + (x.enEnvie[r.n] ? 'Manquant · sur votre liste d’envies' : 'Manquant') + '</small></span></div>').join('') + '</div>' +
+      '<p class="aide" style="margin-top:12px">' + esc(x.total ? 'Tomes parus : ' + x.total + '.' : 'Sans le nombre de tomes parus, seuls les trous avant votre dernier tome sont signalés.') + '</p>';
+  },
+  pied: e => '<button class="btn s" data-act="serieTotal" data-v="' + esc(e.cle) + '">' + (DB.series[e.cle] ? 'Modifier le nombre de tomes parus' : 'Indiquer le nombre de tomes parus') + '</button>'
+};
+FEUILLES.serieTotal = {
+  titre: () => 'Tomes parus',
+  init: e => { e.total = DB.series[e.cle] ? String(DB.series[e.cle].total) : ''; },
+  corps: e => champ('Nombre de tomes parus', entree('total', e.total, 'inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done"'),
+      'Les tomes que vous n’avez pas, jusqu’à ce nombre, seront signalés comme manquants. Laissez vide pour l’oublier.') + erreurHtml(e.erreur),
+  pied: () => '<button class="btn p" data-act="enregistrerTotal">Enregistrer</button>'
+};
+
+/* ---- Statistiques (lot 3) ---- */
+FEUILLES.stats = {
+  titre: () => 'Statistiques',
+  corps: () => {
+    const st = statistiques(DB), biblio = livresDe('bibliotheque').length, nbSeries = seriesMaison().length;
+    const chiffre = (n, un, plusieurs) => '<div><b>' + n + '</b><span>' + (n > 1 ? plusieurs : un) + '</span></div>';
+    const titreDe = id => { const l = livreDe(id); return l ? l.titre : 'Livre supprimé'; };
+    const p = st.prets;
+    return '<div class="chiffres" style="margin-top:0">' + chiffre(biblio, 'livre', 'livres') + chiffre(st.lusTotal, 'lu', 'lus') + chiffre(nbSeries, 'série', 'séries') + chiffre(p.fiches, 'prêt', 'prêts') + '</div>' +
+      '<div class="sec">Livres lus par année</div>' +
+      (st.lusParAnnee.length ? barres(st.lusParAnnee.slice(0, 8).map(x => ({ label: x.annee, n: x.livres, detail: x.pages ? x.pages.toLocaleString('fr-FR') + ' pages' : '' }))) :
+        '<p class="doux">Passez un livre à « Lu » sur sa fiche : il comptera ici, à l’année de sa lecture.</p>') +
+      (st.lusSansDate ? '<p class="aide">' + esc(pluriel(st.lusSansDate, 'livre lu', 'livres lus') + ' sans date de lecture, comptés dans le total seulement.') + '</p>' : '') +
+      '<div class="sec">Par genre</div>' + (st.parGenre.length ? barres(st.parGenre.map(x => ({ label: x.genre || 'Sans genre', n: x.livres, doux: !x.genre }))) : '<p class="doux">Aucun livre dans la bibliothèque.</p>') +
+      '<div class="sec">Auteurs les plus présents</div>' + (st.auteurs.length ? barres(st.auteurs.map(x => ({ label: x.auteur, n: x.livres }))) : '<p class="doux">Aucun auteur pour l’instant.</p>') +
+      '<div class="sec">Prêts</div>' + (p.fiches ? '<dl class="carte infos">' +
+        '<dt>Livres prêtés</dt><dd>' + esc(pluriel(p.livres, 'livre') + ' en ' + pluriel(p.fiches, 'prêt')) + '</dd>' +
+        (p.dureeMoyenne ? '<dt>Durée moyenne</dt><dd>' + esc(pluriel(p.dureeMoyenne, 'jour')) + ' avant le retour</dd>' : '') + '</dl>' +
+        '<div class="sec" style="font-size:19px">Les plus prêtés</div>' + barres(p.livresTop.map(x => ({ label: titreDe(x.id), n: x.fois }))) +
+        '<div class="sec" style="font-size:19px">Ceux qui empruntent le plus</div>' + barres(p.personnesTop.map(x => ({ label: nomDe(x.id), n: x.fois }))) :
+        '<p class="doux">Aucun prêt pour l’instant.</p>');
+  }
 };
 
 /* ---- Réglages (cahier 7.7) ---- */
@@ -3343,6 +3563,41 @@ const ACTIONS = {
   toutHisto: () => { ETAT_VUES.prets.toutHisto = true; rendreVues(); },
   nouveauPrets: () => { const sg = ETAT_VUES.prets.seg; if (sg === 'personnes') ACTIONS.nouvellePersonne(); else ouvrir('pretEdition', { mode: 'nouveau', sens: sg }); },
   nouveauPret: el => ouvrir('pretEdition', { mode: 'nouveau', sens: el.dataset.v, nom: el.dataset.nom || '' }),
+  /* Lot 3 : lecture, séries, statistiques */
+  modeBiblio: el => { ETAT_VUES.bibliotheque.mode = el.dataset.v === 'series' ? 'series' : 'livres'; $('#vue').scrollTop = 0; rendreVues(); },
+  serie: el => ouvrir('serie', { cle: el.dataset.v }),
+  serieTotal: el => ouvrir('serieTotal', { cle: el.dataset.v }),
+  enregistrerTotal: () => {
+    const e = haut().etat, v = String(e.total || '').trim();
+    if (!v) delete DB.series[e.cle];
+    else {
+      const n = /^\d+$/.test(v) ? parseInt(v, 10) : 0;
+      if (n < 1 || n > 500) { e.erreur = 'Indiquez un nombre entre 1 et 500, ou laissez vide.'; redessiner(); return; }
+      DB.series[e.cle] = { total: n };
+    }
+    save(true); fermer();
+  },
+  lectureStatut: el => {
+    const l = livreDe(el.dataset.id); if (!l) return;
+    const v = el.dataset.v, avant = (l.lecture && l.lecture.statut) || '';
+    l.lecture = lectureAvecStatut(l.lecture, v === avant ? '' : v, aujourdhui()); l.modifieLe = maintenant();
+    save(true); redessiner();
+    if (l.lecture.statut === 'lu' && avant !== 'lu') toast('Lu : donnez-lui des étoiles si vous voulez.', 2500);
+  },
+  noteLecture: el => {
+    const l = livreDe(el.dataset.id); if (!l || !l.lecture || l.lecture.statut !== 'lu') return;
+    const n = +el.dataset.v; l.lecture.note5 = l.lecture.note5 === n ? 0 : n; l.modifieLe = maintenant();
+    save(true); redessiner();
+  },
+  lectureAvis: el => { if (livreDe(el.dataset.id)) ouvrir('lecture', { id: el.dataset.id }); },
+  enregistrerLecture: () => {
+    const e = haut().etat, l = livreDe(e.id); if (!l) { fermer(); return; }
+    if (e.lu && e.luLe && (e.luLe > aujourdhui() || e.luLe < '1900-01-01')) { e.erreur = 'La date de lecture ne peut pas être dans le futur.'; redessiner(); return; }
+    l.lecture.avis = String(e.avis || '').trim().slice(0, 2000);
+    if (e.lu) l.lecture.luLe = e.luLe || '';
+    l.modifieLe = maintenant(); save(true); fermer();
+  },
+  stats: () => ouvrir('stats'),
   empruntDepuis: el => { const l = livreDe(el.dataset.id); if (l) ouvrir('pretEdition', { mode: 'nouveau', sens: 'entrant', fiches: [ficheDepuisLivre(l)] }); },
   preterLivre: el => { const l = livreDe(el.dataset.id); if (l && l.statut === 'bibliotheque' && !ligneOuverte(l.id, DB.prets)) ouvrir('pretEdition', { mode: 'nouveau', sens: 'sortant', livres: [l.id] }); },
   pret: el => { if (pretDe(el.dataset.id)) ouvrir('pret', { id: el.dataset.id }); },
@@ -3536,7 +3791,7 @@ if (EST_IOS && !INSTALLEE) {
    10 minutes, lecture des 2 premiers Ko de la page en ligne sans cache ; si son titre annonce
    une version plus récente et qu'aucune saisie n'est en cours, rechargement à une adresse neuve.
    Après une heure en arrière-plan, rechargement simple. Rien n'est envoyé. */
-const FEUILLES_SANS_SAISIE = ['fiche', 'reglages', 'archives', 'auteurLivres', 'aCompleter', 'nouveautes', 'ajouter', 'filtres', 'pret', 'personne'];
+const FEUILLES_SANS_SAISIE = ['fiche', 'reglages', 'archives', 'auteurLivres', 'aCompleter', 'nouveautes', 'ajouter', 'filtres', 'pret', 'personne', 'serie', 'stats'];
 const DELAI_VERIF_MAJ = 600000;
 let cacheeLe = 0, majVerifieeLe = 0;
 async function verifierMaj() {
