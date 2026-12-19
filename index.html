@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DRCeg1f7mE/Y7Sj0XxUDLDB3eTZdE0nTmTxkq5V9+DI='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2TUoIvk4Lct89CAjNhklnZQBqqTz+8qyfNZEKJ+wals='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v3.3</title>
+<title>My Library v3.4</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -327,10 +327,10 @@ button.chiffres:focus-visible { outline: 2px solid var(--accentink); outline-off
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '3.3';
-/* Quoi de neuf : pour chaque version qui change quelque chose pour l'utilisatrice, une note en
-   mots simples (vouvoiement). Ajouter la nouvelle note EN TÊTE à chaque livraison. Rien pour la
-   v1.0 : c'est la première installation. */
+const VERSION = '3.4';
+/* Quoi de neuf : une note en mots simples (vouvoiement), EN TÊTE, pour chaque version qui
+   apporte à l'utilisatrice quelque chose à découvrir ou une nouvelle façon de faire. Rien pour
+   une correction discrète ni une retouche d'illustration (v3.2 à v3.4), rien pour la v1.0. */
 const NOUVEAUTES = [
   { v: '3.1', titre: 'De vraies illustrations', texte: 'Des étagères de vieux livres en haut de l’accueil, une nouvelle icône, et le chat endormi qui vous attend dans les écrans encore vides.' },
   { v: '3.0', titre: 'Suivez vos lectures', texte: 'Sur la fiche d’un livre, touchez « À lire », « En cours » ou « Lu ». Quand il est lu, donnez-lui des étoiles et écrivez votre avis. Les livres en cours vous attendent en haut de l’accueil.' },
@@ -518,7 +518,8 @@ function ico(nom, taille, plein) {
     '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[nom] + '</svg>';
 }
 
-/* ---- Dessins de la DA (vectoriels, en attendant les illustrations de ChatGPT, cahier 8.6) ---- */
+/* ---- DA : illustrations de ChatGPT (WebP embarqués, cahier 8.6) ; les deux dessins vectoriels
+   qui suivent (chatG, iconeSvg) ne sont plus affichés : ils servent de repli à preparer-icone.py ---- */
 /* Ornement de reliure (losange entre deux filets), utilisé après les titres de section. */
 const ORNEMENT = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="60" height="14" viewBox="0 0 60 14"><g fill="none" stroke="#B28B4D" stroke-width="1.2"><path d="M0 7H22M38 7H60"/><path d="M30 1L36 7 30 13 24 7Z"/><path d="M30 4L33 7 30 10 27 7Z"/></g></svg>') + '")';
 document.documentElement.style.setProperty('--orn', ORNEMENT);
@@ -565,10 +566,14 @@ function couv(l, cls) {
   return '<span class="cov ' + (cls || 'c40') + '" style="background:' + couleurCuir(l.titre) + '" aria-hidden="true"><span>' + esc(l.titre) +
     '</span><span>' + esc(auteurEnClair(aut)) + '</span>' + img + '</span>';
 }
-/* Prénom et nom dans l'ordre de lecture (« Hugo, Victor » devient « Victor Hugo »), pour la couverture typographique. */
+/* Prénom et nom dans l'ordre de lecture, pour la couverture typographique : « Hugo, Victor »
+   devient « Victor Hugo », et ce qui suit une deuxième virgule reste après le nom (« Dumas,
+   Alexandre, fils » devient « Alexandre Dumas fils »). */
 function auteurEnClair(auteur) {
-  const a = nettoyerEspaces(auteur), i = a.indexOf(',');
-  return i > 0 ? nettoyerEspaces(a.slice(i + 1) + ' ' + a.slice(0, i)) : a;
+  const a = nettoyerEspaces(auteur);
+  if (a.indexOf(',') <= 0) return a;
+  const p = a.split(',').map(nettoyerEspaces);
+  return nettoyerEspaces([p[1], p[0]].concat(p.slice(2)).join(' '));
 }
 /* Une image qui ne charge pas (pas de réseau, couverture absente d'Open Library) laisse voir la
    couverture typographique. Écouté en phase de capture : l'erreur d'une image ne remonte pas. */
@@ -1719,8 +1724,9 @@ function tomesManquants(numeros, total) {
   const r = []; for (let i = 1; i <= haut; i++) if (!a[i]) r.push(i);
   return r;
 }
-/* Séries de la maison : livres de la bibliothèque et empruntés en cours. Les envies de la série
-   sont rattachées pour dire « sur votre liste » devant un tome manquant. */
+/* Séries de la maison : livres de la bibliothèque seulement (un tome emprunté reste « manquant » :
+   il n'est pas à vous). Les envies de la série sont rattachées pour dire « sur votre liste »
+   devant un tome manquant. */
 function seriesDe(livres, totaux, corrections) {
   const g = {};
   (livres || []).forEach(l => {
@@ -3595,7 +3601,8 @@ const ACTIONS = {
   lectureAvis: el => { if (livreDe(el.dataset.id)) ouvrir('lecture', { id: el.dataset.id }); },
   enregistrerLecture: () => {
     const e = haut().etat, l = livreDe(e.id); if (!l) { fermer(); return; }
-    if (e.lu && e.luLe && (e.luLe > aujourdhui() || e.luLe < '1900-01-01')) { e.erreur = 'La date de lecture ne peut pas être dans le futur.'; redessiner(); return; }
+    if (e.lu && e.luLe && e.luLe > aujourdhui()) { e.erreur = 'La date de lecture ne peut pas être dans le futur.'; redessiner(); return; }
+    if (e.lu && e.luLe && e.luLe < '1900-01-01') { e.erreur = 'Cette date de lecture semble fausse : vérifiez l’année.'; redessiner(); return; }
     l.lecture.avis = String(e.avis || '').trim().slice(0, 2000);
     if (e.lu) l.lecture.luLe = e.luLe || '';
     l.modifieLe = maintenant(); save(true); fermer();
@@ -3795,7 +3802,7 @@ if (EST_IOS && !INSTALLEE) {
 }
 
 /* Mise à jour (repris de Chez Nini v4.25 et v4.17) : au retour dans l'appli, au plus toutes les
-   10 minutes, lecture des 2 premiers Ko de la page en ligne sans cache ; si son titre annonce
+   10 minutes, lecture des 4 premiers Ko de la page en ligne sans cache ; si son titre annonce
    une version plus récente et qu'aucune saisie n'est en cours, rechargement à une adresse neuve.
    Après une heure en arrière-plan, rechargement simple. Rien n'est envoyé. */
 const FEUILLES_SANS_SAISIE = ['fiche', 'reglages', 'archives', 'auteurLivres', 'aCompleter', 'nouveautes', 'ajouter', 'filtres', 'pret', 'personne', 'serie', 'stats'];
