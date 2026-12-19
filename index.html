@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D8Lt/hnmuFz44A/7c+1XozaXIKZRwdsKyidsiJOoPZU='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iPkUImTnwt/wi6oBcNLyB7EdDYUzzEKQ0oRnFKqiBMA='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v1.4</title>
+<title>My Library v2.0</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -65,7 +65,7 @@ svg { flex: none; }
 .ic:active { background: rgba(255, 255, 255, .08); }
 #vue { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px max(16px, var(--sar)) 24px max(16px, var(--sal)); }
 
-.tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); background: none; padding: 2px 6px max(4px, calc(var(--sab) - 14px)); }
+.tabs { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); background: none; padding: 2px 6px max(4px, calc(var(--sab) - 14px)); }
 .tabs button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; color: var(--tabink); min-height: 40px; padding: 2px 0; line-height: 1.2; }
 .tabs button.on { color: var(--tabon); font-weight: 700; }
 .tabs svg { width: 24px; height: 24px; }
@@ -94,10 +94,10 @@ svg { flex: none; }
 .bandeau.pressant { border: 1.5px solid var(--alert); }
 .bandeau.pressant b { color: var(--alert); }
 .bandeau .btn { flex: none; }
-.chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
 .chiffres div { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; text-align: center; }
 .chiffres b { display: block; font: 400 27px/1.1 var(--fT); }
-.chiffres span { font-size: 14px; color: var(--muted); }
+.chiffres span { font-size: 13.5px; color: var(--muted); }
 .recherche { display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 6px 0 14px; border-radius: 12px; background: var(--paper); border: 1.5px solid var(--line); color: var(--muted); }
 .recherche input { flex: 1; border: 0; background: none; outline: none; height: 100%; color: var(--ink); }
 .recherche input::placeholder { color: var(--muted); opacity: 1; }
@@ -211,6 +211,36 @@ label.champ:first-child { margin-top: 0; }
 .scan-bas .compteurs span { color: #B7C2B7; }
 
 
+.seg.large { display: flex; width: 100%; }
+.seg.large button { flex: 1; font-weight: 700; font-size: 15.5px; }
+.cp { display: block; width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px 10px 18px; margin-bottom: 8px; position: relative; box-shadow: inset 5px 0 0 var(--accent); color: var(--ink); }
+.cp.alerte { box-shadow: inset 5px 0 0 var(--alert); }
+.cp.clos { box-shadow: inset 5px 0 0 var(--line); }
+.cp .qui { display: flex; align-items: baseline; gap: 8px; }
+.cp .qui b { flex: 1; font: 400 20px/1.2 var(--fT); }
+.cp .qui small { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.cp ul { margin: 4px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.35; }
+.cp li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp li.fait { color: var(--muted); text-decoration: line-through; }
+.badge { display: inline-block; font: 700 12.5px/1 var(--fB); letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; border-radius: 3px; border: 1.5px solid var(--alert); color: var(--alert); white-space: nowrap; }
+.badge.ok { border-color: var(--accentink); color: var(--accentink); }
+.fp { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; box-shadow: inset 5px 0 0 var(--accent); padding: 12px 14px 6px 20px; }
+.fp h3 { margin: 0 0 6px; font: 700 13px/1 var(--fB); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.fp .rg { display: flex; gap: 10px; align-items: baseline; border-top: 1px solid var(--line); padding: 8px 0; font-size: 15.5px; }
+.fp .rg span:first-child { color: var(--muted); width: 108px; flex: none; }
+.fp .rg b { font-weight: 600; }
+.lp { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.lp .tx { flex: 1; line-height: 1.25; }
+.lp .tx b { display: block; font-size: 16px; }
+.lp .tx small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.lp .tx small.al { color: var(--alert); font-weight: 700; }
+.lp .bt { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.sh-bd .recherche input:not([type=checkbox]):not([type=radio]) { border: 0; background: none; min-height: 0; padding: 0; border-radius: 0; }
+.sh-bd .recherche input:focus { outline: none; }
+.sh-bd .recherche:focus-within { border-color: var(--accentink); }
+.retirer { width: 44px; height: 44px; border: 0; background: none; color: var(--alert); display: grid; place-items: center; flex: none; }
+
+
 .calme { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 10px 0; }
 .calme svg { width: 230px; max-width: 70%; height: auto; }
 .calme b { font: 400 24px/1.2 var(--fT); }
@@ -260,11 +290,13 @@ label.champ:first-child { margin-top: 0; }
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '1.4';
+const VERSION = '2.0';
 /* Quoi de neuf : pour chaque version qui change quelque chose pour l'utilisatrice, une note en
    mots simples (vouvoiement). Ajouter la nouvelle note EN TÊTE à chaque livraison. Rien pour la
    v1.0 : c'est la première installation. */
 const NOUVEAUTES = [
+  { v: '2.0', titre: 'Les prêts arrivent', texte: 'Un nouvel onglet Prêts note les livres que vous prêtez et ceux qu’on vous prête. Touchez « Prêter ce livre » sur sa fiche, ou scannez plusieurs livres d’un coup. Quand un livre tarde à revenir, l’accueil vous le signale ; quand il revient, scannez-le ou touchez « Il est revenu ».' },
+  { v: '2.0', titre: 'Un carnet de personnes', texte: 'Chaque personne à qui vous prêtez entre dans le carnet, avec les livres qu’elle a chez elle et tout l’historique. Le téléphone et une note sont facultatifs.' },
   { v: '1.4', titre: 'Plus de place pour vos livres', texte: 'La barre du bas est presque deux fois moins haute. En contrepartie, l’heure et la batterie s’affichent sur une bande noire en haut de l’écran.' },
   { v: '1.3', titre: 'Une barre du bas plus légère', texte: 'Les onglets Accueil, Bibliothèque et Envies n’ont plus de fond : seuls les boutons restent, en bas de l’écran.' },
   { v: '1.2', titre: 'Les livres français mieux trouvés', texte: 'Quand Google ne répond pas, l’appli interroge maintenant le catalogue de la Bibliothèque nationale de France, qui connaît presque tous les livres publiés en France, même anciens. Ces fiches n’ont pas de couverture : vous pouvez la photographier depuis la fiche du livre.' },
@@ -433,7 +465,10 @@ const ICONES = {
   bas: '<path d="M6 9l6 6 6-6"/>',
   accueil: '<path d="M4 11l8-7 8 7v9H4z"/>',
   bibliotheque: '<path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15-3.5 1z"/>',
-  envies: '<path d="M12 20C4 14 3 9 6 6.5 8.5 4.5 11 5.5 12 7.5c1-2 3.5-3 6-1C21 9 20 14 12 20z"/>'
+  envies: '<path d="M12 20C4 14 3 9 6 6.5 8.5 4.5 11 5.5 12 7.5c1-2 3.5-3 6-1C21 9 20 14 12 20z"/>',
+  /* Fiche de prêt de bibliothèque, percée en haut : le trou reste visible quand l'icône est pleine. */
+  prets: '<path fill-rule="evenodd" d="M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zM12 5.6a1.4 1.4 0 100 2.8 1.4 1.4 0 100-2.8z"/><path d="M8.5 12h7M8.5 16h7" fill="none"/>',
+  personne: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'
 };
 function ico(nom, taille, plein) {
   return '<svg width="' + (taille || 24) + '" height="' + (taille || 24) + '" viewBox="0 0 24 24" fill="' + (plein ? 'currentColor' : 'none') +
@@ -1035,10 +1070,12 @@ function livreParIsbnExact(livres, q) {
   return (livres || []).find(l => l.isbn13 === r.isbn13) || null;
 }
 function aRanger(l) { return !l.genre || !!l.editionApprochee || !(l.auteurs || []).length; }
-function filtrerLivres(livres, f) {
+/* Filtres de la bibliothèque (cahier 7.2) ; « prêtés » a besoin des prêts (lot 2). */
+function filtrerLivres(livres, f, prets) {
   const e = f && f.etiquette ? normaliser(f.etiquette) : '';
   return (livres || []).filter(l => (!f || !f.genre || l.genre === f.genre) &&
-    (!e || (l.etiquettes || []).some(x => normaliser(x) === e)) && (!f || !f.aRanger || aRanger(l)));
+    (!e || (l.etiquettes || []).some(x => normaliser(x) === e)) && (!f || !f.aRanger || aRanger(l)) &&
+    (!f || !f.pretes || estPrete(l.id, prets)));
 }
 
 /* ---- 5.3 Doublons, situation d'un livre ---- */
@@ -1057,10 +1094,91 @@ function ligneOuverte(livreId, prets) {
   return null;
 }
 function dansUnPret(livreId, prets) { return (prets || []).some(p => (p.lignes || []).some(lg => lg.livreId === livreId)); }
+function estPrete(livreId, prets) { const o = ligneOuverte(livreId, prets); return !!(o && o.pret.sens === 'sortant'); }
 /* Suppression réservée aux erreurs de saisie : jamais pour un livre déjà prêté (cahier 5.9). */
 function peutSupprimer(livreId, prets) { return !dansUnPret(livreId, prets); }
-/* Un livre prêté ne s'archive pas tant que la ligne est ouverte (l'issue « perdu » s'en charge). */
-function peutArchiver(livreId, prets) { const o = ligneOuverte(livreId, prets); return !(o && o.pret.sens === 'sortant'); }
+/* Un livre dont une ligne de prêt est ouverte ne s'archive pas directement : c'est l'issue de la
+   ligne qui le fait (« perdu » pour un prêt, « rendu au prêteur » pour un emprunt, cahier 5.11),
+   sinon la ligne resterait ouverte sur un livre archivé. */
+function peutArchiver(livreId, prets) { return !ligneOuverte(livreId, prets); }
+
+/* ---- 5.11 Prêts et emprunts (lot 2) ---- */
+/* Une personne se reconnaît à son nom, sans casse ni accents (cahier 4). */
+function personneParNom(personnes, nom) {
+  const n = normaliser(nom);
+  return n ? (personnes || []).find(p => normaliser(p.nom) === n) || null : null;
+}
+function erreurPersonne(nom, personnes, idExclu) {
+  if (!nettoyerEspaces(nom)) return 'Indiquez un nom.';
+  const p = personneParNom(personnes, nom);
+  return p && p.id !== idExclu ? 'Ce nom est déjà dans le carnet.' : '';
+}
+function trierPersonnes(personnes) {
+  return (personnes || []).slice().sort((a, b) => comparerTextes(normaliser(a.nom), normaliser(b.nom)));
+}
+function peutSupprimerPersonne(id, prets) { return !(prets || []).some(p => p.personneId === id); }
+function pretClos(p) { return !!p && (p.lignes || []).length > 0 && p.lignes.every(lg => !!lg.issue); }
+/* Toutes les lignes sans issue, d'un sens ou des deux. */
+function lignesOuvertes(prets, sens) {
+  const out = [];
+  (prets || []).forEach(p => { if (!sens || p.sens === sens) (p.lignes || []).forEach(lg => { if (!lg.issue) out.push({ pret: p, ligne: lg }); }); });
+  return out;
+}
+/* LA règle de surveillance (cahier 5.11), la même pour les prêts et les emprunts : ligne ouverte
+   dont la date de retour prévue est dépassée (le lendemain de cette date), ou, sans date prévue,
+   ouverte depuis plus de `delai` jours (le 91e jour pour 90). */
+function ligneASurveiller(pret, ligne, aujourdhuiIso, delai) {
+  if (!pret || !ligne || ligne.issue) return false;
+  if (pret.retourPrevu) return joursEntre(pret.retourPrevu, aujourdhuiIso) > 0;
+  if (!pret.datePret) return false;
+  return joursEntre(pret.datePret, aujourdhuiIso) > (delai > 0 ? delai : 90);
+}
+function lignesASurveiller(prets, sens, aujourdhuiIso, delai) {
+  return lignesOuvertes(prets, sens).filter(o => ligneASurveiller(o.pret, o.ligne, aujourdhuiIso, delai));
+}
+function pretASurveiller(p, aujourdhuiIso, delai) { return (p.lignes || []).some(lg => ligneASurveiller(p, lg, aujourdhuiIso, delai)); }
+/* Livres que l'on peut prêter : ceux de la bibliothèque qui sont à la maison. */
+function livresDisponibles(livres, prets) {
+  const dehors = {};
+  lignesOuvertes(prets).forEach(o => { dehors[o.ligne.livreId] = 1; });
+  return (livres || []).filter(l => l.statut === 'bibliotheque' && !dehors[l.id]);
+}
+/* Historiques : tous les prêts, clos compris, le plus récent d'abord. */
+function parDateDecroissante(a, b) { return comparerTextes(b.datePret + b.creeLe, a.datePret + a.creeLe); }
+function pretsDuLivre(livreId, prets) { return (prets || []).filter(p => (p.lignes || []).some(lg => lg.livreId === livreId)).sort(parDateDecroissante); }
+function pretsDeLaPersonne(personneId, prets) { return (prets || []).filter(p => p.personneId === personneId).sort(parDateDecroissante); }
+/* Un prêt ne se supprime que le jour de sa création (décision de Guy) ; ensuite il reste dans
+   l'historique. Le jour de création est le jour LOCAL, calculé par l'appelant. */
+function peutSupprimerPret(jourCreation, aujourdhuiIso) { return !!jourCreation && jourCreation === String(aujourdhuiIso).slice(0, 10); }
+/* Fiche de prêt avant enregistrement : nom, dates, au moins un livre. */
+function erreurPret(b, aujourdhuiIso) {
+  const date = /^\d{4}-\d{2}-\d{2}$/;
+  if (!nettoyerEspaces(b.nom)) return b.sens === 'entrant' ? 'Indiquez qui vous a prêté ce livre.' : 'Indiquez à qui vous prêtez.';
+  if (!date.test(b.datePret || '')) return 'Indiquez la date du prêt.';
+  if (joursEntre(aujourdhuiIso, b.datePret) > 0) return 'La date du prêt ne peut pas être dans le futur.';
+  if (b.retourPrevu && !date.test(b.retourPrevu)) return 'La date de retour prévue est illisible.';
+  if (b.retourPrevu && joursEntre(b.datePret, b.retourPrevu) < 0) return 'Le retour prévu est avant la date du prêt.';
+  if (!(b.nbLivres > 0)) return b.sens === 'entrant' ? 'Ajoutez le livre qu’on vous a prêté.' : 'Ajoutez au moins un livre.';
+  return '';
+}
+/* Ce que devient le livre quand sa ligne se clôt : un livre perdu, ou un emprunt rendu à son
+   propriétaire, quitte la maison et s'archive en gardant la personne (cahier 5.11). */
+function effetIssue(sens, issue) {
+  if (issue === 'perdu') return { archiver: true, motif: 'perdu' };
+  if (sens === 'entrant' && issue === 'rendu') return { archiver: true, motif: 'rendu' };
+  return { archiver: false, motif: '' };
+}
+/* Clôt une ligne : renvoie la ligne, ou null si elle n'existe pas ou est déjà close. */
+function cloreLigne(pret, livreId, issue, le) {
+  const lg = (pret && pret.lignes || []).find(x => x.livreId === livreId && !x.issue);
+  if (!lg || (issue !== 'rendu' && issue !== 'perdu')) return null;
+  lg.issue = issue; lg.le = le;
+  return lg;
+}
+function dureeDepuis(isoDebut, aujourdhuiIso) {
+  const j = joursEntre(isoDebut, aujourdhuiIso);
+  return j <= 0 ? 'depuis aujourd’hui' : j === 1 ? 'depuis hier' : 'depuis ' + j + ' jours';
+}
 function dateEnClair(iso) {
   const p = String(iso || '').slice(0, 10).split('-');
   if (p.length !== 3) return '';
@@ -1550,8 +1668,8 @@ function rechargerAuRetour(cacheeLe, maintenant, typesOuverts, sansSaisie) {
    5. Rendus et feuilles
    ========================================================================= */
 let ONGLET = 'accueil';
-const filtresVides = () => ({ genre: '', etiquette: '', aRanger: false });
-const ETAT_VUES = { accueil: { q: '' }, bibliotheque: { q: '', filtres: filtresVides() }, envies: { q: '', filtres: filtresVides() } };
+const filtresVides = () => ({ genre: '', etiquette: '', aRanger: false, pretes: false });
+const ETAT_VUES = { accueil: { q: '' }, bibliotheque: { q: '', filtres: filtresVides() }, envies: { q: '', filtres: filtresVides() }, prets: { seg: 'sortant', toutHisto: false } };
 const STATUT_VUE = { bibliotheque: 'bibliotheque', envies: 'envie' };
 
 function livreDe(id) { return DB.livres.find(l => l.id === id) || null; }
@@ -1591,15 +1709,18 @@ function calme(titre, texte) {
 /* ---- En-tête et onglets ---- */
 function rendreTete() {
   const accueil = ONGLET === 'accueil';
-  const titre = accueil ? 'My Library' : ONGLET === 'bibliotheque' ? 'Bibliothèque' : 'Envies';
+  const titre = { accueil: 'My Library', bibliotheque: 'Bibliothèque', envies: 'Envies', prets: 'Prêts' }[ONGLET];
+  const seg = ETAT_VUES.prets.seg;
   $('#tete').innerHTML = (accueil ? '<div class="etageres">' + etageresSvg() + '</div>' : '') +
     '<div class="barre"><div class="lg">' + iconeSvg() + '</div><h1>' + titre + '</h1>' +
-    (accueil ? '' : '<button class="ic" data-act="ajouter" aria-label="Ajouter un livre">' + ico('plus', 26) + '</button>' +
-      '<button class="ic" data-act="scan" aria-label="Scanner un livre">' + ico('scan', 26) + '</button>') +
+    (accueil ? '' : ONGLET === 'prets'
+      ? '<button class="ic" data-act="nouveauPrets" aria-label="' + (seg === 'personnes' ? 'Ajouter une personne' : seg === 'entrant' ? 'Nouvel emprunt' : 'Nouveau prêt') + '">' + ico('plus', 26) + '</button>'
+      : '<button class="ic" data-act="ajouter" aria-label="Ajouter un livre">' + ico('plus', 26) + '</button>' +
+        '<button class="ic" data-act="scan" aria-label="Scanner un livre">' + ico('scan', 26) + '</button>') +
     '<button class="ic" data-act="reglages" aria-label="Réglages">' + ico('reglages', 26) + '</button></div>';
 }
 function rendreOnglets() {
-  $('#tabs').innerHTML = [['accueil', 'Accueil'], ['bibliotheque', 'Bibliothèque'], ['envies', 'Envies']].map(([v, n]) =>
+  $('#tabs').innerHTML = [['accueil', 'Accueil'], ['bibliotheque', 'Bibliothèque'], ['envies', 'Envies'], ['prets', 'Prêts']].map(([v, n]) =>
     '<button class="' + (ONGLET === v ? 'on' : '') + '" data-act="onglet" data-v="' + v + '"' + (ONGLET === v ? ' aria-current="page"' : '') + '>' +
     ico(v, 26, ONGLET === v) + n + '</button>').join('');
 }
@@ -1628,6 +1749,17 @@ function bandeauACompleter() {
     (actifs ? '<button class="btn p mini" data-act="completer">Compléter maintenant</button>' : '<button class="btn s mini" data-act="voirACompleter">Voir</button>') + '</div>';
 }
 
+/* Prêts et emprunts à surveiller, comptés à part (cahier 5.11, décision de Guy) : une ligne de
+   prêt = un livre. */
+function bandeauxPrets() {
+  const t = aujourdhui(), d = DB.reglages.delaiSurveillance;
+  const sortants = lignesASurveiller(DB.prets, 'sortant', t, d).length, entrants = lignesASurveiller(DB.prets, 'entrant', t, d).length;
+  return (sortants ? '<div class="bandeau pressant"><span><b>' + esc(pluriel(sortants, 'livre prêté', 'livres prêtés')) + ' à surveiller</b><br>' +
+      esc(sortants > 1 ? 'Ils auraient dû revenir.' : 'Il aurait dû revenir.') + '</span><button class="btn s mini" data-act="voirPrets" data-v="sortant">Voir</button></div>' : '') +
+    (entrants ? '<div class="bandeau pressant"><span><b>' + esc(pluriel(entrants, 'emprunt', 'emprunts')) + ' à rendre</b><br>' +
+      esc(entrants > 1 ? 'Pensez à les rendre à leurs propriétaires.' : 'Pensez à le rendre à son propriétaire.') + '</span><button class="btn s mini" data-act="voirPrets" data-v="entrant">Voir</button></div>' : '');
+}
+
 /* ---- Vues ---- */
 const VUES = {
   accueil: () => {
@@ -1638,7 +1770,8 @@ const VUES = {
       '<div id="res-accueil">' + resultatsAccueil() + '</div>';
   },
   bibliotheque: () => vueListe('bibliotheque'),
-  envies: () => vueListe('envies')
+  envies: () => vueListe('envies'),
+  prets: () => vuePrets()
 };
 function resultatsAccueil() {
   const q = ETAT_VUES.accueil.q;
@@ -1650,16 +1783,18 @@ function resultatsAccueil() {
   }
   const biblio = livresDe('bibliotheque'), envies = livresDe('envie');
   const recents = trierLivres(biblio.concat(envies), 'ajout', DB.auteurs).slice(0, 12);
-  const auteurs = new Set(biblio.map(l => normaliser((l.auteurs || [])[0])).filter(Boolean)).size;
+  const pretes = lignesOuvertes(DB.prets, 'sortant').length, empruntes = livresDe('emprunte');
+  const chiffre = (n, un, plusieurs) => '<div><b>' + n + '</b><span>' + (n > 1 ? plusieurs : un) + '</span></div>';
   return '<div class="pile" style="margin-top:12px"><button class="btn p scan-gros" data-act="scan">' + ico('code', 28) + 'Scanner un livre</button></div>' +
     '<div class="centre"><button class="lien" data-act="ajouter">Autres façons d’ajouter un livre</button></div>' +
-    bandeauSauvegarde() + bandeauACompleter() +
+    bandeauSauvegarde() + bandeauACompleter() + bandeauxPrets() +
     (DB.livres.length ? '' : calme('Votre bibliothèque attend son premier livre', 'Scannez le code-barres au dos d’un livre : sa fiche se remplit toute seule.')) +
+    (empruntes.length ? '<div class="sec">Emprunts en cours</div><div class="carte">' + trierLivres(empruntes, 'auteur', DB.auteurs).slice(0, 5).map(l => ligneLivre(l)).join('') + '</div>' +
+      (empruntes.length > 5 ? '<div class="centre"><button class="lien" data-act="voirPrets" data-v="entrant">Voir les ' + empruntes.length + ' emprunts</button></div>' : '') : '') +
     (recents.length ? '<div class="sec">Derniers ajouts</div><div class="ajouts">' + recents.map(l =>
       '<button class="gl" data-act="fiche" data-id="' + esc(l.id) + '">' + couv(l, 'cg') + '<small>' + esc(l.titre) + '</small></button>').join('') + '</div>' : '') +
-    (DB.livres.length ? '<div class="chiffres"><div><b>' + biblio.length + '</b><span>' + (biblio.length > 1 ? 'livres' : 'livre') + '</span></div>' +
-      '<div><b>' + auteurs + '</b><span>' + (auteurs > 1 ? 'auteurs' : 'auteur') + '</span></div>' +
-      '<div><b>' + envies.length + '</b><span>' + (envies.length > 1 ? 'envies' : 'envie') + '</span></div></div>' : '');
+    (DB.livres.length ? '<div class="chiffres">' + chiffre(biblio.length, 'livre', 'livres') + chiffre(pretes, 'prêté', 'prêtés') +
+      chiffre(empruntes.length, 'emprunté', 'empruntés') + chiffre(envies.length, 'envie', 'envies') + '</div>' : '');
 }
 function vueListe(vue) {
   const e = ETAT_VUES[vue], r = DB.reglages, f = e.filtres;
@@ -1667,6 +1802,7 @@ function vueListe(vue) {
   if (f.genre) actifs.push(['genre', f.genre]);
   if (f.etiquette) actifs.push(['etiquette', f.etiquette]);
   if (f.aRanger) actifs.push(['aRanger', 'À ranger']);
+  if (f.pretes) actifs.push(['pretes', 'Prêtés']);
   return '<div class="recherche">' + ico('chercher', 20) + '<input type="search" data-rech="' + vue + '" value="' + esc(e.q) +
     '" placeholder="Titre, auteur, série, ISBN…" enterkeyhint="search" autocomplete="off" autocorrect="off" aria-label="Chercher">' +
     (e.q ? '<button class="ic" data-act="effacerRech" data-v="' + vue + '" aria-label="Effacer">' + ico('effacer', 20) + '</button>' : '') + '</div>' +
@@ -1680,7 +1816,7 @@ function vueListe(vue) {
 }
 function livresDeLaVue(vue) {
   const e = ETAT_VUES[vue];
-  return trierLivres(filtrerLivres(rechercherLivres(livresDe(STATUT_VUE[vue]), e.q), e.filtres), DB.reglages.tri, DB.auteurs);
+  return trierLivres(filtrerLivres(rechercherLivres(livresDe(STATUT_VUE[vue]), e.q), e.filtres, DB.prets), DB.reglages.tri, DB.auteurs);
 }
 function resultatsListe(vue) {
   const tous = livresDe(STATUT_VUE[vue]);
@@ -1717,6 +1853,68 @@ function majResultats(vue) {
   }, 120);
 }
 
+/* ---- Onglet Prêts (cahier 7.6) : à surveiller en tête, puis en cours, puis l'historique ---- */
+function personneDe(id) { return DB.personnes.find(p => p.id === id) || null; }
+function nomDe(id) { const p = personneDe(id); return p ? p.nom : 'quelqu’un'; }
+/* Jour LOCAL d'un horodatage ISO (la date du jour de l'iPhone, pas celle de Greenwich). */
+function jourLocal(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function cartePret(p) {
+  const t = aujourdhui(), d = DB.reglages.delaiSurveillance, clos = pretClos(p), alerte = !clos && pretASurveiller(p, t, d);
+  const ouvertes = p.lignes.filter(lg => !lg.issue).length;
+  const quand = clos ? 'du ' + dateEnClair(p.datePret) : dureeDepuis(p.datePret, t);
+  const livres = p.lignes.map(lg => { const l = livreDe(lg.livreId); return '<li' + (lg.issue ? ' class="fait"' : '') + '>' + esc(l ? l.titre : 'Livre supprimé') + '</li>'; });
+  return '<button class="cp' + (alerte ? ' alerte' : clos ? ' clos' : '') + '" data-act="pret" data-id="' + esc(p.id) + '">' +
+    '<span class="qui"><b>' + esc(nomDe(p.personneId)) + '</b><small>' + esc(quand) + '</small></span>' +
+    '<ul>' + livres.slice(0, 4).join('') + (livres.length > 4 ? '<li>et ' + (livres.length - 4) + ' autres</li>' : '') + '</ul>' +
+    (alerte ? '<span class="badge" style="margin-top:6px">' + (p.sens === 'entrant' ? 'À rendre' : 'À surveiller') + '</span> ' : '') +
+    (!clos && p.retourPrevu ? '<small class="doux">Retour prévu le ' + esc(dateEnClair(p.retourPrevu)) + '</small>' : '') +
+    (!clos && ouvertes < p.lignes.length ? '<small class="doux"> · ' + esc(pluriel(p.lignes.length - ouvertes, 'revenu', 'revenus')) + '</small>' : '') +
+    '</button>';
+}
+function vuePrets() {
+  const e = ETAT_VUES.prets, seg = (v, t) => '<button class="' + (e.seg === v ? 'on' : '') + '" data-act="segPrets" data-v="' + v + '">' + t + '</button>';
+  return '<div class="seg large" role="group" aria-label="Prêts">' + seg('sortant', 'Prêtés') + seg('entrant', 'Empruntés') + seg('personnes', 'Personnes') + '</div>' +
+    (e.seg === 'personnes' ? listePersonnes() : listePrets(e.seg));
+}
+function listePrets(sens) {
+  const t = aujourdhui(), d = DB.reglages.delaiSurveillance, e = ETAT_VUES.prets;
+  const tous = DB.prets.filter(p => p.sens === sens).sort(parDateDecroissante);
+  const ouverts = tous.filter(p => !pretClos(p)), clos = tous.filter(pretClos);
+  const alerte = ouverts.filter(p => pretASurveiller(p, t, d)), enCours = ouverts.filter(p => !pretASurveiller(p, t, d));
+  const bouton = '<div class="pile" style="margin-top:12px"><button class="btn p" data-act="nouveauPret" data-v="' + sens + '">' +
+    ico('plus', 22) + (sens === 'entrant' ? 'On m’a prêté un livre' : 'Prêter un livre') + '</button></div>';
+  if (!tous.length) {
+    return bouton + (sens === 'entrant'
+      ? calme('Aucun livre emprunté', 'Notez ici les livres qu’on vous prête : l’appli vous rappellera de les rendre.')
+      : calme('Aucun livre prêté', 'Notez chaque prêt : l’appli vous dira quand un livre tarde à revenir.'));
+  }
+  const histo = e.toutHisto ? clos : clos.slice(0, 15);
+  return bouton +
+    (alerte.length ? '<div class="sec">' + (sens === 'entrant' ? 'À rendre' : 'À surveiller') + ' <small>' + alerte.length + '</small></div>' + alerte.map(cartePret).join('') : '') +
+    (enCours.length ? '<div class="sec">En cours <small>' + enCours.length + '</small></div>' + enCours.map(cartePret).join('') : '') +
+    (!ouverts.length ? '<p class="doux" style="margin-top:14px">' + (sens === 'entrant' ? 'Tous les livres empruntés ont été rendus.' : 'Tous les livres prêtés sont revenus.') + '</p>' : '') +
+    (clos.length ? '<div class="sec">Historique <small>' + clos.length + '</small></div>' + histo.map(cartePret).join('') +
+      (histo.length < clos.length ? '<div class="centre"><button class="lien" data-act="toutHisto">Voir tout l’historique</button></div>' : '') : '');
+}
+function listePersonnes() {
+  const ps = trierPersonnes(DB.personnes);
+  const bouton = '<div class="pile" style="margin-top:12px"><button class="btn s" data-act="nouvellePersonne">' + ico('plus', 22) + 'Ajouter une personne</button></div>';
+  if (!ps.length) return bouton + calme('Le carnet est vide', 'Les personnes s’ajoutent toutes seules quand vous notez un prêt.');
+  const ouvertes = lignesOuvertes(DB.prets);
+  return bouton + '<div class="carte" style="margin-top:12px">' + ps.map(p => {
+    const chez = ouvertes.filter(o => o.pret.personneId === p.id && o.pret.sens === 'sortant').length;
+    const de = ouvertes.filter(o => o.pret.personneId === p.id && o.pret.sens === 'entrant').length;
+    const detail = [chez ? pluriel(chez, 'livre prêté', 'livres prêtés') : '', de ? pluriel(de, 'livre emprunté', 'livres empruntés') : ''].filter(Boolean).join(' · ') ||
+      pluriel(pretsDeLaPersonne(p.id, DB.prets).length, 'prêt') + ' dans l’historique';
+    return '<button class="choix" data-act="personne" data-id="' + esc(p.id) + '"><span style="flex:1"><b>' + esc(p.nom) + '</b><br><small class="doux">' + esc(detail) + '</small></span>' +
+      ico('retour', 20).replace('<svg ', '<svg style="transform:rotate(180deg)" ') + '</button>';
+  }).join('') + '</div>';
+}
+
 /* =========================================================================
    Feuilles empilées (repris de Chez Nini, simplifié pour l'iPhone : chaque feuille couvre
    l'écran, la précédente reste dessous).
@@ -1724,7 +1922,12 @@ function majResultats(vue) {
 const PILE = [];
 const FEUILLES = {};
 function haut() { return PILE[PILE.length - 1] || null; }
+/* La feuille qui contient un élément : une saisie s'écrit toujours dans SA feuille. */
+function feuilleDe(el) { for (let i = PILE.length - 1; i >= 0; i--) if (PILE[i].el.contains(el)) return PILE[i]; return null; }
 function ouvrir(type, etat) {
+  /* Le champ en cours de saisie reste dessous : on le quitte, sinon le clavier continuerait à y
+     écrire alors qu'une autre feuille est affichée (constaté en v2.0 avant publication). */
+  if (document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
   const s = { type: type, etat: etat || {} };
   if (FEUILLES[type].init) FEUILLES[type].init(s.etat);
   s.el = document.createElement('div');
@@ -1827,11 +2030,17 @@ FEUILLES.resultat = {
         ls.map(l => '<div class="carte situation' + (l.statut === 'archive' ? ' archive' : '') + '">' + ico('alerte', 20) + '<span>' + esc(situationLivre(l, DB)) +
           (ls.length > 1 ? ' (exemplaire ' + (+l.exemplaire || 1) + ')' : '') + '</span></div>').join('') +
         '<div class="pile" style="margin-top:16px">' +
+        ls.map(l => { const o = ligneOuverte(l.id, DB.prets); return o ? boutonIssue(o.pret, l.id, 'rendu', o.pret.sens === 'sortant' ? 'Il est revenu' : 'Rendu au prêteur') : ''; }).join('') +
         (ls.some(l => l.statut === 'envie') ? '<button class="btn p" data-act="achete" data-id="' + esc(ls.find(l => l.statut === 'envie').id) + '">Je l’ai acheté</button>' : '') +
         '<button class="btn s" data-act="fiche" data-id="' + esc(l0.id) + '">Voir la fiche</button>' +
         '<button class="btn s" data-act="exemplaire" data-id="' + esc(l0.id) + '">Ajouter quand même un exemplaire</button></div>';
     }
     if (e.chargement) return '<div class="calme"><span class="roue"></span><span>Recherche du livre…</span><span class="petit">ISBN ' + esc(e.isbn13) + '</span></div>';
+    if (e.erreur && e.destination === 'emprunte') {
+      return '<div class="carte situation">' + ico('alerte', 20) + '<span>' + esc(e.erreur) + '</span></div>' +
+        '<p class="doux">Sans réponse de la base de livres, saisissez la fiche du livre emprunté à la main.</p>' +
+        '<div class="pile"><button class="btn p" data-act="manuel" data-isbn="' + esc(e.isbn13) + '">Saisir à la main</button></div>';
+    }
     if (e.erreur) {
       return '<div class="carte situation">' + ico('alerte', 20) + '<span>' + esc(e.erreur) + '</span></div>' +
         '<p class="doux">Le livre est gardé de côté : il se complétera tout seul depuis l’accueil, quand le réseau reviendra.</p>' +
@@ -1851,7 +2060,8 @@ FEUILLES.resultat = {
       champ('Genre', selectGenre('fiche.genre', f.genre), f.genre ? 'Proposé d’après la base de livres : vous pouvez le changer.' : '') +
       '<div class="centre"><button class="lien" data-act="modifierAvant">Corriger la fiche avant de l’ajouter</button></div>';
   },
-  pied: e => e.fiche && !(e.existants && e.existants.length) ?
+  pied: e => e.fiche && e.destination === 'emprunte' ? '<button class="btn p" data-act="ajouterFiche" data-v="emprunte">Ajouter à l’emprunt</button>' :
+    e.fiche && !(e.existants && e.existants.length) ?
     '<button class="btn p" data-act="ajouterFiche" data-v="' + (e.destination === 'envie' ? 'envie' : 'bibliotheque') + '">' + (e.destination === 'envie' ? 'Ajouter aux envies' : 'Ajouter à la bibliothèque') + '</button>' +
     '<button class="btn s" data-act="ajouterFiche" data-v="' + (e.destination === 'envie' ? 'bibliotheque' : 'envie') + '">' + (e.destination === 'envie' ? 'Ajouter à la bibliothèque' : 'Ajouter aux envies') + '</button>' : ''
 };
@@ -1911,12 +2121,20 @@ FEUILLES.fiche = {
     if ((+l.exemplaire || 1) > 1 || livresDeIsbn(DB.livres, l.isbn13).length > 1) ajout('Exemplaire', 'n° ' + (+l.exemplaire || 1));
     if ((l.auteurs || [])[0]) ajout('Rangé à', nomTriAuteur(l.auteurs[0], DB.auteurs));
     ajout('Ajouté le', dateEnClair(l.ajouteLe));
-    const o = ligneOuverte(l.id, DB.prets);
-    const situation = l.statut === 'bibliotheque' && !(o && o.pret.sens === 'sortant') ? 'À la maison' : situationLivre(l, DB);
+    const o = ligneOuverte(l.id, DB.prets), t = aujourdhui();
+    const alerte = !!o && ligneASurveiller(o.pret, o.ligne, t, DB.reglages.delaiSurveillance);
+    /* « Prêté à Sophie depuis 94 jours » (cahier 7.3) ; un appui ouvre la fiche de prêt. */
+    const situation = o ? (o.pret.sens === 'sortant' ? 'Prêté à ' : 'Emprunté à ') + nomDe(o.pret.personneId) + ' ' + dureeDepuis(o.pret.datePret, t) +
+        (alerte ? (o.pret.sens === 'sortant' ? ' · à surveiller' : ' · à rendre') : '')
+      : l.statut === 'bibliotheque' ? 'À la maison' : situationLivre(l, DB);
+    const histo = pretsDuLivre(l.id, DB.prets);
     const photo = l.couverture.source === 'photo';
     return '<div class="fiche-hd">' + couv(l, 'cf') + '<div><h2>' + esc(l.titre) + '</h2>' + (l.sousTitre ? '<p class="st">' + esc(l.sousTitre) + '</p>' : '') +
       '<div style="margin-top:8px">' + ((l.auteurs || []).map(a => '<button class="auteur" data-act="auteurLivres" data-v="' + esc(a) + '">' + esc(a) + '</button>').join('<br>') || '<span class="doux">Auteur inconnu</span>') + '</div></div></div>' +
-      '<div class="carte situation' + (l.statut === 'archive' ? ' archive' : '') + '">' + ico(l.statut === 'archive' ? 'alerte' : 'livre', 20) + '<span>' + esc(situation) + '</span></div>' +
+      (o ? '<button class="carte situation' + (alerte ? ' archive' : '') + '" data-act="pret" data-id="' + esc(o.pret.id) + '" style="width:100%;text-align:left;color:' + (alerte ? 'var(--alert)' : 'inherit') + '">' +
+          ico(alerte ? 'alerte' : 'prets', 20) + '<span style="flex:1">' + esc(situation) + '</span>' + ico('retour', 18).replace('<svg ', '<svg style="transform:rotate(180deg)" ') + '</button>'
+        : '<div class="carte situation' + (l.statut === 'archive' && !(l.archive && l.archive.motif === 'rendu') ? ' archive' : '') + '">' +
+          ico(l.statut === 'archive' && !(l.archive && l.archive.motif === 'rendu') ? 'alerte' : 'livre', 20) + '<span>' + esc(situation) + '</span></div>') +
       (l.editionApprochee ? '<div class="bandeau"><span>Édition approchée : la fiche peut décrire une autre édition que votre exemplaire.</span><button class="btn s mini" data-act="preciser" data-id="' + esc(l.id) + '">Scanner</button></div>' : '') +
       ((l.genre || (l.etiquettes || []).length) ? '<div class="puces" style="margin-top:12px">' + (l.genre ? '<span class="puce on">' + esc(l.genre) + '</span>' : '') +
         (l.etiquettes || []).map(t => '<span class="puce">' + esc(t) + '</span>').join('') + '</div>' : '<div class="puces" style="margin-top:12px"><span class="puce">Sans genre</span></div>') +
@@ -1924,17 +2142,25 @@ FEUILLES.fiche = {
       (l.note ? '<div class="sec">Note</div><div class="carte note-main">' + esc(l.note) + '</div>' : '') +
       (l.resume ? '<div class="sec">Résumé</div><div class="carte resume' + (e.resumeOuvert ? '' : ' plie') + '">' + esc(l.resume) + '</div>' +
         (l.resume.length > 280 ? '<button class="lien" data-act="replierResume">' + (e.resumeOuvert ? 'Replier le résumé' : 'Lire tout le résumé') + '</button>' : '') : '') +
+      (histo.length ? '<div class="sec">Prêts <small>' + histo.length + '</small></div><div class="carte">' + histo.map(p => {
+        const lg = p.lignes.find(x => x.livreId === l.id), entrant = p.sens === 'entrant';
+        const fin = !lg.issue ? (entrant ? 'en cours' : 'pas encore revenu') : lg.issue === 'perdu' ? 'perdu' : (entrant ? 'rendu le ' : 'revenu le ') + dateEnClair(lg.le);
+        return '<button class="choix" data-act="pret" data-id="' + esc(p.id) + '"><span style="flex:1"><b>' + esc((entrant ? 'Emprunté à ' : 'Prêté à ') + nomDe(p.personneId)) + '</b><br>' +
+          '<small class="doux">' + esc('le ' + dateEnClair(p.datePret) + ' · ' + fin) + '</small></span>' + ico('retour', 20).replace('<svg ', '<svg style="transform:rotate(180deg)" ') + '</button>';
+      }).join('') + '</div>' : '') +
       '<div class="actions">' +
       (l.statut === 'envie' ? '<button class="btn p" data-act="achete" data-id="' + esc(l.id) + '" style="grid-column:1/-1">Je l’ai acheté</button>' : '') +
+      (l.statut === 'bibliotheque' && !o ? '<button class="btn p" data-act="preterLivre" data-id="' + esc(l.id) + '" style="grid-column:1/-1">' + ico('prets', 22) + 'Prêter ce livre</button>' : '') +
+      (o ? boutonIssue(o.pret, l.id, 'rendu', o.pret.sens === 'sortant' ? 'Il est revenu' : 'Rendu au prêteur', 'p', 'grid-column:1/-1') : '') +
       '<button class="btn s" data-act="modifier" data-id="' + esc(l.id) + '">Modifier</button>' +
       '<button class="btn s" data-act="photo" data-id="' + esc(l.id) + '">' + (photo ? 'Autre photo' : 'Photographier') + '</button>' +
       ((l.auteurs || [])[0] ? '<button class="btn s" data-act="nomTri" data-id="' + esc(l.id) + '">Nom de tri</button>' : '') +
       (photo ? '<button class="btn s" data-act="retirerPhoto" data-id="' + esc(l.id) + '">Retirer la photo</button>' : '') +
-      (l.statut === 'archive' ? '<button class="btn s" data-act="desarchiver" data-id="' + esc(l.id) + '">Remettre dans la bibliothèque</button>'
-        : '<button class="btn s" data-act="archiver" data-id="' + esc(l.id) + '">Archiver</button>') +
+      (l.statut === 'archive' ? (l.archive && l.archive.motif === 'rendu' ? '' : '<button class="btn s" data-act="desarchiver" data-id="' + esc(l.id) + '">Remettre dans la bibliothèque</button>')
+        : peutArchiver(l.id, DB.prets) ? '<button class="btn s" data-act="archiver" data-id="' + esc(l.id) + '">Archiver</button>' : '') +
       (peutSupprimer(l.id, DB.prets) ? '<button class="btn d" data-act="supprimer" data-id="' + esc(l.id) + '">Supprimer</button>' : '') +
       '</div>' +
-      '<p class="petit doux" style="margin-top:14px">Archiver : le livre a quitté la maison (donné, vendu, perdu…) ; sa fiche est gardée. Supprimer : seulement pour une erreur de saisie.</p>';
+      (l.statut !== 'archive' && peutArchiver(l.id, DB.prets) ? '<p class="petit doux" style="margin-top:14px">Archiver : le livre a quitté la maison (donné, vendu, perdu…) ; sa fiche est gardée. Supprimer : seulement pour une erreur de saisie.</p>' : '');
   }
 };
 
@@ -1982,6 +2208,205 @@ FEUILLES.archiver = {
   pied: () => '<button class="btn p" data-act="confirmerArchive">Archiver</button>'
 };
 
+/* =========================================================================
+   Prêts et emprunts (lot 2, cahier 5.11 et 7.6)
+   ========================================================================= */
+function pretDe(id) { return DB.prets.find(p => p.id === id) || null; }
+function ajouterJours(iso, n) {
+  const p = String(iso).split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
+  return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+}
+/* Les personnes des derniers prêts d'abord, pour les choisir d'un toucher. */
+function personnesRecentes(n) {
+  const vu = {}, out = [];
+  DB.prets.slice().sort(parDateDecroissante).forEach(p => { if (!vu[p.personneId]) { vu[p.personneId] = 1; const x = personneDe(p.personneId); if (x) out.push(x); } });
+  DB.personnes.slice().reverse().forEach(x => { if (!vu[x.id]) { vu[x.id] = 1; out.push(x); } });
+  return out.slice(0, n);
+}
+function boutonIssue(p, livreId, issue, texte, cls, style) {
+  return '<button class="btn ' + (cls || 'p') + '" data-act="issue" data-id="' + esc(p.id) + '" data-livre="' + esc(livreId) + '" data-v="' + issue + '"' + (style ? ' style="' + style + '"' : '') + '>' + esc(texte) + '</button>';
+}
+
+/* ---- Fiche de prêt : la carte d'une bibliothèque, un livre par ligne, chacun revient seul ---- */
+FEUILLES.pret = {
+  titre: e => { const p = pretDe(e.id); return p && p.sens === 'entrant' ? 'Fiche d’emprunt' : 'Fiche de prêt'; },
+  corps: e => {
+    const p = pretDe(e.id);
+    if (!p) return '<p class="doux">Ce prêt n’existe plus.</p>';
+    const t = aujourdhui(), d = DB.reglages.delaiSurveillance, entrant = p.sens === 'entrant', nom = nomDe(p.personneId), clos = pretClos(p);
+    const alerte = !clos && pretASurveiller(p, t, d);
+    const rg = (k, v) => '<div class="rg"><span>' + esc(k) + '</span><b>' + v + '</b></div>';
+    const lignes = p.lignes.map(lg => {
+      const l = livreDe(lg.livreId), al = ligneASurveiller(p, lg, t, d);
+      const etat = lg.issue === 'rendu' ? (entrant ? 'Rendu le ' : 'Revenu le ') + dateEnClair(lg.le)
+        : lg.issue === 'perdu' ? 'Perdu (noté le ' + dateEnClair(lg.le) + ')'
+        : (entrant ? 'Chez vous ' : 'Chez ' + nom + ' ') + dureeDepuis(p.datePret, t) + (al ? (entrant ? ' · à rendre' : ' · à surveiller') : '');
+      const boutons = lg.issue || !l ? '' : boutonIssue(p, l.id, 'rendu', 'Rendu', 'p mini') + (entrant ? '' : boutonIssue(p, l.id, 'perdu', 'Perdu', 's mini'));
+      return '<div class="lp">' + (l ? couv(l, 'c40') : '') + '<span class="tx"' + (l ? ' data-act="fiche" data-id="' + esc(l.id) + '" role="button" tabindex="0"' : '') + '><b>' +
+        esc(l ? l.titre : 'Livre supprimé') + '</b><small' + (al ? ' class="al"' : '') + '>' + esc(etat) + '</small></span>' + (boutons ? '<span class="bt">' + boutons + '</span>' : '') + '</div>';
+    }).join('');
+    const supprimable = peutSupprimerPret(jourLocal(p.creeLe), t);
+    return '<div class="fp"><h3>' + (entrant ? 'Fiche d’emprunt' : 'Fiche de prêt') + '</h3>' +
+      rg(entrant ? 'Prêté par' : 'Prêté à', '<button class="auteur" data-act="personne" data-id="' + esc(p.personneId) + '">' + esc(nom) + '</button>') +
+      rg(entrant ? 'Emprunté le' : 'Prêté le', esc(dateEnClair(p.datePret))) +
+      rg('Retour prévu', p.retourPrevu ? esc(dateEnClair(p.retourPrevu)) : '<span class="doux" style="font-weight:400">Pas de date</span>') +
+      (p.note ? rg('Note', '<span style="font-weight:400;white-space:pre-line">' + esc(p.note) + '</span>') : '') +
+      rg('État', clos ? 'Terminé' : alerte ? '<span class="badge">' + (entrant ? 'À rendre' : 'À surveiller') + '</span>' : 'En cours') + '</div>' +
+      '<div class="sec">' + (p.lignes.length > 1 ? 'Livres' : 'Livre') + ' <small>' + p.lignes.length + '</small></div><div class="fp" style="padding-top:2px;padding-bottom:2px">' + lignes + '</div>' +
+      (!clos && !p.retourPrevu ? '<p class="petit doux" style="margin-top:10px">Sans date de retour, ' + (entrant ? 'cet emprunt' : 'ce prêt') + ' passe « à surveiller » après ' + d + ' jours, le ' + esc(dateEnClair(ajouterJours(p.datePret, d + 1))) + '.</p>' : '') +
+      '<div class="actions"><button class="btn s" data-act="modifierPret" data-id="' + esc(p.id) + '"' + (supprimable ? '' : ' style="grid-column:1/-1"') + '>Modifier</button>' +
+      (supprimable ? '<button class="btn d" data-act="supprimerPret" data-id="' + esc(p.id) + '">Supprimer</button>' : '') + '</div>' +
+      '<p class="petit doux" style="margin-top:12px">' + (supprimable ? 'Supprimer est possible aujourd’hui seulement, en cas d’erreur. Ensuite, la fiche reste dans l’historique.' : 'Cette fiche reste dans l’historique du livre et de ' + esc(nom) + '.') + '</p>';
+  }
+};
+
+/* ---- Nouveau prêt, nouvel emprunt, ou modification (personne, dates, note) ---- */
+function resultatsPret(e) {
+  const q = nettoyerEspaces(e.q);
+  if (!q) return '';
+  const r = trierLivres(rechercherLivres(livresDe('bibliotheque'), q), 'auteur', DB.auteurs).filter(l => e.livres.indexOf(l.id) < 0);
+  if (!r.length) return '<p class="compte">Aucun livre de votre bibliothèque ne correspond.</p>';
+  return '<div class="carte" style="margin-top:8px">' + r.slice(0, 30).map(l => ligneOuverte(l.id, DB.prets)
+    ? '<div class="li">' + couv(l, 'c40') + '<span class="tx"><b>' + esc(l.titre) + '</b><small>' + sousLigne(l) + '</small><small class="al">' + esc(situationLivre(l, DB)) + '</small></span></div>'
+    : '<button class="li" data-act="ajouterAuPret" data-id="' + esc(l.id) + '">' + couv(l, 'c40') + '<span class="tx"><b>' + esc(l.titre) + '</b><small>' + sousLigne(l) + '</small></span>' +
+      '<span style="color:var(--accentink)">' + ico('plus', 24) + '</span></button>').join('') + '</div>' +
+    (r.length > 30 ? '<p class="compte">Précisez la recherche pour voir les autres.</p>' : '');
+}
+function aideNom(e) {
+  return nettoyerEspaces(e.nom) && !personneParNom(DB.personnes, e.nom) ? 'Nouveau nom : « ' + nettoyerEspaces(e.nom) + ' » entrera dans le carnet.' : '';
+}
+let minuterieRechPret = 0;
+FEUILLES.pretEdition = {
+  titre: e => e.mode === 'modifier' ? (e.sens === 'entrant' ? 'Modifier l’emprunt' : 'Modifier le prêt') : e.sens === 'entrant' ? 'Nouvel emprunt' : 'Nouveau prêt',
+  init: e => {
+    e.sens = e.sens === 'entrant' ? 'entrant' : 'sortant'; e.nom = e.nom || ''; e.datePret = e.datePret || aujourdhui();
+    e.retourPrevu = e.retourPrevu || ''; e.note = e.note || ''; e.livres = e.livres || []; e.fiches = e.fiches || []; e.q = '';
+    if (e.sens === 'entrant') e.destination = 'emprunte';
+  },
+  corps: e => {
+    const entrant = e.sens === 'entrant', modif = e.mode === 'modifier';
+    const recents = personnesRecentes(6).filter(p => normaliser(p.nom) !== normaliser(e.nom));
+    let livres = '';
+    if (modif) {
+      const p = pretDe(e.id);
+      livres = '<div class="sec">' + (p && p.lignes.length > 1 ? 'Livres' : 'Livre') + '</div><div class="carte">' + (p ? p.lignes.map(lg => { const l = livreDe(lg.livreId); return l ? ligneLivre(l) : ''; }).join('') : '') + '</div>' +
+        '<p class="petit doux">Chaque livre se marque rendu depuis la fiche de prêt.</p>';
+    } else if (entrant) {
+      livres = '<div class="sec">' + (e.fiches.length > 1 ? 'Livres empruntés' : 'Livre emprunté') + '</div>' +
+        (e.fiches.length ? '<div class="carte">' + e.fiches.map((f, i) => '<div class="li">' + couv(f, 'c40') + '<span class="tx"><b>' + esc(f.titre) + '</b><small>' +
+          esc(auteursCourts(f) || 'Auteur inconnu') + '</small></span><button class="retirer" data-act="retirerFiche" data-v="' + i + '" aria-label="Retirer">' + ico('effacer', 22) + '</button></div>').join('') + '</div>' : '') +
+        '<div class="pile" style="margin-top:10px"><button class="btn ' + (e.fiches.length ? 's' : 'p') + '" data-act="scan">' + ico('code', 22) + (e.fiches.length ? 'Scanner un autre livre' : 'Scanner le livre') + '</button>' +
+        '<button class="btn s" data-act="ajouter">Autres façons de l’ajouter</button></div>';
+    } else {
+      livres = '<div class="sec">' + (e.livres.length > 1 ? 'Livres prêtés' : 'Livre prêté') + ' <small>' + e.livres.length + '</small></div>' +
+        (e.livres.length ? '<div class="carte">' + e.livres.map((id, i) => { const l = livreDe(id); return l ? '<div class="li">' + couv(l, 'c40') + '<span class="tx"><b>' + esc(l.titre) + '</b><small>' +
+          sousLigne(l) + '</small></span><button class="retirer" data-act="retirerDuPret" data-v="' + i + '" aria-label="Retirer">' + ico('effacer', 22) + '</button></div>' : ''; }).join('') + '</div>' : '') +
+        '<div class="pile" style="margin-top:10px"><button class="btn s" data-act="scanPret">' + ico('code', 22) + 'Scanner les livres</button></div>' +
+        '<div class="recherche" style="margin-top:10px">' + ico('chercher', 20) + '<input type="search" data-k="q" value="' + esc(e.q) + '" placeholder="Ou cherchez dans votre bibliothèque" enterkeyhint="search" autocomplete="off" autocorrect="off" aria-label="Chercher un livre à prêter"></div>' +
+        '<div id="pretRes">' + resultatsPret(e) + '</div>';
+    }
+    return erreurHtml(e.erreur) +
+      champ(entrant ? 'Qui vous l’a prêté ?' : 'À qui le prêtez-vous ?', entree('nom', e.nom, 'list="dl-personnes" autocapitalize="words" autocomplete="off" autocorrect="off" placeholder="Prénom ou nom"')) +
+      '<div class="aide" id="aideNom">' + esc(aideNom(e)) + '</div>' +
+      '<datalist id="dl-personnes">' + trierPersonnes(DB.personnes).map(p => '<option value="' + esc(p.nom) + '">').join('') + '</datalist>' +
+      (recents.length ? '<div class="puces">' + recents.map(p => '<button class="puce" data-act="choisirPersonne" data-v="' + esc(p.nom) + '">' + esc(p.nom) + '</button>').join('') + '</div>' : '') +
+      '<div class="rangee"><div>' + champ(entrant ? 'Emprunté le' : 'Prêté le', '<input type="date" data-k="datePret" value="' + esc(e.datePret) + '" max="' + aujourdhui() + '">') + '</div>' +
+      '<div>' + champ('Retour prévu', '<input type="date" data-k="retourPrevu" value="' + esc(e.retourPrevu) + '">') + '</div></div>' +
+      '<div class="aide">Retour prévu : facultatif. Sans date, ' + (entrant ? 'l’emprunt' : 'le prêt') + ' passe « à surveiller » après ' + DB.reglages.delaiSurveillance + ' jours.</div>' +
+      livres +
+      champ('Note', '<textarea data-k="note" rows="2" style="min-height:70px" autocapitalize="sentences">' + esc(e.note) + '</textarea>');
+  },
+  pied: e => '<button class="btn p" data-act="enregistrerPret">' + (e.mode === 'modifier' ? 'Enregistrer' : e.sens === 'entrant' ? 'Enregistrer l’emprunt' : 'Enregistrer le prêt') + '</button>',
+  surSaisie: (s, cle) => {
+    if (cle === 'nom') { const z = s.el.querySelector('#aideNom'); if (z) z.textContent = aideNom(s.etat); }
+    if (cle === 'q') {
+      clearTimeout(minuterieRechPret);
+      minuterieRechPret = setTimeout(() => { const z = s.el.querySelector('#pretRes'); if (z) { z.innerHTML = resultatsPret(s.etat); hydraterPhotos(z); } }, 120);
+    }
+  }
+};
+/* Un livre ajouté depuis le parcours d'ajout (scan, ISBN, recherche, saisie) rejoint l'emprunt en
+   préparation : il ne devient un livre de l'appli qu'à l'enregistrement de l'emprunt. */
+function ajouterAuBrouillonEmprunt(f) {
+  const pe = PILE.slice().reverse().find(p => p.type === 'pretEdition');
+  if (!pe) { fermerParcoursAjout(); return; }
+  pe.etat.fiches.push(JSON.parse(JSON.stringify(f)));
+  pe.etat.erreur = '';
+  fermerParcoursAjout();
+  toast('Ajouté à l’emprunt : ' + f.titre);
+}
+
+/* ---- Issue d'une ligne : rendu (date du jour, modifiable) ou perdu ---- */
+FEUILLES.issue = {
+  titre: e => { const p = pretDe(e.id); return e.issue === 'perdu' ? 'Livre perdu' : p && p.sens === 'entrant' ? 'Rendu au prêteur' : 'Livre revenu'; },
+  init: e => { e.le = e.le || aujourdhui(); },
+  corps: e => {
+    const p = pretDe(e.id), l = livreDe(e.livre);
+    if (!p || !l) return '<p class="doux">Ce prêt n’existe plus.</p>';
+    const nom = nomDe(p.personneId), titre = '<b>' + esc(l.titre) + '</b>';
+    const texte = e.issue === 'perdu'
+      ? '<p>' + titre + ' n’est jamais revenu de chez <b>' + esc(nom) + '</b>.</p><div class="carte situation archive">' + ico('alerte', 20) +
+        '<span>Le livre sera archivé avec le motif « Perdu ». Le prêt reste dans l’historique de ' + esc(nom) + '.</span></div>'
+      : p.sens === 'entrant'
+        ? '<p>Vous avez rendu ' + titre + ' à <b>' + esc(nom) + '</b>.</p><p class="doux">Il quitte vos emprunts. Sa fiche reste dans les livres archivés, avec cet emprunt.</p>'
+        : '<p>' + titre + ' est revenu de chez <b>' + esc(nom) + '</b>. Il reprend sa place dans votre bibliothèque.</p>';
+    return texte + champ(e.issue === 'perdu' ? 'Noté le' : 'Rendu le', '<input type="date" data-k="le" value="' + esc(e.le) + '" max="' + aujourdhui() + '">') + erreurHtml(e.erreur);
+  },
+  pied: e => '<button class="btn ' + (e.issue === 'perdu' ? 'd' : 'p') + '" data-act="confirmerIssue">' + (e.issue === 'perdu' ? 'Confirmer : il est perdu' : 'Confirmer le retour') + '</button>'
+};
+
+/* ---- Fiche personne : livres chez elle, emprunts, historique, téléphone et note ---- */
+FEUILLES.personne = {
+  titre: e => { const p = personneDe(e.id); return p ? p.nom : 'Personne'; },
+  corps: e => {
+    const p = personneDe(e.id);
+    if (!p) return '<p class="doux">Cette personne n’est plus dans le carnet.</p>';
+    const ouvertes = lignesOuvertes(DB.prets).filter(o => o.pret.personneId === p.id);
+    const chez = ouvertes.filter(o => o.pret.sens === 'sortant'), de = ouvertes.filter(o => o.pret.sens === 'entrant');
+    const histo = pretsDeLaPersonne(p.id, DB.prets).filter(pretClos);
+    /* Sur la fiche de la personne, son nom ne se répète pas : la ligne dit depuis quand. */
+    const t = aujourdhui();
+    const livre = o => {
+      const l = livreDe(o.ligne.livreId); if (!l) return '';
+      const al = ligneASurveiller(o.pret, o.ligne, t, DB.reglages.delaiSurveillance);
+      return '<div class="li" data-act="fiche" data-id="' + esc(l.id) + '" role="button" tabindex="0">' + couv(l, 'c40') + '<span class="tx"><b>' + esc(l.titre) + '</b><small>' + sousLigne(l) + '</small>' +
+        '<small class="' + (al ? 'al' : 'doux') + '">' + esc('Le ' + dateEnClair(o.pret.datePret) + ' · ' + dureeDepuis(o.pret.datePret, t) + (al ? (o.pret.sens === 'entrant' ? ' · à rendre' : ' · à surveiller') : '')) + '</small></span></div>';
+    };
+    return (p.telephone || p.note ? '<dl class="carte infos">' + (p.telephone ? '<dt>Téléphone</dt><dd>' + esc(p.telephone) + '</dd>' : '') +
+        (p.note ? '<dt>Note</dt><dd style="white-space:pre-line">' + esc(p.note) + '</dd>' : '') + '</dl>' : '') +
+      '<div class="sec">Vos livres chez ' + esc(p.nom) + ' <small>' + chez.length + '</small></div>' +
+      (chez.length ? '<div class="carte">' + chez.map(livre).join('') + '</div>' : '<p class="doux" style="margin:4px 0">Aucun en ce moment.</p>') +
+      (de.length ? '<div class="sec">Prêtés par ' + esc(p.nom) + ' <small>' + de.length + '</small></div><div class="carte">' + de.map(livre).join('') + '</div>' : '') +
+      (histo.length ? '<div class="sec">Historique <small>' + histo.length + '</small></div>' + histo.map(cartePret).join('') : '') +
+      '<div class="actions"><button class="btn p" data-act="nouveauPret" data-v="sortant" data-nom="' + esc(p.nom) + '" style="grid-column:1/-1">Prêter un livre à ' + esc(p.nom) + '</button>' +
+      '<button class="btn s" data-act="nouveauPret" data-v="entrant" data-nom="' + esc(p.nom) + '">Noter un emprunt</button>' +
+      '<button class="btn s" data-act="modifierPersonne" data-id="' + esc(p.id) + '">Modifier</button>' +
+      (peutSupprimerPersonne(p.id, DB.prets) ? '<button class="btn d" data-act="supprimerPersonne" data-id="' + esc(p.id) + '" style="grid-column:1/-1">Retirer du carnet</button>' : '') + '</div>';
+  }
+};
+FEUILLES.personneEdition = {
+  titre: e => e.mode === 'modifier' ? 'Modifier' : 'Nouvelle personne',
+  corps: e => erreurHtml(e.erreur) +
+    champ('Nom', entree('nom', e.nom, 'autocapitalize="words" autocomplete="off" autocorrect="off" placeholder="Prénom ou nom"'), 'Tel que vous le dites : « Sophie », « Tante Agnès »…') +
+    champ('Téléphone', entree('telephone', e.telephone, 'type="tel" inputmode="tel" autocomplete="off"'), 'Facultatif.') +
+    champ('Note', '<textarea data-k="note" rows="3" autocapitalize="sentences">' + esc(e.note) + '</textarea>'),
+  pied: () => '<button class="btn p" data-act="enregistrerPersonne">Enregistrer</button>'
+};
+
+/* ---- Délai de surveillance des prêts sans date de retour (cahier 7.7) ---- */
+FEUILLES.delai = {
+  titre: () => 'Délai de surveillance',
+  init: e => { e.delai = String(DB.reglages.delaiSurveillance); },
+  corps: e => {
+    const choix = [30, 60, 90, 120, 180, 365];
+    if (choix.indexOf(+e.delai) < 0) choix.push(+e.delai);
+    return '<p>Un prêt ou un emprunt <b>sans date de retour</b> passe « à surveiller » après ce délai. Avec une date de retour, c’est le lendemain de cette date.</p>' +
+      champ('Délai', '<select data-k="delai">' + choix.sort((a, b) => a - b).map(n => '<option value="' + n + '"' + (+e.delai === n ? ' selected' : '') + '>' +
+        (n === 365 ? 'Un an' : n % 30 === 0 && n <= 180 ? (n / 30) + ' mois (' + n + ' jours)' : n + ' jours') + '</option>').join('') + '</select>');
+  },
+  pied: () => '<button class="btn p" data-act="enregistrerDelai">Enregistrer</button>'
+};
+
 /* ---- Filtres (cahier 7.2) ---- */
 FEUILLES.filtres = {
   titre: () => 'Filtres',
@@ -1989,13 +2414,15 @@ FEUILLES.filtres = {
     const f = ETAT_VUES[e.vue].filtres, base = livresDe(STATUT_VUE[e.vue]);
     const nbGenre = g => base.filter(l => l.genre === g).length;
     const etiq = toutesEtiquettes().filter(x => base.some(l => (l.etiquettes || []).some(t => normaliser(t) === normaliser(x.nom))));
-    const nRanger = base.filter(aRanger).length;
+    const nRanger = base.filter(aRanger).length, nPretes = base.filter(l => estPrete(l.id, DB.prets)).length;
     return '<label class="champ">Genre</label><div class="puces"><button class="puce' + (f.genre ? '' : ' on') + '" data-act="filtre" data-k="genre" data-v="">Tous</button>' +
       DB.reglages.genres.map(g => '<button class="puce' + (f.genre === g ? ' on' : '') + '" data-act="filtre" data-k="genre" data-v="' + esc(g) + '">' + esc(g) + ' · ' + nbGenre(g) + '</button>').join('') + '</div>' +
       (etiq.length ? '<label class="champ">Étiquette</label><div class="puces"><button class="puce' + (f.etiquette ? '' : ' on') + '" data-act="filtre" data-k="etiquette" data-v="">Toutes</button>' +
         etiq.map(x => '<button class="puce' + (normaliser(f.etiquette) === normaliser(x.nom) ? ' on' : '') + '" data-act="filtre" data-k="etiquette" data-v="' + esc(x.nom) + '">' + esc(x.nom) + '</button>').join('') + '</div>' : '') +
       '<label class="champ">À ranger</label><div class="carte"><label class="choix"><input type="checkbox" data-act="filtre" data-k="aRanger"' + (f.aRanger ? ' checked' : '') + '>' +
-      '<span>Seulement les livres à ranger (' + nRanger + ')<br><small class="doux">Sans genre, sans auteur, ou édition approchée.</small></span></label></div>';
+      '<span>Seulement les livres à ranger (' + nRanger + ')<br><small class="doux">Sans genre, sans auteur, ou édition approchée.</small></span></label></div>' +
+      (e.vue === 'bibliotheque' ? '<label class="champ">Prêtés</label><div class="carte"><label class="choix"><input type="checkbox" data-act="filtre" data-k="pretes"' + (f.pretes ? ' checked' : '') + '>' +
+        '<span>Seulement les livres prêtés (' + nPretes + ')</span></label></div>' : '');
   },
   pied: e => '<button class="btn p" data-act="fermer">Voir ' + esc(pluriel(livresDeLaVue(e.vue).length, 'livre')) + '</button>' +
     '<button class="btn s" data-act="effacerFiltres" data-v="' + e.vue + '">Effacer les filtres</button>'
@@ -2018,6 +2445,9 @@ FEUILLES.reglages = {
       ligneReglage('archives', 'Livres archivés', arch ? pluriel(arch, 'livre') : 'Aucun') +
       ligneReglage('voirACompleter', 'Livres à compléter', DB.aCompleter.length ? pluriel(DB.aCompleter.length, 'livre') : 'Aucun') +
       ligneReglage('importer', 'Importer une liste', 'Inventaire par photos') + '</div>' +
+      '<div class="sec">Prêts</div><div class="carte">' +
+      ligneReglage('delai', 'Délai de surveillance', DB.reglages.delaiSurveillance + ' jours, pour un prêt sans date de retour') +
+      ligneReglage('voirPersonnes', 'Carnet de personnes', DB.personnes.length ? pluriel(DB.personnes.length, 'personne') : 'Vide') + '</div>' +
       '<div class="sec">Stockage</div><dl class="carte infos"><dt>Stockage protégé</dt><dd id="stProtege">…</dd><dt>Place occupée</dt><dd id="stPlace">…</dd>' +
       '<dt>Livres</dt><dd>' + DB.livres.length + '</dd></dl>' +
       '<div class="sec">L’appli</div><div class="carte">' +
@@ -2279,14 +2709,15 @@ async function demarrerCamera(s) {
       } catch (err) { /* image non exploitable : on réessaie au tour suivant */ }
     }, CAMERA.detecteur ? 300 : 220);
   } catch (err) {
-    etatScan('<span>Caméra indisponible. Autorisez la caméra dans Réglages &gt; Safari, ou touchez « Taper l’ISBN ».</span>', true);
+    etatScan(s.etat.pourPret ? '<span>Caméra indisponible. Touchez « Terminé » et cherchez les livres par leur titre.</span>'
+      : '<span>Caméra indisponible. Autorisez la caméra dans Réglages &gt; Safari, ou touchez « Taper l’ISBN ».</span>', true);
   }
 }
 function nouvelleSession() { return { ajoutes: [], doublons: [], aCompleter: [], introuvables: [], lus: 0 }; }
 FEUILLES.scan = {
   classe: 'scan-sheet',
   fixe: true,
-  titre: e => e.preciser ? 'Préciser l’édition' : e.mode === 'rafale' ? 'Rafale' : 'Scanner un livre',
+  titre: e => e.preciser ? 'Préciser l’édition' : e.pourPret ? 'Livres à prêter' : e.destination === 'emprunte' ? 'Livre emprunté' : e.mode === 'rafale' ? 'Rafale' : 'Scanner un livre',
   init: e => { e.mode = e.mode || 'un'; e.destination = e.destination || 'bibliotheque'; e.genre = e.genre || ''; e.session = e.session || nouvelleSession(); e.vus = e.vus || {}; e.enCours = 0; },
   corps: e => '<div class="camera"><video playsinline muted autoplay></video><div class="visee"></div>' +
     '<div class="scan-etat" id="scEtat"><span>Visez le code-barres au dos du livre.</span></div></div>' +
@@ -2295,7 +2726,12 @@ FEUILLES.scan = {
   ferme: () => { arreterCamera(); }
 };
 function basScan(e) {
-  if (e.preciser) return '<button class="btn s" data-act="saisieIsbn">Taper l’ISBN</button>';
+  if (e.preciser || e.destination === 'emprunte') return '<button class="btn s" data-act="saisieIsbn">Taper l’ISBN</button>';
+  if (e.pourPret) {
+    const pe = PILE.slice().reverse().find(p => p.type === 'pretEdition'), n = pe ? pe.etat.livres.length : 0;
+    return '<p class="centre" style="margin:0">' + esc(n ? pluriel(n, 'livre') + ' sur ce prêt' : 'Scannez les livres l’un après l’autre.') + '</p>' +
+      '<button class="btn p" data-act="fermer">Terminé</button>';
+  }
   const seg = (k, v, t) => '<button class="' + (e[k] === v ? 'on' : '') + '" data-act="regleScan" data-k="' + k + '" data-v="' + v + '">' + t + '</button>';
   const r = e.session;
   return '<div class="seg" style="display:flex">' + seg('mode', 'un', 'Un livre') + seg('mode', 'rafale', 'Rafale') + '</div>' +
@@ -2317,6 +2753,7 @@ function codeLu(s, code) {
   const a = analyserIsbn(code);
   if (!a.ok) { bip('erreur'); etatScan('<b>' + esc(messageIsbn(a.erreur)) + '</b>', true); return; }
   if (e.preciser) { arreterCamera(); const id = e.preciser; fermer(); preciserEdition(id, a.isbn13); return; }
+  if (e.pourPret) { livreScannePourPret(s, a.isbn13); return; }
   if (e.mode === 'un') { arreterCamera(); bip('ok'); fermer(); traiterIsbn(a.isbn13, e.destination); return; }
   /* Rafale : le doublon (déjà dans l'appli, ou déjà lu dans cette rafale) est signalé et pas
      ajouté (cahier 5.3). */
@@ -2349,9 +2786,24 @@ function codeLu(s, code) {
     if (haut() === s) etatScan('<span><b>Mis de côté</b> · ' + esc(messageReseau(err)) + '<br><small>Il se complétera depuis l’accueil.</small></span>', true);
   }).finally(() => { e.enCours--; if (document.body.contains(s.el)) majBasScan(s); });
 }
-/* Un livre lu ou tapé, hors rafale : déjà connu (alerte de 5.3), sinon recherche. */
+/* Prêt par scan : chaque livre lu rejoint le prêt en préparation, sans quitter la caméra. Seuls
+   les livres de la bibliothèque qui sont à la maison peuvent partir (cahier 5.11). */
+function livreScannePourPret(s, isbn13) {
+  const pe = PILE.slice().reverse().find(p => p.type === 'pretEdition');
+  if (!pe) return;
+  const ls = livresDeIsbn(DB.livres, isbn13).filter(l => l.statut === 'bibliotheque');
+  const dejaLa = ls.find(l => pe.etat.livres.indexOf(l.id) >= 0);
+  const libre = ls.find(l => pe.etat.livres.indexOf(l.id) < 0 && !ligneOuverte(l.id, DB.prets));
+  if (dejaLa) { bip('doublon'); etatScan(couv(dejaLa, '') + '<span><b>Déjà sur ce prêt</b> · ' + esc(dejaLa.titre) + '</span>', true); }
+  else if (libre) { pe.etat.livres.push(libre.id); pe.etat.erreur = ''; bip('ok'); etatScan(couv(libre, '') + '<span><b>Ajouté au prêt</b> · ' + esc(libre.titre) + '<br><small>' + esc(auteursCourts(libre)) + '</small></span>'); }
+  else if (ls.length) { bip('erreur'); etatScan(couv(ls[0], '') + '<span><b>Déjà prêté</b> · ' + esc(ls[0].titre) + '<br><small>' + esc(situationLivre(ls[0], DB)) + '</small></span>', true); }
+  else { bip('erreur'); etatScan('<span><b>Pas dans votre bibliothèque</b><br><small>ISBN ' + esc(isbn13) + '. Ajoutez-le d’abord à la bibliothèque.</small></span>', true); }
+  majBasScan(s);
+}
+/* Un livre lu ou tapé, hors rafale : déjà connu (alerte de 5.3), sinon recherche. Pour un livre
+   emprunté, l'alerte de doublon n'a pas de sens : on cherche toujours la fiche. */
 function traiterIsbn(isbn13, destination) {
-  const existants = livresDeIsbn(DB.livres, isbn13).map(l => l.id);
+  const existants = destination === 'emprunte' ? [] : livresDeIsbn(DB.livres, isbn13).map(l => l.id);
   const s = ouvrir('resultat', { isbn13: isbn13, existants: existants, destination: destination || 'bibliotheque', chargement: !existants.length });
   if (!existants.length) lancerRechercheIsbn(s);
 }
@@ -2367,8 +2819,10 @@ async function lancerRechercheIsbn(s) {
    exemplaires existants du même ISBN ; l'ISBN quitte la file « à compléter ». */
 function creerLivre(f, statut, extra) {
   const h = maintenant();
-  const l = livreAssaini(Object.assign({}, f, { id: nouvelId(), statut: statut === 'envie' ? 'envie' : 'bibliotheque', ajouteLe: h, modifieLe: h }, extra || {}), DB.reglages.genres);
-  if (l.isbn13) { l.exemplaire = prochainExemplaire(DB.livres, l.isbn13); DB.aCompleter = DB.aCompleter.filter(x => x.isbn13 !== l.isbn13); }
+  const st = statut === 'envie' || statut === 'emprunte' ? statut : 'bibliotheque';
+  const l = livreAssaini(Object.assign({}, f, { id: nouvelId(), statut: st, ajouteLe: h, modifieLe: h }, extra || {}), DB.reglages.genres);
+  /* Un livre emprunté n'est pas un exemplaire de la maison : il garde le numéro 1. */
+  if (l.isbn13 && st !== 'emprunte') { l.exemplaire = prochainExemplaire(DB.livres.filter(x => x.statut !== 'emprunte'), l.isbn13); DB.aCompleter = DB.aCompleter.filter(x => x.isbn13 !== l.isbn13); }
   DB.livres.push(l);
   save(true);
   return l;
@@ -2587,10 +3041,11 @@ const ACTIONS = {
   onglet: el => { ONGLET = el.dataset.v; fermerTout(); $('#vue').scrollTop = 0; rendreVues(); },
   reglages: () => ouvrir('reglages'),
   commencer: () => { DB.accueilFait = true; DB.nouveautesVues = VERSION; save(false); fermerTout(); },
-  ajouter: () => ouvrir('ajouter', { destination: ONGLET === 'envies' ? 'envie' : 'bibliotheque' }),
+  ajouter: () => ouvrir('ajouter', { destination: haut() && haut().type === 'pretEdition' ? 'emprunte' : ONGLET === 'envies' ? 'envie' : 'bibliotheque' }),
   scan: () => {
-    const dest = ONGLET === 'envies' ? 'envie' : 'bibliotheque';
-    if (haut() && haut().type === 'ajouter') fermer();
+    const h = haut();
+    const dest = h && (h.type === 'ajouter' || h.type === 'pretEdition') && h.etat.destination ? h.etat.destination : ONGLET === 'envies' ? 'envie' : 'bibliotheque';
+    if (h && h.type === 'ajouter') fermer();
     ouvrir('scan', { destination: dest });
   },
   regleScan: el => {
@@ -2639,7 +3094,7 @@ const ACTIONS = {
   choisirResultat: el => {
     const e = haut().etat, f = e.resultats[+el.dataset.v];
     if (!f) return;
-    const deja = f.isbn13 ? livresDeIsbn(DB.livres, f.isbn13) : [];
+    const deja = f.isbn13 && e.destination !== 'emprunte' ? livresDeIsbn(DB.livres, f.isbn13) : [];
     ouvrir('resultat', { isbn13: f.isbn13, fiche: JSON.parse(JSON.stringify(f)), destination: e.destination, existants: [],
       doublonTexte: deja.length ? situationLivre(deja[0], DB) + ' : un nouvel exemplaire sera ajouté.' : '' });
   },
@@ -2659,6 +3114,7 @@ const ACTIONS = {
   },
   ajouterFiche: el => {
     const e = haut().etat;
+    if (el.dataset.v === 'emprunte') { ajouterAuBrouillonEmprunt(e.fiche); return; }
     const l = creerLivre(e.fiche, el.dataset.v);
     fermerParcoursAjout();
     toast((l.statut === 'envie' ? 'Ajouté aux envies : ' : 'Ajouté : ') + l.titre);
@@ -2681,6 +3137,11 @@ const ACTIONS = {
       n.modifieLe = maintenant();
       DB.livres[DB.livres.indexOf(l)] = n;
       save(true); fermer(); toast('Fiche enregistrée.');
+      return;
+    }
+    if (e.destination === 'emprunte') {
+      const b = e.base || {};
+      ajouterAuBrouillonEmprunt(livreAssaini(Object.assign({ couverture: b.couverture, source: b.source || 'manuel' }, r.fiche), DB.reglages.genres));
       return;
     }
     /* Livre sans ISBN : doublon présumé si titre et premier auteur sont identiques (simple
@@ -2722,7 +3183,7 @@ const ACTIONS = {
   },
   archiver: el => {
     const l = livreDe(el.dataset.id); if (!l) return;
-    if (!peutArchiver(l.id, DB.prets)) { toast('Ce livre est prêté : il s’archive depuis son prêt, quand il ne revient pas.'); return; }
+    if (!peutArchiver(l.id, DB.prets)) { toast(l.statut === 'emprunte' ? 'Ce livre se rend depuis sa fiche d’emprunt.' : 'Ce livre est prêté : il s’archive depuis son prêt, quand il ne revient pas.'); return; }
     ouvrir('archiver', { id: l.id, motif: l.statut === 'emprunte' ? 'rendu' : 'donne' });
   },
   confirmerArchive: () => {
@@ -2761,10 +3222,10 @@ const ACTIONS = {
   filtres: el => ouvrir('filtres', { vue: el.dataset.v }),
   filtre: el => {
     const s = haut(), f = ETAT_VUES[s.etat.vue].filtres, k = el.dataset.k;
-    if (k === 'aRanger') f.aRanger = !f.aRanger; else f[k] = el.dataset.v;
+    if (k === 'aRanger' || k === 'pretes') f[k] = !f[k]; else f[k] = el.dataset.v;
     rendreVues(); redessiner();
   },
-  retirerFiltre: el => { const f = ETAT_VUES[el.dataset.v].filtres, k = el.dataset.k; f[k] = k === 'aRanger' ? false : ''; rendreVues(); },
+  retirerFiltre: el => { const f = ETAT_VUES[el.dataset.v].filtres, k = el.dataset.k; f[k] = k === 'aRanger' || k === 'pretes' ? false : ''; rendreVues(); },
   effacerFiltres: el => { ETAT_VUES[el.dataset.v].filtres = filtresVides(); fermer(); },
   /* Sauvegarde, restauration, import */
   sauvegarder: () => sauvegarder(),
@@ -2849,7 +3310,107 @@ const ACTIONS = {
     save(true); redessiner();
   },
   voirNouveautes: () => ouvrir('nouveautes', { notes: NOUVEAUTES.slice(0, 5) }),
-  nouveautesVues: () => fermer()
+  nouveautesVues: () => fermer(),
+  /* Prêts et emprunts (lot 2) */
+  voirPrets: el => { ONGLET = 'prets'; ETAT_VUES.prets.seg = el.dataset.v || 'sortant'; ETAT_VUES.prets.toutHisto = false; fermerTout(); $('#vue').scrollTop = 0; rendreVues(); },
+  voirPersonnes: () => { ONGLET = 'prets'; ETAT_VUES.prets.seg = 'personnes'; fermerTout(); $('#vue').scrollTop = 0; rendreVues(); },
+  segPrets: el => { ETAT_VUES.prets.seg = el.dataset.v; ETAT_VUES.prets.toutHisto = false; $('#vue').scrollTop = 0; rendreVues(); },
+  toutHisto: () => { ETAT_VUES.prets.toutHisto = true; rendreVues(); },
+  nouveauPrets: () => { const sg = ETAT_VUES.prets.seg; if (sg === 'personnes') ACTIONS.nouvellePersonne(); else ouvrir('pretEdition', { mode: 'nouveau', sens: sg }); },
+  nouveauPret: el => ouvrir('pretEdition', { mode: 'nouveau', sens: el.dataset.v, nom: el.dataset.nom || '' }),
+  preterLivre: el => { const l = livreDe(el.dataset.id); if (l && l.statut === 'bibliotheque' && !ligneOuverte(l.id, DB.prets)) ouvrir('pretEdition', { mode: 'nouveau', sens: 'sortant', livres: [l.id] }); },
+  pret: el => { if (pretDe(el.dataset.id)) ouvrir('pret', { id: el.dataset.id }); },
+  personne: el => { if (personneDe(el.dataset.id)) ouvrir('personne', { id: el.dataset.id }); },
+  choisirPersonne: el => { const e = haut().etat; e.nom = el.dataset.v; e.erreur = ''; redessiner(); },
+  ajouterAuPret: el => { const e = haut().etat; if (e.livres.indexOf(el.dataset.id) < 0) e.livres.push(el.dataset.id); e.erreur = ''; redessiner(); toast('Ajouté au prêt.', 1500); },
+  retirerDuPret: el => { haut().etat.livres.splice(+el.dataset.v, 1); redessiner(); },
+  retirerFiche: el => { haut().etat.fiches.splice(+el.dataset.v, 1); redessiner(); },
+  scanPret: () => ouvrir('scan', { mode: 'un', pourPret: true }),
+  enregistrerPret: () => {
+    const s = haut(), e = s.etat, t = aujourdhui();
+    const nb = e.mode === 'modifier' ? 1 : e.sens === 'entrant' ? e.fiches.length : e.livres.length;
+    const erreur = erreurPret({ sens: e.sens, nom: e.nom, datePret: e.datePret, retourPrevu: e.retourPrevu, nbLivres: nb }, t);
+    const refuser = m => { e.erreur = m; redessiner(); s.el.querySelector('.sh-bd').scrollTop = 0; };
+    if (erreur) { refuser(erreur); return; }
+    let ids = [];
+    if (e.mode !== 'modifier' && e.sens === 'sortant') {
+      const libres = livresDisponibles(DB.livres, DB.prets).map(l => l.id);
+      ids = e.livres.filter(id => libres.indexOf(id) >= 0);
+      if (ids.length < e.livres.length) { e.livres = ids; refuser('Un des livres n’est plus disponible (déjà prêté ou archivé) : il a été retiré de la liste.'); return; }
+    }
+    let pers = personneParNom(DB.personnes, e.nom);
+    if (!pers) { pers = { id: nouvelId(), nom: nettoyerEspaces(e.nom).slice(0, 120), telephone: '', note: '', creeLe: maintenant() }; DB.personnes.push(pers); }
+    const note = String(e.note || '').trim().slice(0, 1000);
+    if (e.mode === 'modifier') {
+      const p = pretDe(e.id); if (!p) return;
+      p.personneId = pers.id; p.datePret = e.datePret; p.retourPrevu = e.retourPrevu || ''; p.note = note;
+      save(true); fermer(); toast('Fiche enregistrée.');
+      return;
+    }
+    if (e.sens === 'entrant') ids = e.fiches.map(f => creerLivre(f, 'emprunte').id);
+    DB.prets.push({ id: nouvelId(), sens: e.sens, personneId: pers.id, datePret: e.datePret, retourPrevu: e.retourPrevu || '', note: note, creeLe: maintenant(),
+      lignes: ids.map(id => ({ livreId: id, issue: null, le: '' })) });
+    save(true); fermer();
+    toast(e.sens === 'entrant' ? 'Emprunt noté : ' + pluriel(ids.length, 'livre') + ' de ' + pers.nom + '.' : 'Prêt noté : ' + pluriel(ids.length, 'livre') + ' chez ' + pers.nom + '.', 3500);
+  },
+  modifierPret: el => {
+    const p = pretDe(el.dataset.id); if (!p) return;
+    ouvrir('pretEdition', { mode: 'modifier', id: p.id, sens: p.sens, nom: nomDe(p.personneId), datePret: p.datePret, retourPrevu: p.retourPrevu, note: p.note });
+  },
+  supprimerPret: el => {
+    const p = pretDe(el.dataset.id); if (!p || !peutSupprimerPret(jourLocal(p.creeLe), aujourdhui())) return;
+    const entrant = p.sens === 'entrant';
+    if (!confirm(entrant ? 'Supprimer cet emprunt ? Le livre emprunté noté avec lui sera retiré aussi. À réserver aux erreurs de saisie.'
+      : 'Supprimer ce prêt ? Les livres restent dans la bibliothèque. À réserver aux erreurs de saisie.')) return;
+    DB.prets.splice(DB.prets.indexOf(p), 1);
+    const photos = [];
+    if (entrant) p.lignes.forEach(lg => {
+      const l = livreDe(lg.livreId);
+      if (l && !dansUnPret(l.id, DB.prets) && (l.statut === 'emprunte' || (l.archive && l.archive.motif === 'rendu'))) {
+        DB.livres.splice(DB.livres.indexOf(l), 1);
+        if (l.couverture.photoId) photos.push(l.couverture.photoId);
+      }
+    });
+    if (save(true)) photos.forEach(id => { oublierPhoto(id); photoSupprimer(id).catch(() => {}); });
+    fermer(); toast(entrant ? 'Emprunt supprimé.' : 'Prêt supprimé.');
+  },
+  issue: el => { if (pretDe(el.dataset.id) && livreDe(el.dataset.livre)) ouvrir('issue', { id: el.dataset.id, livre: el.dataset.livre, issue: el.dataset.v === 'perdu' ? 'perdu' : 'rendu' }); },
+  confirmerIssue: () => {
+    const s = haut(), e = s.etat, p = pretDe(e.id), l = livreDe(e.livre);
+    if (!p || !l) { fermer(); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.le || '')) { e.erreur = 'Indiquez la date.'; redessiner(); return; }
+    if (joursEntre(p.datePret, e.le) < 0) { e.erreur = 'Cette date est avant celle du prêt (' + dateEnClair(p.datePret) + ').'; redessiner(); return; }
+    if (joursEntre(aujourdhui(), e.le) > 0) { e.erreur = 'Cette date est dans le futur.'; redessiner(); return; }
+    if (!cloreLigne(p, l.id, e.issue, e.le)) { fermer(); return; }
+    const eff = effetIssue(p.sens, e.issue);
+    if (eff.archiver) { l.statut = 'archive'; l.archive = { motif: eff.motif, le: e.le, texte: '', personneId: p.personneId }; }
+    l.modifieLe = maintenant();
+    save(true); fermer();
+    toast(e.issue === 'perdu' ? 'Livre archivé comme perdu.' : pretClos(p) && p.lignes.length > 1 ? 'Tous les livres de ce prêt sont revenus.' :
+      p.sens === 'entrant' ? 'Emprunt rendu : ' + l.titre : 'De retour : ' + l.titre, 3500);
+  },
+  nouvellePersonne: () => ouvrir('personneEdition', { mode: 'nouveau', nom: '', telephone: '', note: '' }),
+  modifierPersonne: el => { const p = personneDe(el.dataset.id); if (p) ouvrir('personneEdition', { mode: 'modifier', id: p.id, nom: p.nom, telephone: p.telephone, note: p.note }); },
+  enregistrerPersonne: () => {
+    const s = haut(), e = s.etat, err = erreurPersonne(e.nom, DB.personnes, e.id);
+    if (err) { e.erreur = err; redessiner(); return; }
+    const v = { nom: nettoyerEspaces(e.nom).slice(0, 120), telephone: nettoyerEspaces(e.telephone).slice(0, 40), note: String(e.note || '').trim().slice(0, 1000) };
+    if (e.mode === 'modifier') { const p = personneDe(e.id); if (!p) return; Object.assign(p, v); }
+    else DB.personnes.push(Object.assign({ id: nouvelId(), creeLe: maintenant() }, v));
+    save(true); fermer(); toast('Carnet mis à jour.');
+  },
+  supprimerPersonne: el => {
+    const p = personneDe(el.dataset.id); if (!p || !peutSupprimerPersonne(p.id, DB.prets)) return;
+    if (!confirm('Retirer « ' + p.nom + ' » du carnet ?')) return;
+    DB.personnes.splice(DB.personnes.indexOf(p), 1);
+    save(true); fermer(); toast('Retiré du carnet.');
+  },
+  delai: () => ouvrir('delai'),
+  enregistrerDelai: () => {
+    const n = parseInt(haut().etat.delai, 10);
+    if (!(n >= 1 && n <= 3650)) return;
+    DB.reglages.delaiSurveillance = n; save(true); fermer(); toast('Délai de surveillance : ' + n + ' jours.');
+  }
 };
 
 /* ---- Délégation des événements (aucun gestionnaire écrit dans le HTML : CSP scellée) ---- */
@@ -2878,7 +3439,8 @@ document.addEventListener('keydown', ev => {
   }
   if (ev.key === 'Enter' && t.dataset && t.dataset.entree && t.tagName === 'INPUT') {
     ev.preventDefault();
-    const s = haut(); if (s && t.dataset.k) poser(s.etat, t.dataset.k, t.value);
+    const s = feuilleDe(t); if (s && t.dataset.k) poser(s.etat, t.dataset.k, t.value);
+    if (s !== haut()) return;
     const f = ACTIONS[t.dataset.entree]; if (f) f(t, ev);
     return;
   }
@@ -2887,13 +3449,16 @@ document.addEventListener('keydown', ev => {
 document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.dataset.rech !== undefined) { ETAT_VUES[t.dataset.rech].q = t.value; majResultats(t.dataset.rech); return; }
-  if (t.dataset.k && t.type !== 'radio' && t.type !== 'checkbox' && t.tagName !== 'SELECT') { const s = haut(); if (s) poser(s.etat, t.dataset.k, t.value); }
+  if (t.dataset.k && t.type !== 'radio' && t.type !== 'checkbox' && t.tagName !== 'SELECT') {
+    const s = feuilleDe(t);
+    if (s) { poser(s.etat, t.dataset.k, t.value); if (FEUILLES[s.type].surSaisie) FEUILLES[s.type].surSaisie(s, t.dataset.k); }
+  }
 });
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.dataset.chg === 'tri') { DB.reglages.tri = t.value; save(false); rendreVues(); return; }
   if (!t.dataset.k || t.dataset.act) return;
-  const s = haut(); if (!s) return;
+  const s = feuilleDe(t); if (!s) return;
   poser(s.etat, t.dataset.k, t.type === 'checkbox' ? t.checked : t.value);
   if (s.type === 'archiver' && t.dataset.k === 'motif') redessiner();
   if (s.type === 'bilan' && t.dataset.k === 'genre') redessiner();
@@ -2942,7 +3507,7 @@ if (EST_IOS && !INSTALLEE) {
    10 minutes, lecture des 2 premiers Ko de la page en ligne sans cache ; si son titre annonce
    une version plus récente et qu'aucune saisie n'est en cours, rechargement à une adresse neuve.
    Après une heure en arrière-plan, rechargement simple. Rien n'est envoyé. */
-const FEUILLES_SANS_SAISIE = ['fiche', 'reglages', 'archives', 'auteurLivres', 'aCompleter', 'nouveautes', 'ajouter', 'filtres'];
+const FEUILLES_SANS_SAISIE = ['fiche', 'reglages', 'archives', 'auteurLivres', 'aCompleter', 'nouveautes', 'ajouter', 'filtres', 'pret', 'personne'];
 const DELAI_VERIF_MAJ = 600000;
 let cacheeLe = 0, majVerifieeLe = 0;
 async function verifierMaj() {
