@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a3Eiwl20Of/qSDtpCI6dZbpw94PYEsyJHOdwton5pXw='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DRCeg1f7mE/Y7Sj0XxUDLDB3eTZdE0nTmTxkq5V9+DI='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v3.2</title>
+<title>My Library v3.3</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -327,7 +327,7 @@ button.chiffres:focus-visible { outline: 2px solid var(--accentink); outline-off
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '3.2';
+const VERSION = '3.3';
 /* Quoi de neuf : pour chaque version qui change quelque chose pour l'utilisatrice, une note en
    mots simples (vouvoiement). Ajouter la nouvelle note EN TÊTE à chaque livraison. Rien pour la
    v1.0 : c'est la première installation. */
@@ -2769,6 +2769,7 @@ FEUILLES.bilan = {
     const sansGenre = ajoutes.filter(l => !l.genre);
     const nChoisis = ajoutes.filter(l => e.choisis[l.id]).length;
     return '<div class="calme"><b>Rafale terminée</b><span>' + esc(pluriel(r.lus, 'livre lu', 'livres lus')) + '</span></div>' +
+      (r.enCours ? '<div class="calme"><span class="roue"></span><span>' + esc(pluriel(r.enCours, 'livre encore en recherche', 'livres encore en recherche')) + '…</span></div>' : '') +
       '<div class="compteurs"><div><b>' + ajoutes.length + '</b><span>ajoutés</span></div><div><b>' + r.doublons.length + '</b><span>déjà là</span></div>' +
       '<div><b>' + r.aCompleter.length + '</b><span>à compléter</span></div><div><b>' + r.introuvables.length + '</b><span>introuvables</span></div></div>' +
       (ajoutes.length ? '<div class="sec">Ajoutés <small>' + esc(sansGenre.length ? pluriel(sansGenre.length, 'sans genre', 'sans genre') : '') + '</small></div>' +
@@ -2945,7 +2946,7 @@ async function demarrerCamera(s) {
       : '<span>Caméra indisponible. Autorisez la caméra dans Réglages &gt; Safari, ou touchez « Taper l’ISBN ».</span>', true);
   }
 }
-function nouvelleSession() { return { ajoutes: [], doublons: [], aCompleter: [], introuvables: [], lus: 0 }; }
+function nouvelleSession() { return { ajoutes: [], doublons: [], aCompleter: [], introuvables: [], lus: 0, enCours: 0 }; }
 FEUILLES.scan = {
   classe: 'scan-sheet',
   fixe: true,
@@ -3001,7 +3002,7 @@ function codeLu(s, code) {
   }
   e.vus[a.isbn13] = 1;
   bip('ok');
-  e.enCours++;
+  e.enCours++; e.session.enCours = (e.session.enCours || 0) + 1;
   etatScan('<span class="roue"></span><span>Recherche du livre…</span>');
   majBasScan(s);
   const dest = e.destination, genre = e.genre;
@@ -3016,7 +3017,12 @@ function codeLu(s, code) {
     save(true);
     e.session.aCompleter.push(a.isbn13);
     if (haut() === s) etatScan('<span><b>Mis de côté</b> · ' + esc(messageReseau(err)) + '<br><small>Il se complétera depuis l’accueil.</small></span>', true);
-  }).finally(() => { e.enCours--; if (document.body.contains(s.el)) majBasScan(s); });
+  }).finally(() => {
+    e.enCours--; e.session.enCours--;
+    if (document.body.contains(s.el)) majBasScan(s);
+    /* Rafale terminée pendant la recherche : le bilan, déjà ouvert, se met à jour. */
+    const b = haut(); if (b && b.type === 'bilan' && b.etat.session === e.session) redessiner(b);
+  });
 }
 /* Prêt par scan : chaque livre lu rejoint le prêt en préparation, sans quitter la caméra. Seuls
    les livres de la bibliothèque qui sont à la maison peuvent partir (cahier 5.11). */
@@ -3193,24 +3199,31 @@ async function partager(f) {
   if (haut() && haut().type === 'sauvegardePrete') fermer(); else { rendreVues(); if (haut()) redessiner(); }
   toast('Sauvegarde faite. Gardez le fichier dans iCloud Drive.', 4000);
 }
+/* Les photos de la sauvegarde s'écrivent à côté des photos actuelles ; celles-ci ne sont
+   effacées qu'une fois la base restaurée bien enregistrée. Un échec (stockage plein) laisse
+   donc l'appli exactement comme avant, photos comprises. */
 async function appliquerRestauration(r) {
   attente(true, 'Restauration…');
+  const ancien = DB, ecrites = [], utilisees = {};
+  ancien.livres.forEach(l => { if (l.couverture.photoId) utilisees[l.couverture.photoId] = 1; });
   try {
-    await photosVider();
-    Object.keys(URLS_PHOTOS).forEach(oublierPhoto);
-    for (const id of Object.keys(r.photos)) await photoEcrire(id, base64VersBlob(r.photos[id]));
-    const ancien = DB;
+    for (const id of Object.keys(r.photos)) { await photoEcrire(id, base64VersBlob(r.photos[id])); ecrites.push(id); }
     DB = r.base;
     DB.nouveautesVues = VERSION;
     sauvegardeFaite(DB.sauvegarde, r.resume.du ? r.resume.du + 'T12:00:00.000Z' : maintenant());
-    if (!save(false)) { DB = ancien; throw new Error('ecriture'); }
-    attente(false);
-    fermerTout();
-    toast('Sauvegarde restaurée : ' + pluriel(r.resume.livres, 'livre') + '.', 4000);
+    if (!save(false)) throw new Error('ecriture');
   } catch (e) {
+    DB = ancien;
+    for (const id of ecrites) if (!utilisees[id]) await photoSupprimer(id).catch(() => {});
     attente(false);
-    toast('La restauration a échoué : rien n’a été remplacé dans les livres.', 5000);
+    toast('La restauration a échoué : rien n’a été remplacé.', 5000);
+    return;
   }
+  try { for (const id of await photosCles()) if (!r.photos[id]) await photoSupprimer(id); } catch (e) { /* une photo orpheline ne gêne pas */ }
+  Object.keys(URLS_PHOTOS).forEach(oublierPhoto);
+  attente(false);
+  fermerTout();
+  toast('Sauvegarde restaurée : ' + pluriel(r.resume.livres, 'livre') + '.', 4000);
 }
 
 /* ---- Fichiers choisis (sauvegarde à restaurer, liste à importer) ---- */
@@ -3240,9 +3253,12 @@ $('#fichierPhoto').addEventListener('change', async ev => {
   try {
     const b = await reduirePhoto(f), id = nouvelId(), ancienne = l.couverture.photoId;
     await photoEcrire(id, b);
+    const avant = { couverture: l.couverture, modifieLe: l.modifieLe };
     l.couverture = { source: 'photo', url: '', photoId: id };
     l.modifieLe = maintenant();
-    if (save(true) && ancienne) { oublierPhoto(ancienne); photoSupprimer(ancienne).catch(() => {}); }
+    /* Stockage plein : la fiche garde son ancienne couverture et la nouvelle photo est jetée. */
+    if (!save(true)) { Object.assign(l, avant); photoSupprimer(id).catch(() => {}); attente(false); return; }
+    if (ancienne) { oublierPhoto(ancienne); photoSupprimer(ancienne).catch(() => {}); }
     attente(false);
     rendreVues(); if (haut()) redessiner();
   } catch (e) { attente(false); toast('Cette photo n’a pas pu être lue.'); }
@@ -3605,6 +3621,10 @@ const ACTIONS = {
       const libres = livresDisponibles(DB.livres, DB.prets).map(l => l.id);
       ids = e.livres.filter(id => libres.indexOf(id) >= 0);
       if (ids.length < e.livres.length) { e.livres = ids; refuser('Un des livres n’est plus disponible (déjà prêté ou archivé) : il a été retiré de la liste.'); return; }
+    }
+    if (e.mode === 'modifier') {
+      const p0 = pretDe(e.id), apres = p0 && p0.lignes.find(lg => lg.issue && lg.le && joursEntre(e.datePret, lg.le) < 0);
+      if (apres) { const l = livreDe(apres.livreId); refuser('La date du prêt ne peut pas être après le ' + (apres.issue === 'perdu' ? 'signalement de la perte' : 'retour') + (l ? ' de « ' + l.titre + ' »' : '') + ' (' + dateEnClair(apres.le) + ').'); return; }
     }
     let pers = personneParNom(DB.personnes, e.nom);
     if (!pers) { pers = { id: nouvelId(), nom: nettoyerEspaces(e.nom).slice(0, 120), telephone: '', note: '', creeLe: maintenant() }; DB.personnes.push(pers); }
