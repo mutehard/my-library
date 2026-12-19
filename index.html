@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QTBIpM4Bm9Tpi044TATMZX0vMOghmneMdKZ9yr1csng='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a3Eiwl20Of/qSDtpCI6dZbpw94PYEsyJHOdwton5pXw='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v3.1</title>
+<title>My Library v3.2</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -327,7 +327,7 @@ button.chiffres:focus-visible { outline: 2px solid var(--accentink); outline-off
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '3.1';
+const VERSION = '3.2';
 /* Quoi de neuf : pour chaque version qui change quelque chose pour l'utilisatrice, une note en
    mots simples (vouvoiement). Ajouter la nouvelle note EN TÊTE à chaque livraison. Rien pour la
    v1.0 : c'est la première installation. */
@@ -2033,8 +2033,8 @@ function listePrets(sens) {
     ico('plus', 22) + (sens === 'entrant' ? 'On m’a prêté un livre' : 'Prêter un livre') + '</button></div>';
   if (!tous.length) {
     return bouton + (sens === 'entrant'
-      ? calme('Aucun livre emprunté', 'Notez ici les livres qu’on vous prête : l’appli vous rappellera de les rendre.', 'fauteuil')
-      : calme('Aucun livre prêté', 'Notez chaque prêt : l’appli vous dira quand un livre tarde à revenir.', 'fauteuil'));
+      ? calme('Aucun livre emprunté', 'Notez ici les livres qu’on vous prête : l’appli vous rappellera de les rendre.', 'theiere')
+      : calme('Aucun livre prêté', 'Notez chaque prêt : l’appli vous dira quand un livre tarde à revenir.', 'theiere'));
   }
   const histo = e.toutHisto ? clos : clos.slice(0, 15);
   return bouton +
@@ -2047,7 +2047,7 @@ function listePrets(sens) {
 function listePersonnes() {
   const ps = trierPersonnes(DB.personnes);
   const bouton = '<div class="pile" style="margin-top:12px"><button class="btn s" data-act="nouvellePersonne">' + ico('plus', 22) + 'Ajouter une personne</button></div>';
-  if (!ps.length) return bouton + calme('Le carnet est vide', 'Les personnes s’ajoutent toutes seules quand vous notez un prêt.', 'fauteuil');
+  if (!ps.length) return bouton + calme('Le carnet est vide', 'Les personnes s’ajoutent toutes seules quand vous notez un prêt.', 'theiere');
   const ouvertes = lignesOuvertes(DB.prets);
   return bouton + '<div class="carte" style="margin-top:12px">' + ps.map(p => {
     const chez = ouvertes.filter(o => o.pret.personneId === p.id && o.pret.sens === 'sortant').length;
@@ -2768,7 +2768,7 @@ FEUILLES.bilan = {
     const r = e.session, ajoutes = r.ajoutes.map(livreDe).filter(Boolean);
     const sansGenre = ajoutes.filter(l => !l.genre);
     const nChoisis = ajoutes.filter(l => e.choisis[l.id]).length;
-    return '<div class="calme">' + illustration('theiere') + '<b>Rafale terminée</b><span>' + esc(pluriel(r.lus, 'livre lu', 'livres lus')) + '</span></div>' +
+    return '<div class="calme"><b>Rafale terminée</b><span>' + esc(pluriel(r.lus, 'livre lu', 'livres lus')) + '</span></div>' +
       '<div class="compteurs"><div><b>' + ajoutes.length + '</b><span>ajoutés</span></div><div><b>' + r.doublons.length + '</b><span>déjà là</span></div>' +
       '<div><b>' + r.aCompleter.length + '</b><span>à compléter</span></div><div><b>' + r.introuvables.length + '</b><span>introuvables</span></div></div>' +
       (ajoutes.length ? '<div class="sec">Ajoutés <small>' + esc(sansGenre.length ? pluriel(sansGenre.length, 'sans genre', 'sans genre') : '') + '</small></div>' +
