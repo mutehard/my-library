@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2TUoIvk4Lct89CAjNhklnZQBqqTz+8qyfNZEKJ+wals='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RELpm2F6ONTl2Rje6E6gvENeV1/4nfxJ3x1jjD8OLNc='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v3.4</title>
+<title>My Library v3.5</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -190,6 +190,31 @@ label.champ:first-child { margin-top: 0; }
 .auteur { border: 0; background: none; padding: 0; color: var(--accentink); font-weight: 600; font-size: 16.5px; text-align: left; text-decoration: none; min-height: 32px; }
 .situation { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-top: 14px; font-weight: 600; }
 .situation.archive { color: var(--alert); background: var(--alerttint); box-shadow: none; }
+
+.verdict { border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; display: grid; gap: 6px; }
+.verdict .v-tete { display: flex; align-items: center; gap: 10px; }
+.verdict .v-tete svg { flex: none; }
+.verdict b { font: 400 23px/1.15 var(--fT); }
+.verdict > span { font-size: 15.5px; line-height: 1.35; padding-left: 32px; }
+.verdict.fort { background: var(--accent); color: var(--onaccent); }
+.verdict.fort > span { opacity: .9; }
+.verdict.doux { background: var(--tint); color: var(--ink); }
+.verdict.doux .v-tete svg { color: var(--accentink); }
+.verdict.doux > span, .verdict.neutre > span { color: var(--muted); }
+.verdict.neutre { background: var(--paper); color: var(--ink); box-shadow: var(--ombre); }
+.verdict.neutre .v-tete svg { color: var(--muted); }
+.v-livre { display: flex; align-items: center; gap: 12px; margin: 6px 0 0 32px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .12); }
+.verdict.doux .v-livre, .verdict.neutre .v-livre { background: var(--paper); }
+.v-livre > span:not(.cov) { flex: 1; font-size: 15px; line-height: 1.3; }
+.v-livre b { font: 600 15px var(--fB); }
+.v-livre .lien { color: inherit; text-decoration: underline; min-height: 40px; }
+.tomes { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 32px; margin-top: 4px; }
+.tomes i { font-style: normal; width: 30px; height: 40px; border-radius: 3px 5px 5px 3px; display: grid; place-items: center; font: 400 16px var(--fT); border: 1.5px dashed var(--field); color: var(--muted); }
+.tomes i.eu { border: 0; background: var(--accent); color: var(--onaccent); }
+.tomes i.ici { border: 2px solid var(--accentink); color: var(--accentink); background: var(--paper); font-weight: 700; }
+.v-couvs { display: flex; gap: 8px; align-items: center; padding-left: 32px; margin-top: 4px; }
+.v-couvs em { font-style: normal; color: var(--muted); font-size: 15px; margin-left: 2px; }
+.sh-pied .suivant { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
 .infos { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 12px 14px; font-size: 15.5px; }
 .infos dt { color: var(--muted); }
 .infos dd { margin: 0; overflow-wrap: anywhere; }
@@ -327,11 +352,12 @@ button.chiffres:focus-visible { outline: 2px solid var(--accentink); outline-off
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '3.4';
+const VERSION = '3.5';
 /* Quoi de neuf : une note en mots simples (vouvoiement), EN TÊTE, pour chaque version qui
    apporte à l'utilisatrice quelque chose à découvrir ou une nouvelle façon de faire. Rien pour
    une correction discrète ni une retouche d'illustration (v3.2 à v3.4), rien pour la v1.0. */
 const NOUVEAUTES = [
+  { v: '3.5', titre: 'Le scan vous dit si vous l’avez déjà', texte: 'Scannez un livre, en librairie comme chez vous : un bandeau dit tout de suite si vous l’avez déjà, dans une autre édition, s’il est sur vos envies ou s’il complète une de vos séries. Rien n’est ajouté sans votre accord, et « Scanner le suivant » permet d’enchaîner.' },
   { v: '3.1', titre: 'De vraies illustrations', texte: 'Des étagères de vieux livres en haut de l’accueil, une nouvelle icône, et le chat endormi qui vous attend dans les écrans encore vides.' },
   { v: '3.0', titre: 'Suivez vos lectures', texte: 'Sur la fiche d’un livre, touchez « À lire », « En cours » ou « Lu ». Quand il est lu, donnez-lui des étoiles et écrivez votre avis. Les livres en cours vous attendent en haut de l’accueil.' },
   { v: '3.0', titre: 'Vos séries et leurs tomes manquants', texte: 'Dans la Bibliothèque, touchez « Séries » : chaque série montre ses tomes dans l’ordre, et ceux qui vous manquent. Indiquez le nombre de tomes parus pour voir aussi les suivants.' },
@@ -1786,6 +1812,43 @@ function statistiques(db) {
     prets: { fiches: sortants.length, livres: lignes, dureeMoyenne: durees.length ? Math.round(durees.reduce((a, b) => a + b, 0) / durees.length) : 0,
       livresTop: top(parLivre), personnesTop: top(parPersonne) } };
 }
+/* ---- v3.5 : verdict du scan (« l'ai-je déjà ? ») ----
+   Pour un livre trouvé en ligne dont l'ISBN n'est pas dans l'appli. Par ordre : une autre
+   édition à la maison (même titre et même premier auteur), une autre édition sur les envies,
+   un tome d'une série de la maison (déjà là ou non), sinon un livre nouveau, avec les autres
+   livres de l'auteur. Dans le doute on se tait : une série n'est reconnue que si son nom est
+   dans le titre (ou donné par la source) ET si l'auteur est celui de la série. */
+function tomeDansTitre(texte) {
+  const m = /(?:^|[^a-z0-9])(?:tome|t|vol|volume|n°|no)\.?\s*(\d{1,3})(?![0-9])/.exec(normaliser(texte));
+  return m ? +m[1] : null;
+}
+/* « le tome 2 », « les tomes 1 à 3 », « les tomes 1, 2 et 5 ». */
+function tomesEnClair(numeros) {
+  const n = (numeros || []).filter(x => Number.isInteger(x) && x >= 1 && x < 1e9).sort((a, b) => a - b).filter((x, i, t) => !i || x !== t[i - 1]);
+  if (!n.length) return '';
+  if (n.length === 1) return 'le tome ' + n[0];
+  if (n.length >= 3 && n[n.length - 1] - n[0] === n.length - 1) return 'les tomes ' + n[0] + ' à ' + n[n.length - 1];
+  return 'les tomes ' + n.slice(0, -1).join(', ') + ' et ' + n[n.length - 1];
+}
+function motsDe(s) { return ' ' + normaliser(s).replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+function verdictScan(fiche, livres, series) {
+  const f = fiche || {}, t = titreTri(f.titre), a1 = normaliser((f.auteurs || [])[0]);
+  const deja = t ? (livres || []).filter(l => titreTri(l.titre) === t && normaliser((l.auteurs || [])[0]) === a1) : [];
+  const maison = deja.find(l => l.statut === 'bibliotheque');
+  if (maison) return { type: 'edition', livre: maison };
+  const envie = deja.find(l => l.statut === 'envie');
+  if (envie) return { type: 'envie', livre: envie };
+  const texte = motsDe([f.titre, f.sousTitre, f.serie].join(' '));
+  const se = a1 ? (series || []).find(x => x.cle.length >= 3 && (normaliser(f.serie) === x.cle || texte.indexOf(motsDe(x.cle)) >= 0) &&
+    (x.auteurs || []).some(a => normaliser(a) === a1)) : null;
+  if (se) {
+    const tf = tomeNumero(f.tome);
+    const n = Number.isInteger(tf) && tf >= 1 && tf < 1e9 ? tf : tomeDansTitre((f.titre || '') + ' ' + (f.sousTitre || ''));
+    const eu = n ? se.livres.find(l => tomeNumero(l.tome) === n) : null;
+    return eu ? { type: 'tomeEu', serie: se, tome: n, livre: eu } : { type: 'serie', serie: se, tome: n };
+  }
+  return { type: 'nouveau', autres: a1 ? (livres || []).filter(l => l.statut === 'bibliotheque' && normaliser((l.auteurs || [])[0]) === a1) : [] };
+}
 /* </METIER> */
 
 /* =========================================================================
@@ -2092,7 +2155,9 @@ function dessiner(s, entree) {
   s.el.innerHTML = (def.sansEnTete ? '' : '<div class="sh-hd">' + (def.sansRetour ? '<span style="width:8px"></span>' :
     '<button class="retour" data-act="fermer">' + ico('retour', 22) + (PILE.indexOf(s) > 0 ? 'Retour' : 'Fermer') + '</button>') +
     '<b>' + esc(def.titre(s.etat)) + '</b></div>') +
-    '<div class="sh-bd">' + def.corps(s.etat, s) + '</div>' + (def.pied ? '<div class="sh-pied">' + def.pied(s.etat, s) + '</div>' : '');
+    '<div class="sh-bd">' + def.corps(s.etat, s) + '</div>';
+  const pied = def.pied ? def.pied(s.etat, s) : '';
+  if (pied) s.el.insertAdjacentHTML('beforeend', '<div class="sh-pied">' + pied + '</div>');
   if (def.monte) def.monte(s);
   hydraterPhotos(s.el);
 }
@@ -2171,6 +2236,50 @@ FEUILLES.saisieIsbn = {
 };
 
 /* ---- Résultat d'un ISBN : livre trouvé, déjà connu, introuvable, ou pas de réseau ---- */
+/* v3.5 : bandeau de réponse en tête de la fiche de scan (voir verdictScan). */
+function bandeau(cls, icone, titre, lignes, extra) {
+  const l = (lignes || []).filter(Boolean);
+  return '<div class="verdict ' + cls + '" role="status"><div class="v-tete">' + ico(icone, 22) + '<b>' + esc(titre) + '</b></div>' +
+    (l.length ? '<span>' + l.map(esc).join('<br>') + '</span>' : '') + (extra || '') + '</div>';
+}
+function situationCourte(l) { const s = situationLivre(l, DB); return s === 'Déjà dans votre bibliothèque' ? 'Dans votre bibliothèque' : s; }
+function lectureCourte(l) {
+  const lec = l.lecture || {};
+  if (lec.statut !== 'lu') return lec.statut && l.statut !== 'envie' ? STATUTS_LECTURE[lec.statut] : '';
+  return 'lu' + (lec.luLe ? ' le ' + dateEnClair(lec.luLe) : '') + (lec.note5 ? ' · ' + '★'.repeat(lec.note5) : '');
+}
+/* Miniature du livre déjà là : son édition en gras quand on la connaît, sinon sa situation. */
+function miniLivre(l, texte) {
+  const ed = [l.editeur, l.annee].filter(Boolean).join(' · ');
+  return '<div class="v-livre">' + couv(l, 'c40') + '<span><b>' + esc(ed || texte) + '</b>' + (ed ? '<br>' + esc(texte) : '') + '</span>' +
+    '<button class="lien" data-act="fiche" data-id="' + esc(l.id) + '">Voir</button></div>';
+}
+function bandeTomes(se, n) {
+  const eus = {}; se.livres.forEach(l => { const k = tomeNumero(l.tome); if (Number.isInteger(k) && k >= 1) eus[k] = 1; });
+  const max = Math.max(n || 0, se.total || 0, Math.max.apply(null, Object.keys(eus).map(Number).concat([0])));
+  if (!max || max > 12) return '';
+  let h = ''; for (let i = 1; i <= max; i++) h += '<i class="' + (i === n ? 'ici' : eus[i] ? 'eu' : '') + '">' + i + '</i>';
+  return '<div class="tomes" aria-hidden="true">' + h + '</div>';
+}
+function bandeauConnu(ls) {
+  const lignes = ls.map(l => [situationCourte(l), lectureCourte(l)].filter(Boolean).join(' · ') + (ls.length > 1 ? ' (exemplaire ' + (+l.exemplaire || 1) + ')' : ''));
+  if (ls.some(l => l.statut === 'bibliotheque')) return bandeau('fort', 'ok', 'Vous l’avez déjà', lignes);
+  const v = ls.find(l => l.statut === 'envie');
+  if (v) return bandeau('doux', 'envies', 'Il est sur vos envies', [v.ajouteLe ? 'Ajouté à votre liste le ' + dateEnClair(v.ajouteLe) : '']);
+  if (ls.some(l => l.statut === 'emprunte')) return bandeau('neutre', 'livre', 'Vous l’avez emprunté', lignes);
+  return bandeau('neutre', 'alerte', 'Vous ne l’avez plus', lignes);
+}
+function bandeauTrouve(v) {
+  if (v.type === 'edition') return bandeau('fort', 'alerte', 'Vous l’avez dans une autre édition', [], miniLivre(v.livre, situationCourte(v.livre)));
+  if (v.type === 'envie') return bandeau('doux', 'envies', 'Il est sur vos envies', ['Dans une autre édition'], miniLivre(v.livre, v.livre.ajouteLe ? 'Ajouté le ' + dateEnClair(v.livre.ajouteLe) : 'Sur votre liste d’envies'));
+  if (v.type === 'tomeEu') return bandeau('fort', 'alerte', 'Vous avez déjà le tome ' + v.tome, [v.serie.nom + ', dans une autre édition'], miniLivre(v.livre, situationCourte(v.livre)));
+  const eus = v.type === 'serie' ? tomesEnClair(v.serie.livres.map(l => tomeNumero(l.tome))) : '';
+  if (v.type === 'serie') return bandeau('doux', 'bibliotheque', v.tome ? 'Sans doute le tome ' + v.tome + ' de votre série' : 'Sans doute un livre de votre série',
+    [v.serie.nom + (eus ? ' · vous avez ' + eus : '')], bandeTomes(v.serie, v.tome));
+  const a = v.autres || [];
+  return bandeau('neutre', 'livre', 'Nouveau pour vous', a.length ? [pluriel(a.length, 'autre livre', 'autres livres') + ' de ' + (nomTriDeduit(a[0].auteurs[0]) || a[0].auteurs[0]) + ' chez vous'] : [],
+    a.length ? '<div class="v-couvs" aria-hidden="true">' + a.slice(0, 4).map(l => couv(l, 'c40')).join('') + (a.length > 4 ? '<em>+' + (a.length - 4) + '</em>' : '') + '</div>' : '');
+}
 FEUILLES.resultat = {
   titre: e => e.existants && e.existants.length ? 'Livre déjà connu' : e.chargement ? 'Recherche' : e.erreur ? 'Pas de réponse' : e.fiche ? 'Livre trouvé' : 'Livre introuvable',
   corps: e => {
@@ -2180,10 +2289,10 @@ FEUILLES.resultat = {
          maison se prête ; un livre qu'on n'a pas (envie ou archivé) peut nous être prêté. */
       const libre = ls.find(l => l.statut === 'bibliotheque' && !ligneOuverte(l.id, DB.prets));
       const empruntable = !ls.some(l => l.statut === 'bibliotheque' || ligneOuverte(l.id, DB.prets));
-      return '<div class="fiche-hd">' + couv(l0, 'cf') + '<div><h2>' + esc(l0.titre) + '</h2><p>' + esc(auteursCourts(l0)) + '</p></div></div>' +
-        ls.map(l => '<div class="carte situation' + (l.statut === 'archive' ? ' archive' : '') + '">' + ico('alerte', 20) + '<span>' + esc(situationLivre(l, DB)) +
-          (ls.length > 1 ? ' (exemplaire ' + (+l.exemplaire || 1) + ')' : '') + '</span></div>').join('') +
-        '<div class="pile" style="margin-top:16px">' +
+      return bandeauConnu(ls) +
+        '<div class="fiche-hd">' + couv(l0, 'cf') + '<div><h2>' + esc(l0.titre) + '</h2><p><b>' + esc(auteursCourts(l0)) + '</b>' +
+        ([l0.editeur, l0.annee].filter(Boolean).length ? '<br>' + esc([l0.editeur, l0.annee].filter(Boolean).join(' · ')) : '') + '</p></div></div>' +
+        '<div class="pile" style="margin-top:18px">' +
         ls.map(l => { const o = ligneOuverte(l.id, DB.prets); return o ? boutonIssue(o.pret, l.id, 'rendu', o.pret.sens === 'sortant' ? 'Il est revenu' : 'Rendu au prêteur') : ''; }).join('') +
         (libre ? '<button class="btn p" data-act="preterLivre" data-id="' + esc(libre.id) + '">' + ico('prets', 22) + 'Prêter ce livre</button>' : '') +
         (ls.some(l => l.statut === 'envie') ? '<button class="btn p" data-act="achete" data-id="' + esc(ls.find(l => l.statut === 'envie').id) + '">Je l’ai acheté</button>' : '') +
@@ -2198,8 +2307,8 @@ FEUILLES.resultat = {
         '<div class="pile"><button class="btn p" data-act="manuel" data-isbn="' + esc(e.isbn13) + '">Saisir à la main</button></div>';
     }
     if (e.erreur) {
-      return '<div class="carte situation">' + ico('alerte', 20) + '<span>' + esc(e.erreur) + '</span></div>' +
-        '<p class="doux">Le livre est gardé de côté : il se complétera tout seul depuis l’accueil, quand le réseau reviendra.</p>' +
+      return bandeau('neutre', 'alerte', 'Pas chez vous dans cette édition', [e.erreur]) +
+        '<p class="doux">Les autres éditions et les séries n’ont pas pu être vérifiées. Mis de côté, le livre se complétera tout seul depuis l’accueil, quand le réseau reviendra.</p>' +
         '<div class="pile"><button class="btn p" data-act="deCote" data-v="bibliotheque">Mettre de côté pour la bibliothèque</button>' +
         '<button class="btn s" data-act="deCote" data-v="envie">Mettre de côté pour les envies</button></div>';
     }
@@ -2210,16 +2319,24 @@ FEUILLES.resultat = {
         '<button class="btn s" data-act="manuel" data-isbn="' + esc(e.isbn13) + '">Saisir à la main</button></div>';
     }
     const f = e.fiche;
-    return '<div class="fiche-hd">' + couv(f, 'cf') + '<div><h2>' + esc(f.titre) + '</h2>' + (f.sousTitre ? '<p class="st">' + esc(f.sousTitre) + '</p>' : '') +
+    return (e.verdict ? bandeauTrouve(e.verdict) : '') + '<div class="fiche-hd">' + couv(f, 'cf') + '<div><h2>' + esc(f.titre) + '</h2>' + (f.sousTitre ? '<p class="st">' + esc(f.sousTitre) + '</p>' : '') +
       '<p><b>' + esc(auteursCourts(f) || 'Auteur inconnu') + '</b><br>' + esc([f.editeur, f.annee].filter(Boolean).join(' · ')) + '</p></div></div>' +
       (e.doublonTexte ? '<div class="carte situation">' + ico('alerte', 20) + '<span>' + esc(e.doublonTexte) + '</span></div>' : '') +
       champ('Genre', selectGenre('fiche.genre', f.genre), f.genre ? 'Proposé d’après la base de livres : vous pouvez le changer.' : '') +
+      (e.verdict && e.verdict.type === 'serie' ? '<p class="aide">Série' + (e.verdict.tome ? ' et tome seront remplis' : ' sera remplie') + ' à l’ajout.</p>' : '') +
       '<div class="centre"><button class="lien" data-act="modifierAvant">Corriger la fiche avant de l’ajouter</button></div>';
   },
-  pied: e => e.fiche && e.destination === 'emprunte' ? '<button class="btn p" data-act="ajouterFiche" data-v="emprunte">Ajouter à l’emprunt</button>' :
-    e.fiche && !(e.existants && e.existants.length) ?
-    '<button class="btn p" data-act="ajouterFiche" data-v="' + (e.destination === 'envie' ? 'envie' : 'bibliotheque') + '">' + (e.destination === 'envie' ? 'Ajouter aux envies' : 'Ajouter à la bibliothèque') + '</button>' +
-    '<button class="btn s" data-act="ajouterFiche" data-v="' + (e.destination === 'envie' ? 'bibliotheque' : 'envie') + '">' + (e.destination === 'envie' ? 'Ajouter à la bibliothèque' : 'Ajouter aux envies') + '</button>' : ''
+  pied: e => {
+    /* « Scanner le suivant » : en librairie, on enchaîne les livres sans repasser par l'accueil. */
+    const suivant = e.depuisScan && !e.chargement ? '<button class="lien suivant" data-act="scanSuivant">' + ico('scan', 20) + 'Scanner le suivant</button>' : '';
+    if (e.fiche && e.destination === 'emprunte') return '<button class="btn p" data-act="ajouterFiche" data-v="emprunte">Ajouter à l’emprunt</button>';
+    if (!e.fiche || (e.existants && e.existants.length)) return suivant;
+    const dest = e.destination === 'envie' ? 'envie' : 'bibliotheque', v = e.verdict || {};
+    if (v.type === 'edition' || v.type === 'tomeEu') return '<button class="btn s" data-act="ajouterFiche" data-v="' + dest + '">Ajouter quand même cette édition</button>' + suivant;
+    if (v.type === 'envie') return '<button class="btn p" data-act="acheteEdition" data-id="' + esc(v.livre.id) + '">Je l’ai acheté</button>' + suivant;
+    return '<button class="btn p" data-act="ajouterFiche" data-v="' + dest + '">' + (dest === 'envie' ? 'Ajouter aux envies' : 'Ajouter à la bibliothèque') + '</button>' +
+      '<button class="btn s" data-act="ajouterFiche" data-v="' + (dest === 'envie' ? 'bibliotheque' : 'envie') + '">' + (dest === 'envie' ? 'Ajouter à la bibliothèque' : 'Ajouter aux envies') + '</button>' + suivant;
+  }
 };
 
 /* ---- Recherche par titre ou auteur ---- */
@@ -2993,7 +3110,7 @@ function codeLu(s, code) {
   if (!a.ok) { bip('erreur'); etatScan('<b>' + esc(messageIsbn(a.erreur)) + '</b>', true); return; }
   if (e.preciser) { arreterCamera(); const id = e.preciser; fermer(); preciserEdition(id, a.isbn13); return; }
   if (e.pourPret) { livreScannePourPret(s, a.isbn13); return; }
-  if (e.mode === 'un') { arreterCamera(); bip('ok'); fermer(); traiterIsbn(a.isbn13, e.destination); return; }
+  if (e.mode === 'un') { arreterCamera(); bip('ok'); fermer(); traiterIsbn(a.isbn13, e.destination, true); return; }
   /* Rafale : le doublon (déjà dans l'appli, ou déjà lu dans cette rafale) est signalé et pas
      ajouté (cahier 5.3). */
   e.session.lus++;
@@ -3046,9 +3163,9 @@ function livreScannePourPret(s, isbn13) {
 }
 /* Un livre lu ou tapé, hors rafale : déjà connu (alerte de 5.3), sinon recherche. Pour un livre
    emprunté, l'alerte de doublon n'a pas de sens : on cherche toujours la fiche. */
-function traiterIsbn(isbn13, destination) {
+function traiterIsbn(isbn13, destination, depuisScan) {
   const existants = destination === 'emprunte' ? [] : livresDeIsbn(DB.livres, isbn13).map(l => l.id);
-  const s = ouvrir('resultat', { isbn13: isbn13, existants: existants, destination: destination || 'bibliotheque', chargement: !existants.length });
+  const s = ouvrir('resultat', { isbn13: isbn13, existants: existants, destination: destination || 'bibliotheque', chargement: !existants.length, depuisScan: !!depuisScan });
   if (!existants.length) lancerRechercheIsbn(s);
 }
 async function lancerRechercheIsbn(s) {
@@ -3056,6 +3173,14 @@ async function lancerRechercheIsbn(s) {
   e.chargement = true; e.erreur = ''; e.fiche = null;
   try { e.fiche = await chercherParIsbn(e.isbn13); }
   catch (err) { if (err.reseau !== 'introuvable') e.erreur = messageReseau(err); }
+  /* v3.5 : verdict « l'ai-je déjà ? » ; un tome reconnu remplit la série et le tome de la fiche. */
+  if (e.fiche && e.destination !== 'emprunte') {
+    e.verdict = verdictScan(e.fiche, DB.livres, seriesMaison());
+    if (e.verdict.type === 'serie') {
+      if (!e.fiche.serie) e.fiche.serie = e.verdict.serie.nom;
+      if (!e.fiche.tome && e.verdict.tome) e.fiche.tome = String(e.verdict.tome);
+    }
+  }
   e.chargement = false;
   if (document.body.contains(s.el)) { if (haut() === s) redessiner(s); else dessiner(s, false); }
 }
@@ -3461,6 +3586,24 @@ const ACTIONS = {
     const id = l.couverture.photoId;
     if (save(true) && id) { oublierPhoto(id); photoSupprimer(id).catch(() => {}); }
     fermer(); toast('Livre supprimé.');
+  },
+  scanSuivant: () => {
+    const s = haut(); if (!s || s.type !== 'resultat') return;
+    const dest = s.etat.destination;
+    fermer();
+    ouvrir('scan', { mode: 'un', destination: dest });
+  },
+  /* Envie d'une autre édition achetée : le livre entre avec l'édition scannée et garde ce que
+     l'envie portait (genre, étiquettes, note, lecture, photo) ; l'envie, exaucée, disparaît. */
+  acheteEdition: el => {
+    const e = haut().etat, v = livreDe(el.dataset.id);
+    if (!v || v.statut !== 'envie' || !e.fiche) return;
+    const f = Object.assign({}, e.fiche, { genre: e.fiche.genre || v.genre, etiquettes: v.etiquettes, note: v.note, lecture: v.lecture,
+      serie: e.fiche.serie || v.serie, tome: e.fiche.tome || v.tome }, v.couverture.source === 'photo' ? { couverture: v.couverture } : {});
+    DB.livres = DB.livres.filter(x => x.id !== v.id);
+    const l = creerLivre(f, 'bibliotheque');
+    fermerParcoursAjout();
+    toast('Dans la bibliothèque : ' + l.titre);
   },
   achete: el => {
     const l = livreDe(el.dataset.id); if (!l || l.statut !== 'envie') return;
