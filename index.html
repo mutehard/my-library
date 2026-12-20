@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P760YIT/taT6kic2X/t5dIjOkHrIxxt/SpSw3OCWmQQ='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-njVEFYRP85F/Zqjano/5zLFhPESUYgKwmkQgC4Sn2yU='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v3.6</title>
+<title>My Library v3.7</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -107,6 +107,9 @@ svg { flex: none; }
 .bandeau.pressant b { color: var(--alert); font-weight: 650; }
 .bandeau.pressant .btn.s { background: var(--paper); color: var(--alert); }
 .bandeau .btn { flex: none; }
+.bandeau .boutons { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.lien.discret { color: var(--muted); font-weight: 500; font-size: 15px; }
+.li .tx small.sans { font-style: italic; }
 .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
 .chiffres div { background: var(--paper); border: 0; border-radius: 14px; padding: 12px 4px 10px; text-align: center; box-shadow: var(--ombre); }
 .chiffres b { display: block; font: 400 30px/1.05 var(--fT); color: var(--accentink); }
@@ -352,11 +355,12 @@ button.chiffres:focus-visible { outline: 2px solid var(--accentink); outline-off
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '3.6';
+const VERSION = '3.7';
 /* Quoi de neuf : une note en mots simples (vouvoiement), EN TÊTE, pour chaque version qui
    apporte à l'utilisatrice quelque chose à découvrir ou une nouvelle façon de faire. Rien pour
    une correction discrète ni une retouche d'illustration (v3.2 à v3.4), rien pour la v1.0. */
 const NOUVEAUTES = [
+  { v: '3.7', titre: 'Les vieux livres sans code-barres', texte: 'Sur la fiche d’un livre à l’édition approchée, touchez « Sans code-barres » : l’appli cherche ses éditions dans le catalogue de la BnF, et vous choisissez celle de votre exemplaire. L’historique des prêts, lui, se fait discret : il ne s’ouvre plus que si vous le demandez.' },
   { v: '3.6', titre: 'Scannez vos livres pour préciser leur édition', texte: 'Les livres de votre inventaire portent une édition approchée. Scannez un de vos livres : l’appli le reconnaît et propose « C’est mon exemplaire ». La fiche prend alors le bon éditeur, la bonne année et la bonne couverture, puis « Scanner le suivant » permet d’enchaîner.' },
   { v: '3.5', titre: 'Le scan vous dit si vous l’avez déjà', texte: 'Scannez un livre, en librairie comme chez vous : un bandeau dit tout de suite si vous l’avez déjà, dans une autre édition, s’il est sur vos envies ou s’il complète une de vos séries. Rien n’est ajouté sans votre accord, et « Scanner le suivant » permet d’enchaîner.' },
   { v: '3.1', titre: 'De vraies illustrations', texte: 'Des étagères de vieux livres en haut de l’accueil, une nouvelle icône, et le chat endormi qui vous attend dans les écrans encore vides.' },
@@ -705,6 +709,31 @@ async function chercherParTexte(titre, auteur) {
   catch (e) { if (e.reseau !== 'introuvable') erreur = erreur || e; }
   if (!bnf.length && !ol.length && erreur) throw erreur;
   return bnf.concat(ol).slice(0, 24);
+}
+/* v3.7 : éditions d'une œuvre, pour un livre sans code-barres. La BnF d'abord : elle catalogue
+   les vieilles éditions, ISBN ou pas ; Open Library en relais. Les plus anciennes d'abord. */
+async function chercherEditions(titre, auteur) {
+  let r = [], erreur = null;
+  const qb = requeteBnfTexte(titre, auteur);
+  if (qb) {
+    try { r = resultatsBnf(await appelTexte(urlBnf(qb, 30))); }
+    catch (e) { if (e.reseau !== 'introuvable') erreur = e; }
+  }
+  if (!r.length) {
+    const p = [];
+    if (nettoyerEspaces(titre)) p.push('title=' + encodeURIComponent(nettoyerEspaces(titre)));
+    if (nettoyerEspaces(auteur)) p.push('author=' + encodeURIComponent(nettoyerEspaces(auteur)));
+    try { r = resultatsOpenLibrary(await appelJson(OL_RECHERCHE + '?' + p.join('&') + '&limit=12&fields=title,author_name,first_publish_year,publisher,isbn,cover_i,number_of_pages_median')); }
+    catch (e) { if (e.reseau !== 'introuvable') erreur = erreur || e; }
+  }
+  if (!r.length && erreur) throw erreur;
+  /* Une même édition est souvent cataloguée plusieurs fois (tirages, exemplaires) : une ligne suffit. */
+  const an = f => anneeDe(f.annee) || 9999, vues = {};
+  return r.filter(f => {
+    const k = [normaliser(f.editeur).replace(/[^a-z0-9]/g, ''), anneeDe(f.annee), f.pages || '', f.isbn13 || ''].join('|');
+    if (!(f.editeur || f.annee) || vues[k]) return false;
+    return (vues[k] = true);
+  }).sort((a, b) => an(a) - an(b));
 }
 function messageReseau(e) {
   const t = e && e.reseau;
@@ -1858,7 +1887,7 @@ function verdictScan(fiche, livres, series) {
 let ONGLET = 'accueil';
 const filtresVides = () => ({ genre: '', etiquette: '', aRanger: false, pretes: false, lecture: '' });
 const FILTRES_LECTURE = { a_lire: 'À lire', en_cours: 'En cours', lu: 'Lus', non_lu: 'Non lus' };
-const ETAT_VUES = { accueil: { q: '' }, bibliotheque: { q: '', filtres: filtresVides(), mode: 'livres' }, envies: { q: '', filtres: filtresVides() }, prets: { seg: 'sortant', toutHisto: false } };
+const ETAT_VUES = { accueil: { q: '' }, bibliotheque: { q: '', filtres: filtresVides(), mode: 'livres' }, envies: { q: '', filtres: filtresVides() }, prets: { seg: 'sortant' } };
 const STATUT_VUE = { bibliotheque: 'bibliotheque', envies: 'envie' };
 
 function livreDe(id) { return DB.livres.find(l => l.id === id) || null; }
@@ -2080,7 +2109,9 @@ function cartePret(p) {
   const t = aujourdhui(), d = DB.reglages.delaiSurveillance, clos = pretClos(p), alerte = !clos && pretASurveiller(p, t, d);
   const ouvertes = p.lignes.filter(lg => !lg.issue).length;
   const quand = clos ? 'du ' + dateEnClair(p.datePret) : dureeDepuis(p.datePret, t);
-  const livres = p.lignes.map(lg => { const l = livreDe(lg.livreId); return '<li' + (lg.issue ? ' class="fait"' : '') + '>' + esc(l ? l.titre : 'Livre supprimé') + '</li>'; });
+  /* v3.7 : un prêt en cours ne montre que les livres encore dehors (« 2 revenus » dit le reste) ;
+     un prêt terminé, dans l'historique, les montre tous. */
+  const livres = p.lignes.filter(lg => clos || !lg.issue).map(lg => { const l = livreDe(lg.livreId); return '<li' + (lg.issue ? ' class="fait"' : '') + '>' + esc(l ? l.titre : 'Livre supprimé') + '</li>'; });
   return '<button class="cp' + (alerte ? ' alerte' : clos ? ' clos' : '') + '" data-act="pret" data-id="' + esc(p.id) + '">' +
     '<span class="qui"><b>' + esc(nomDe(p.personneId)) + '</b><small>' + esc(quand) + '</small></span>' +
     '<ul>' + livres.slice(0, 4).join('') + (livres.length > 4 ? '<li>et ' + (livres.length - 4) + ' autres</li>' : '') + '</ul>' +
@@ -2106,13 +2137,12 @@ function listePrets(sens) {
       ? calme('Aucun livre emprunté', 'Notez ici les livres qu’on vous prête : l’appli vous rappellera de les rendre.', 'theiere')
       : calme('Aucun livre prêté', 'Notez chaque prêt : l’appli vous dira quand un livre tarde à revenir.', 'theiere'));
   }
-  const histo = e.toutHisto ? clos : clos.slice(0, 15);
   return bouton +
     (alerte.length ? '<div class="sec">' + (sens === 'entrant' ? 'À rendre' : 'À surveiller') + ' <small>' + alerte.length + '</small></div>' + alerte.map(cartePret).join('') : '') +
     (enCours.length ? '<div class="sec">En cours <small>' + enCours.length + '</small></div>' + enCours.map(cartePret).join('') : '') +
     (!ouverts.length ? '<p class="doux" style="margin-top:14px">' + (sens === 'entrant' ? 'Tous les livres empruntés ont été rendus.' : 'Tous les livres prêtés sont revenus.') + '</p>' : '') +
-    (clos.length ? '<div class="sec">Historique <small>' + clos.length + '</small></div>' + histo.map(cartePret).join('') +
-      (histo.length < clos.length ? '<div class="centre"><button class="lien" data-act="toutHisto">Voir tout l’historique</button></div>' : '') : '');
+    /* v3.7 : l'historique ne s'impose plus ; il s'ouvre à la demande. */
+    lienHistorique(clos.length, 'sens', sens);
 }
 function listePersonnes() {
   const ps = trierPersonnes(DB.personnes);
@@ -2417,7 +2447,10 @@ FEUILLES.fiche = {
           ico(alerte ? 'alerte' : 'prets', 20) + '<span style="flex:1">' + esc(situation) + '</span>' + ico('retour', 18).replace('<svg ', '<svg style="transform:rotate(180deg)" ') + '</button>'
         : '<div class="carte situation' + (l.statut === 'archive' && !(l.archive && l.archive.motif === 'rendu') ? ' archive' : '') + '">' +
           ico(l.statut === 'archive' && !(l.archive && l.archive.motif === 'rendu') ? 'alerte' : 'livre', 20) + '<span>' + esc(situation) + '</span></div>') +
-      (l.editionApprochee ? '<div class="bandeau"><span>Édition approchée : la fiche peut décrire une autre édition que votre exemplaire.</span><button class="btn s mini" data-act="preciser" data-id="' + esc(l.id) + '">Scanner</button></div>' : '') +
+      /* v3.7 : un vieux livre n'a pas de code-barres ; sa fiche se finalise aussi sans scanner. */
+      (l.editionApprochee ? (l.isbn13
+        ? '<div class="bandeau"><span>Édition approchée : la fiche peut décrire une autre édition que votre exemplaire.</span><div class="boutons"><button class="btn s mini" data-act="preciser" data-id="' + esc(l.id) + '">Scanner</button><button class="btn s mini" data-act="sansCode" data-id="' + esc(l.id) + '">Sans code-barres</button></div></div>'
+        : '<div class="bandeau"><span>Fiche à finaliser : choisissez l’édition de votre exemplaire.</span><button class="btn s mini" data-act="sansCode" data-id="' + esc(l.id) + '">Finaliser</button></div>') : '') +
       ((l.genre || (l.etiquettes || []).length) ? '<div class="puces" style="margin-top:12px">' + (l.genre ? '<span class="puce on">' + esc(l.genre) + '</span>' : '') +
         (l.etiquettes || []).map(t => '<span class="puce">' + esc(t) + '</span>').join('') + '</div>' : '<div class="puces" style="margin-top:12px"><span class="puce">Sans genre</span></div>') +
       (l.statut !== 'envie' ? blocLecture(l) : '') +
@@ -2427,12 +2460,6 @@ FEUILLES.fiche = {
       (l.note ? '<div class="sec">Note</div><div class="carte note-main">' + esc(l.note) + '</div>' : '') +
       (l.resume ? '<div class="sec">Résumé</div><div class="carte resume' + (e.resumeOuvert ? '' : ' plie') + '">' + esc(l.resume) + '</div>' +
         (l.resume.length > 280 ? '<button class="lien" data-act="replierResume">' + (e.resumeOuvert ? 'Replier le résumé' : 'Lire tout le résumé') + '</button>' : '') : '') +
-      (histo.length ? '<div class="sec">Prêts <small>' + histo.length + '</small></div><div class="carte">' + histo.map(p => {
-        const lg = p.lignes.find(x => x.livreId === l.id), entrant = p.sens === 'entrant';
-        const fin = !lg.issue ? (entrant ? 'en cours' : 'pas encore revenu') : lg.issue === 'perdu' ? 'perdu' : (entrant ? 'rendu le ' : 'revenu le ') + dateEnClair(lg.le);
-        return '<button class="choix" data-act="pret" data-id="' + esc(p.id) + '"><span style="flex:1"><b>' + esc((entrant ? 'Emprunté à ' : 'Prêté à ') + nomDe(p.personneId)) + '</b><br>' +
-          '<small class="doux">' + esc('le ' + dateEnClair(p.datePret) + ' · ' + fin) + '</small></span>' + ico('retour', 20).replace('<svg ', '<svg style="transform:rotate(180deg)" ') + '</button>';
-      }).join('') + '</div>' : '') +
       '<div class="actions">' +
       (l.statut === 'envie' ? '<button class="btn p" data-act="achete" data-id="' + esc(l.id) + '" style="grid-column:1/-1">Je l’ai acheté</button>' : '') +
       (l.statut === 'bibliotheque' && !o ? '<button class="btn p" data-act="preterLivre" data-id="' + esc(l.id) + '" style="grid-column:1/-1">' + ico('prets', 22) + 'Prêter ce livre</button>' : '') +
@@ -2445,9 +2472,74 @@ FEUILLES.fiche = {
         : peutArchiver(l.id, DB.prets) ? '<button class="btn s" data-act="archiver" data-id="' + esc(l.id) + '">Archiver</button>' : '') +
       (peutSupprimer(l.id, DB.prets) ? '<button class="btn d" data-act="supprimer" data-id="' + esc(l.id) + '">Supprimer</button>' : '') +
       '</div>' +
-      (l.statut !== 'archive' && peutArchiver(l.id, DB.prets) ? '<p class="petit doux" style="margin-top:14px">Archiver : le livre a quitté la maison (donné, vendu, perdu…) ; sa fiche est gardée. Supprimer : seulement pour une erreur de saisie.</p>' : '');
+      (l.statut !== 'archive' && peutArchiver(l.id, DB.prets) ? '<p class="petit doux" style="margin-top:14px">Archiver : le livre a quitté la maison (donné, vendu, perdu…) ; sa fiche est gardée. Supprimer : seulement pour une erreur de saisie.</p>' : '') +
+      /* Le prêt en cours est dit plus haut ; les prêts terminés restent derrière ce lien. */
+      lienHistorique(histo.filter(p => { const lg = p.lignes.find(x => x.livreId === l.id); return lg && lg.issue; }).length, 'livre', l.id);
   }
 };
+/* v3.7 : l'historique des prêts ne s'ouvre qu'à la demande (Guy : « il ne doit pas s'imposer »). */
+function lienHistorique(n, cle, v) {
+  return n ? '<div class="centre" style="margin-top:10px"><button class="lien discret" data-act="historique" data-k="' + cle + '" data-v="' + esc(v) + '">Historique des prêts (' + n + ')</button></div>' : '';
+}
+FEUILLES.historique = {
+  titre: e => e.k === 'personne' ? 'Historique avec ' + nomDe(e.v) : e.k === 'livre' ? 'Prêts de ce livre' : e.v === 'entrant' ? 'Emprunts terminés' : 'Prêts terminés',
+  corps: e => {
+    if (e.k === 'livre') {
+      const l = livreDe(e.v); if (!l) return '';
+      return '<div class="carte">' + pretsDuLivre(l.id, DB.prets).map(p => {
+        const lg = p.lignes.find(x => x.livreId === l.id), entrant = p.sens === 'entrant';
+        if (!lg || !lg.issue) return '';
+        const fin = lg.issue === 'perdu' ? 'perdu' : (entrant ? 'rendu le ' : 'revenu le ') + dateEnClair(lg.le);
+        return '<button class="choix" data-act="pret" data-id="' + esc(p.id) + '"><span style="flex:1"><b>' + esc((entrant ? 'Emprunté à ' : 'Prêté à ') + nomDe(p.personneId)) + '</b><br>' +
+          '<small class="doux">' + esc('le ' + dateEnClair(p.datePret) + ' · ' + fin) + '</small></span>' + ico('retour', 20).replace('<svg ', '<svg style="transform:rotate(180deg)" ') + '</button>';
+      }).join('') + '</div>';
+    }
+    const ps = (e.k === 'personne' ? pretsDeLaPersonne(e.v, DB.prets) : DB.prets.filter(p => p.sens === e.v).sort(parDateDecroissante)).filter(pretClos);
+    return ps.length ? ps.map(cartePret).join('') : '<p class="doux">Aucun prêt terminé.</p>';
+  }
+};
+
+/* ---- v3.7 : livre sans code-barres ----
+   On choisit l'édition de son exemplaire parmi celles du catalogue. Titre et auteurs restent ceux
+   de la fiche (les catalogues les écrivent à leur façon) ; l'ISBN devient celui de l'édition
+   choisie, vide pour un vieux livre : l'ISBN approché était celui d'une autre édition. */
+FEUILLES.sansCode = {
+  titre: () => 'Livre sans code-barres',
+  init: e => { e.chargement = true; },
+  monte: s => { if (s.etat.chargement && !s.etat.lance) { s.etat.lance = true; lancerChercherEditions(s); } },
+  corps: e => {
+    const l = livreDe(e.id);
+    if (!l) return '<p class="doux">Ce livre n’est plus dans l’appli.</p>';
+    const ligne = (f, i) => '<button class="li" data-act="choisirEdition" data-v="' + i + '">' + couv(Object.assign({}, f, { titre: l.titre, auteurs: l.auteurs }), 'c40') +
+      '<span class="tx"><b>' + esc([f.editeur || 'Éditeur inconnu', f.annee].filter(Boolean).join(' · ')) + '</b>' +
+      '<small>' + esc([f.collection, f.pages ? f.pages + ' pages' : ''].filter(Boolean).join(' · ') || f.titre) + '</small>' +
+      '<small class="doux' + (f.isbn13 ? '' : ' sans') + '">' + esc(f.isbn13 ? 'ISBN ' + f.isbn13 : 'Sans ISBN') + '</small></span></button>';
+    return '<div class="fiche-hd">' + couv(l, 'c60') + '<div><h2 style="font-size:24px">' + esc(l.titre) + '</h2><p><b>' + esc(auteursCourts(l) || 'Auteur inconnu') + '</b></p></div></div>' +
+      '<p class="doux">Touchez l’édition de votre exemplaire : l’éditeur et l’année sont souvent sur la page de titre, ou au dos de celle-ci. Si aucune ne correspond, corrigez la fiche à la main.</p>' +
+      (e.chargement ? '<div class="calme"><span class="roue"></span><span>Recherche des éditions…</span></div>' : '') +
+      erreurHtml(e.erreur) +
+      (e.editions ? (e.editions.length ? '<p class="compte">' + esc(pluriel(e.editions.length, 'édition trouvée', 'éditions trouvées')) + ', les plus anciennes d’abord</p><div class="carte">' + e.editions.map(ligne).join('') + '</div>'
+        : '<p class="doux">Aucune édition trouvée dans les catalogues.</p>') : '');
+  },
+  pied: e => e.chargement ? '' : '<button class="btn s" data-act="corrigerSansCode">Corriger la fiche à la main</button>'
+};
+async function lancerChercherEditions(s) {
+  const e = s.etat, l = livreDe(e.id);
+  e.chargement = true; e.erreur = '';
+  try { e.editions = l ? await chercherEditions(l.titre, (l.auteurs || [])[0]) : []; }
+  catch (err) { e.erreur = messageReseau(err) + ' Réessayez plus tard, ou corrigez la fiche à la main.'; e.editions = null; }
+  e.chargement = false;
+  if (document.body.contains(s.el)) redessiner(s);
+}
+function appliquerEditionSansCode(l, f) {
+  ['editeur', 'annee', 'pages', 'langue', 'collection'].forEach(k => { l[k] = f[k] || ''; });
+  if (!l.resume && f.resume) l.resume = f.resume;
+  if (l.couverture.source !== 'photo') l.couverture = f.couverture && f.couverture.url ? f.couverture : { source: '', url: '', photoId: '' };
+  if (!l.genre && f.genre) l.genre = f.genre;
+  l.isbn13 = f.isbn13 || ''; l.isbn10 = f.isbn10 || '';
+  l.editionApprochee = false; l.modifieLe = maintenant();
+  l.exemplaire = 1; if (l.isbn13) l.exemplaire = prochainExemplaire(DB.livres.filter(x => x.id !== l.id), l.isbn13);
+}
 
 /* ---- Livres d'un auteur ---- */
 FEUILLES.auteurLivres = {
@@ -2670,11 +2762,11 @@ FEUILLES.personne = {
       '<div class="sec">Vos livres chez ' + esc(p.nom) + ' <small>' + chez.length + '</small></div>' +
       (chez.length ? '<div class="carte">' + chez.map(livre).join('') + '</div>' : '<p class="doux" style="margin:4px 0">Aucun en ce moment.</p>') +
       (de.length ? '<div class="sec">Prêtés par ' + esc(p.nom) + ' <small>' + de.length + '</small></div><div class="carte">' + de.map(livre).join('') + '</div>' : '') +
-      (histo.length ? '<div class="sec">Historique <small>' + histo.length + '</small></div>' + histo.map(cartePret).join('') : '') +
       '<div class="actions"><button class="btn p" data-act="nouveauPret" data-v="sortant" data-nom="' + esc(p.nom) + '" style="grid-column:1/-1">Prêter un livre à ' + esc(p.nom) + '</button>' +
       '<button class="btn s" data-act="nouveauPret" data-v="entrant" data-nom="' + esc(p.nom) + '">Noter un emprunt</button>' +
       '<button class="btn s" data-act="modifierPersonne" data-id="' + esc(p.id) + '">Modifier</button>' +
-      (peutSupprimerPersonne(p.id, DB.prets) ? '<button class="btn d" data-act="supprimerPersonne" data-id="' + esc(p.id) + '" style="grid-column:1/-1">Retirer du carnet</button>' : '') + '</div>';
+      (peutSupprimerPersonne(p.id, DB.prets) ? '<button class="btn d" data-act="supprimerPersonne" data-id="' + esc(p.id) + '" style="grid-column:1/-1">Retirer du carnet</button>' : '') + '</div>' +
+      lienHistorique(histo.length, 'personne', p.id);
   }
 };
 FEUILLES.personneEdition = {
@@ -3607,6 +3699,27 @@ const ACTIONS = {
   },
   /* L'exemplaire scanné est le livre de la maison : sa fiche prend l'édition déjà trouvée (pas de
      nouvelle recherche), et la feuille devient celle d'un livre connu, prête pour le suivant. */
+  sansCode: el => { if (livreDe(el.dataset.id)) ouvrir('sansCode', { id: el.dataset.id }); },
+  choisirEdition: el => {
+    const s = haut(), e = s.etat, l = livreDe(e.id), f = e.editions && e.editions[+el.dataset.v];
+    if (!l || !f) return;
+    const avant = JSON.parse(JSON.stringify(l));
+    appliquerEditionSansCode(l, f);
+    if (!save(true)) { Object.keys(l).forEach(k => delete l[k]); Object.assign(l, avant); return; }
+    fermer();
+    toast('Fiche finalisée : ' + [l.editeur, l.annee].filter(Boolean).join(', ') + '.');
+  },
+  /* Aucune édition ne correspond : la fiche garde ses informations, perd l'ISBN approché (celui
+     d'une autre édition) et s'ouvre en modification pour l'éditeur et l'année. */
+  corrigerSansCode: () => {
+    const s = haut(), l = livreDe(s.etat.id);
+    if (!l) return;
+    const avant = { isbn13: l.isbn13, isbn10: l.isbn10, editionApprochee: l.editionApprochee, exemplaire: l.exemplaire, modifieLe: l.modifieLe };
+    l.isbn13 = ''; l.isbn10 = ''; l.editionApprochee = false; l.exemplaire = 1; l.modifieLe = maintenant();
+    if (!save(true)) { Object.assign(l, avant); return; }
+    fermer();
+    ouvrir('edition', { mode: 'modifier', id: l.id, f: formDepuisLivre(l) });
+  },
   monExemplaire: el => {
     const s = haut(), e = s.etat, l = livreDe(el.dataset.id);
     if (!l || !e.fiche) return;
@@ -3740,10 +3853,10 @@ const ACTIONS = {
   voirNouveautes: () => ouvrir('nouveautes', { notes: NOUVEAUTES.slice(0, 5) }),
   nouveautesVues: () => fermer(),
   /* Prêts et emprunts (lot 2) */
-  voirPrets: el => { ONGLET = 'prets'; ETAT_VUES.prets.seg = el.dataset.v || 'sortant'; ETAT_VUES.prets.toutHisto = false; fermerTout(); $('#vue').scrollTop = 0; rendreVues(); },
+  voirPrets: el => { ONGLET = 'prets'; ETAT_VUES.prets.seg = el.dataset.v || 'sortant'; fermerTout(); $('#vue').scrollTop = 0; rendreVues(); },
   voirPersonnes: () => { ONGLET = 'prets'; ETAT_VUES.prets.seg = 'personnes'; fermerTout(); $('#vue').scrollTop = 0; rendreVues(); },
-  segPrets: el => { ETAT_VUES.prets.seg = el.dataset.v; ETAT_VUES.prets.toutHisto = false; $('#vue').scrollTop = 0; rendreVues(); },
-  toutHisto: () => { ETAT_VUES.prets.toutHisto = true; rendreVues(); },
+  segPrets: el => { ETAT_VUES.prets.seg = el.dataset.v; $('#vue').scrollTop = 0; rendreVues(); },
+  historique: el => ouvrir('historique', { k: el.dataset.k, v: el.dataset.v }),
   nouveauPrets: () => { const sg = ETAT_VUES.prets.seg; if (sg === 'personnes') ACTIONS.nouvellePersonne(); else ouvrir('pretEdition', { mode: 'nouveau', sens: sg }); },
   nouveauPret: el => ouvrir('pretEdition', { mode: 'nouveau', sens: el.dataset.v, nom: el.dataset.nom || '' }),
   /* Lot 3 : lecture, séries, statistiques */
