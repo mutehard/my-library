@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-njVEFYRP85F/Zqjano/5zLFhPESUYgKwmkQgC4Sn2yU='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rHgIH2Y8l7pszXJvsQNSA/yJkZ5H5MJWXuxAx+nfXvE='; style-src 'unsafe-inline'; img-src 'self' data: blob: https://books.google.com https://*.googleusercontent.com https://covers.openlibrary.org https://archive.org https://*.archive.org; media-src blob: mediastream:; manifest-src blob: data:; connect-src 'self' https://www.googleapis.com https://openlibrary.org https://catalogue.bnf.fr https://api.groq.com; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Library v3.7</title>
+<title>My Library v4.0</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -355,11 +355,12 @@ button.chiffres:focus-visible { outline: 2px solid var(--accentink); outline-off
    aucune autre clé. Aucune image ici : les photos de couverture vont dans IndexedDB.
    Le chargement a lieu au démarrage (section 6), une fois le métier défini : c'est
    assainirBase() qui le valide, comme une restauration. */
-const VERSION = '3.7';
+const VERSION = '4.0';
 /* Quoi de neuf : une note en mots simples (vouvoiement), EN TÊTE, pour chaque version qui
    apporte à l'utilisatrice quelque chose à découvrir ou une nouvelle façon de faire. Rien pour
    une correction discrète ni une retouche d'illustration (v3.2 à v3.4), rien pour la v1.0. */
 const NOUVEAUTES = [
+  { v: '4.0', titre: 'Des livres comme celui-ci', texte: 'Sur la fiche d’un livre, un nouveau bouton propose des lectures qui lui ressemblent : d’abord vos livres pas encore lus du même auteur, de la même série ou du même genre, puis des livres à découvrir suggérés par une IA, que vous pouvez ajouter à vos envies d’un geste.' },
   { v: '3.7', titre: 'Les vieux livres sans code-barres', texte: 'Sur la fiche d’un livre à l’édition approchée, touchez « Sans code-barres » : l’appli cherche ses éditions dans le catalogue de la BnF, et vous choisissez celle de votre exemplaire. L’historique des prêts, lui, se fait discret : il ne s’ouvre plus que si vous le demandez.' },
   { v: '3.6', titre: 'Scannez vos livres pour préciser leur édition', texte: 'Les livres de votre inventaire portent une édition approchée. Scannez un de vos livres : l’appli le reconnaît et propose « C’est mon exemplaire ». La fiche prend alors le bon éditeur, la bonne année et la bonne couverture, puis « Scanner le suivant » permet d’enchaîner.' },
   { v: '3.5', titre: 'Le scan vous dit si vous l’avez déjà', texte: 'Scannez un livre, en librairie comme chez vous : un bandeau dit tout de suite si vous l’avez déjà, dans une autre édition, s’il est sur vos envies ou s’il complète une de vos séries. Rien n’est ajouté sans votre accord, et « Scanner le suivant » permet d’enchaîner.' },
@@ -651,6 +652,31 @@ function appelSource(url, format) {
   return p;
 }
 function appelJson(url) { return appelSource(url, 'json'); }
+/* ---- Lot 4 : Groq (cahier 5.14) ----
+   Modèle le plus capable du catalogue de Groq le 20 décembre 2026 (documentation lue au début du
+   lot) : seul endroit à changer s'il disparaît. N'envoie que ce que construit requeteSuggestions. */
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const GROQ_MODELE = 'openai/gpt-oss-120b';
+async function demanderSuggestions(l) {
+  const cle = DB.ia && DB.ia.cle;
+  if (!cle) throw erreurReseau('cle');
+  if (navigator.onLine === false) throw erreurReseau('reseau');
+  const ctl = new AbortController(), minuterie = setTimeout(() => ctl.abort(), 30000);
+  try {
+    const r = await fetch(GROQ_URL, { method: 'POST', signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+      headers: { 'Authorization': 'Bearer ' + cle, 'Content-Type': 'application/json' },
+      body: JSON.stringify(requeteSuggestions(l.titre, (l.auteurs || [])[0] || '', GROQ_MODELE)) });
+    if (r.status === 401 || r.status === 403) throw erreurReseau('cle');
+    if (r.status === 429) throw erreurReseau('quota');
+    if (!r.ok) throw erreurReseau('reseau');
+    const o = lireSuggestions(await r.json());
+    if (!o.ok) throw erreurReseau('reponse');
+    return o.suggestions;
+  } catch (e) {
+    if (e && e.reseau) throw e;
+    throw erreurReseau(e && e.name === 'AbortError' ? 'delai' : 'reseau');
+  } finally { clearTimeout(minuterie); }
+}
 function appelTexte(url) { return appelSource(url, 'texte'); }
 function urlBnf(requete, nombre) {
   return BNF_SRU + '?version=1.2&operation=searchRetrieve&query=' + encodeURIComponent(requete) + '&recordSchema=dublincore&maximumRecords=' + nombre;
@@ -1572,7 +1598,7 @@ function baseVide(maintenant) {
   return { schema: 1, livres: [], auteurs: {}, personnes: [], prets: [], aCompleter: [], series: {},
     reglages: { genres: GENRES_DEPART.slice(), delaiSurveillance: 90, vue: 'liste', tri: 'auteur' },
     sauvegarde: { derniereLe: '', modifsDepuis: 0, premiereModifNonSauveeLe: '' },
-    nouveautesVues: '', accueilFait: false, creeLe: maintenant || '' };
+    nouveautesVues: '', accueilFait: false, creeLe: maintenant || '', ia: { cle: '' } };
 }
 /* Valide et complète une base (chargement, restauration). Les fiches illisibles sont
    écartées, les références cassées signalées : { base, erreurs }. */
@@ -1631,6 +1657,8 @@ function assainirBase(brut, maintenant) {
   b.nouveautesVues = String(brut.nouveautesVues || '');
   b.accueilFait = !!brut.accueilFait;
   b.creeLe = String(brut.creeLe || maintenant || '');
+  /* Lot 4 : clé Groq tapée par Guy dans les Réglages ; jamais exportée (contenuSauvegarde). */
+  b.ia = { cle: cleIaValide(brut.ia && brut.ia.cle) };
   return { base: b, erreurs: erreurs };
 }
 
@@ -1659,6 +1687,7 @@ function sauvegardeFaite(sauv, maintenantIso) {
 function contenuSauvegarde(db, photos, maintenantIso, version) {
   const d = JSON.parse(JSON.stringify(db));
   delete d.nouveautesVues;
+  delete d.ia;   /* cahier 5.14 : la clé Groq ne va jamais dans une sauvegarde */
   return { format: FORMAT_SAUVEGARDE, version: 1, appVersion: version || '', creeLe: maintenantIso, donnees: d, photos: photos || {} };
 }
 /* Restauration : validation complète AVANT de toucher à quoi que ce soit (cahier 5.12).
@@ -1679,6 +1708,7 @@ function validerSauvegarde(obj, maintenantIso) {
   const utiles = {};
   r.base.livres.forEach(l => { if (l.couverture.photoId) utiles[l.couverture.photoId] = photos[l.couverture.photoId]; });
   r.base.accueilFait = true;
+  r.base.ia = { cle: '' };   /* une sauvegarde n'apporte jamais de clé (5.14) */
   const compte = st => r.base.livres.filter(l => l.statut === st).length;
   return { ok: true, base: r.base, photos: utiles, resume: { livres: compte('bibliotheque'), envies: compte('envie'),
     archives: compte('archive'), prets: r.base.prets.length, photos: Object.keys(utiles).length, du: String(obj.creeLe || '').slice(0, 10) } };
@@ -1878,6 +1908,107 @@ function verdictScan(fiche, livres, series) {
     return eu ? { type: 'tomeEu', serie: se, tome: n, livre: eu } : { type: 'serie', serie: se, tome: n };
   }
   return { type: 'nouveau', autres: a1 ? (livres || []).filter(l => l.statut === 'bibliotheque' && normaliser((l.auteurs || [])[0]) === a1) : [] };
+}
+
+/* ---- 5.14 Suggestions de lecture (lot 4) ----
+   Choix de Guy : Groq, et SEULS le titre et le premier auteur du livre de la fiche partent vers
+   l'IA. Tout le reste (ce qu'elle a lu, possède, souhaite) se décide ici, sur l'iPhone. */
+function cleIaValide(cle) {
+  const c = String(cle == null ? '' : cle).trim();
+  return /^[\x21-\x7e]{20,200}$/.test(c) ? c : '';
+}
+function motsAuteur(a) { return normaliser(a).split(/[^a-z0-9]+/).filter(Boolean); }
+/* Même auteur malgré les écritures (« Hugo », « Victor Hugo », « Alain-Fournier ») : même
+   dernier mot, ou tous les mots du plus court présents dans le plus long. */
+function memeAuteur(a, b) {
+  const x = motsAuteur(a), y = motsAuteur(b);
+  if (!x.length || !y.length) return false;
+  if (x[x.length - 1] === y[y.length - 1]) return true;
+  const [c, l] = x.length <= y.length ? [x, y] : [y, x];
+  return c.every(m => l.indexOf(m) >= 0);
+}
+function memeAuteurQue(auteur, auteurs) { return (auteurs || []).some(a => memeAuteur(auteur, a)); }
+/* Même titre : égal sans article, casse ni accents, ou égal une fois le sous-titre retiré
+   (« Le Lion : roman » = « Le Lion »). Jamais par simple début (« Mémoire » ≠ « Mémoire des Highlands »). */
+function titrePrincipal(t) { return String(t || '').split(/\s+[-–—]\s+|[:;(]/)[0]; }
+function memeTitre(a, b) {
+  const x = titreTri(a), y = titreTri(b);
+  return !!x && !!y && (x === y || titreTri(titrePrincipal(a)) === titreTri(titrePrincipal(b)));
+}
+function requeteSuggestions(titre, auteur, modele) {
+  const t = nettoyerEspaces(titre).slice(0, 300), a = nettoyerEspaces(auteur).slice(0, 200);
+  const ligne = { type: 'object', additionalProperties: false, required: ['titre', 'auteur', 'pourquoi'],
+    properties: { titre: { type: 'string' }, auteur: { type: 'string' }, pourquoi: { type: 'string' } } };
+  return {
+    model: modele,
+    messages: [
+      { role: 'system', content: 'Vous êtes un libraire francophone très cultivé. On vous donne un livre qu’une lectrice a aimé. ' +
+        'Proposez 8 livres qui pourraient lui plaire : des livres réels, qui existent, disponibles en français (écrits ou traduits), ' +
+        'd’auteurs variés (au plus deux du même auteur que le livre donné), jamais le livre donné lui-même. ' +
+        'Pour chacun : le titre exact de l’édition française, l’auteur sous la forme « Prénom Nom », ' +
+        'et une phrase de moins de 25 mots, qui vouvoie la lectrice, sur ce qui rapproche ce livre de celui qu’elle a aimé. ' +
+        'N’inventez jamais un livre : en cas de doute, choisissez-en un autre. Répondez en JSON.' },
+      { role: 'user', content: 'Livre aimé : « ' + t + ' »' + (a ? ', de ' + a : '') + '.' }
+    ],
+    response_format: { type: 'json_schema', json_schema: { name: 'suggestions', strict: true, schema: {
+      type: 'object', additionalProperties: false, required: ['suggestions'],
+      properties: { suggestions: { type: 'array', items: ligne } } } } },
+    max_completion_tokens: 4000
+  };
+}
+/* Réponse de Groq (format chat completions) : { ok, suggestions } ; 8 au plus, sans doublon. */
+function lireSuggestions(rep) {
+  let o = null;
+  try { o = JSON.parse(rep.choices[0].message.content); } catch (e) { return { ok: false, suggestions: [] }; }
+  if (!o || !Array.isArray(o.suggestions)) return { ok: false, suggestions: [] };
+  const vus = {}, out = [];
+  o.suggestions.forEach(x => {
+    if (!x || typeof x !== 'object' || out.length >= 8) return;
+    const titre = nettoyerEspaces(x.titre).slice(0, 300), auteur = nettoyerEspaces(x.auteur).slice(0, 200);
+    const k = titreTri(titre);
+    if (!k || vus[k]) return;
+    vus[k] = 1;
+    out.push({ titre: titre, auteur: auteur, pourquoi: nettoyerEspaces(x.pourquoi).slice(0, 200) });
+  });
+  return { ok: true, suggestions: out };
+}
+function estLu(l) { return !!(l.lecture && l.lecture.statut === 'lu'); }
+/* Chaque suggestion confrontée à la base : déjà lue (retirée), chez elle non lue, sur sa liste
+   d'envies, ou à découvrir. Un livre archivé non lu a quitté la maison : à découvrir. */
+function rapprocherSuggestions(suggestions, livres, source) {
+  const out = { chezVous: [], decouvrir: [] };
+  (suggestions || []).forEach(sg => {
+    if (source && memeTitre(sg.titre, source.titre)) return;
+    const ls = (livres || []).filter(l => (!source || l.id !== source.id) && memeTitre(sg.titre, l.titre) &&
+      (!sg.auteur || !(l.auteurs || []).length || memeAuteurQue(sg.auteur, l.auteurs)));
+    if (ls.some(estLu)) return;
+    const ici = ls.find(l => l.statut === 'bibliotheque' || l.statut === 'emprunte');
+    if (ici) { out.chezVous.push({ livre: ici, suggestion: sg }); return; }
+    const envie = ls.find(l => l.statut === 'envie');
+    out.decouvrir.push({ suggestion: sg, envie: envie || null });
+  });
+  return out;
+}
+/* « Chez vous, pas encore lu » : sans IA ni réseau. Même auteur, puis même série (le tome
+   suivant d'abord), puis même genre ; 8 au plus. */
+function chezVousPasLu(source, livres) {
+  const pris = {}, out = [];
+  const candidats = (livres || []).filter(l => l.statut === 'bibliotheque' && l.id !== source.id && !estLu(l));
+  const ajouter = (ls, raison) => ls.forEach(l => { if (out.length < 8 && !pris[l.id]) { pris[l.id] = 1; out.push({ livre: l, raison: raison }); } });
+  const parTitre = (a, b) => titreTri(a.titre) < titreTri(b.titre) ? -1 : titreTri(a.titre) > titreTri(b.titre) ? 1 : 0;
+  /* tomeNumero : -1 sans tome, 1e9 pour un tome non numérique (« HS »). */
+  const serie = normaliser(source.serie), tome = tomeNumero(source.tome), connu = t => t >= 0 && t < 1e9;
+  const rangTome = l => { const t = tomeNumero(l.tome); return !connu(t) ? 1e6 : connu(tome) && t > tome ? t - tome : 1e3 + t; };
+  ajouter(candidats.filter(l => (source.auteurs || []).some(a => memeAuteurQue(a, l.auteurs)))
+    .sort((a, b) => (normaliser(a.serie) === serie && serie ? rangTome(a) : 2e6) - (normaliser(b.serie) === serie && serie ? rangTome(b) : 2e6) || parTitre(a, b)), 'Même auteur');
+  if (serie) ajouter(candidats.filter(l => normaliser(l.serie) === serie).sort((a, b) => rangTome(a) - rangTome(b) || parTitre(a, b)), 'Même série');
+  if (source.genre) ajouter(candidats.filter(l => l.genre === source.genre).sort(parTitre), 'Même genre');
+  return out;
+}
+/* Parmi les fiches d'un catalogue, celle de la suggestion : même auteur et même titre. */
+function ficheDeSuggestion(sg, fiches) {
+  const ok = (fiches || []).filter(f => memeTitre(sg.titre, f.titre) && (!sg.auteur || memeAuteurQue(sg.auteur, f.auteurs)));
+  return ok.find(f => titreTri(f.titre) === titreTri(sg.titre)) || ok[0] || null;   /* le titre exact d'abord */
 }
 /* </METIER> */
 
@@ -2464,6 +2595,7 @@ FEUILLES.fiche = {
       (l.statut === 'envie' ? '<button class="btn p" data-act="achete" data-id="' + esc(l.id) + '" style="grid-column:1/-1">Je l’ai acheté</button>' : '') +
       (l.statut === 'bibliotheque' && !o ? '<button class="btn p" data-act="preterLivre" data-id="' + esc(l.id) + '" style="grid-column:1/-1">' + ico('prets', 22) + 'Prêter ce livre</button>' : '') +
       (o ? boutonIssue(o.pret, l.id, 'rendu', o.pret.sens === 'sortant' ? 'Il est revenu' : 'Rendu au prêteur', 'p', 'grid-column:1/-1') : '') +
+      (l.statut !== 'archive' ? '<button class="btn s" data-act="suggestions" data-id="' + esc(l.id) + '" style="grid-column:1/-1">Des livres comme celui-ci</button>' : '') +
       '<button class="btn s" data-act="modifier" data-id="' + esc(l.id) + '">Modifier</button>' +
       '<button class="btn s" data-act="photo" data-id="' + esc(l.id) + '">' + (photo ? 'Autre photo' : 'Photographier') + '</button>' +
       ((l.auteurs || [])[0] ? '<button class="btn s" data-act="nomTri" data-id="' + esc(l.id) + '">Nom de tri</button>' : '') +
@@ -2540,6 +2672,83 @@ function appliquerEditionSansCode(l, f) {
   l.editionApprochee = false; l.modifieLe = maintenant();
   l.exemplaire = 1; if (l.isbn13) l.exemplaire = prochainExemplaire(DB.livres.filter(x => x.id !== l.id), l.isbn13);
 }
+
+/* ---- Lot 4 : suggestions de lecture (cahier 5.14) ----
+   « Chez vous, pas encore lu » se calcule sur l'iPhone ; « À découvrir » vient de Groq, qui ne
+   reçoit que le titre et le premier auteur. Rien n'est enregistré : rouvrir relance la demande. */
+const MESSAGES_IA = {
+  cle: 'Groq refuse la clé enregistrée. Vérifiez-la dans les Réglages.',
+  quota: 'Groq demande de patienter (trop de demandes). Réessayez dans une minute.',
+  delai: 'Groq n’a pas répondu à temps. Réessayez un peu plus tard.',
+  reponse: 'La réponse de l’IA était illisible. Réessayez.',
+  reseau: 'Pas de connexion à Internet, ou Groq est injoignable.'
+};
+FEUILLES.suggestions = {
+  titre: () => 'Des livres comme celui-ci',
+  init: e => { e.chargement = !!(DB.ia && DB.ia.cle); e.fiches = {}; },
+  monte: s => { if (s.etat.chargement && !s.etat.lance) { s.etat.lance = true; lancerSuggestions(s); } },
+  corps: e => {
+    const l = livreDe(e.id);
+    if (!l) return '<p class="doux">Ce livre n’est plus dans l’appli.</p>';
+    const rap = rapprocherSuggestions(e.suggestions || [], DB.livres, l);
+    const ici = chezVousPasLu(l, DB.livres), vus = {};
+    ici.forEach(x => { vus[x.livre.id] = 1; });
+    rap.chezVous.forEach(x => { if (!vus[x.livre.id]) { vus[x.livre.id] = 1; ici.push({ livre: x.livre, raison: '' }); } });
+    const ia = {}; rap.chezVous.forEach(x => { ia[x.livre.id] = x.suggestion; });
+    const ligneIci = x => '<button class="li" data-act="fiche" data-id="' + esc(x.livre.id) + '">' + couv(x.livre, 'c40') + '<span class="tx"><b>' + esc(x.livre.titre) + '</b>' +
+      '<small>' + esc([auteursCourts(x.livre), x.raison].filter(Boolean).join(' · ')) + '</small>' +
+      (ia[x.livre.id] ? '<small class="ok">Suggéré aussi par l’IA' + (ia[x.livre.id].pourquoi ? ' : ' + esc(ia[x.livre.id].pourquoi) : '') + '</small>' : '') + '</span></button>';
+    const ligneNeuf = (x, i) => {
+      const sg = x.suggestion, f = e.fiches[titreTri(sg.titre)];
+      const vue = Object.assign({}, f || {}, { titre: sg.titre, auteurs: sg.auteur ? [sg.auteur] : [] });
+      const etat = x.envie ? '<small class="ok">Sur votre liste</small>' : f === false ? '<small class="doux sans">Pas trouvé dans les catalogues</small>' : f ? '' : '<small class="doux">Vérification dans les catalogues…</small>';
+      return '<button class="li" data-act="suggestionNeuve" data-v="' + i + '"' + (x.envie ? ' data-id="' + esc(x.envie.id) + '"' : '') + '>' + couv(vue, 'c40') + '<span class="tx"><b>' + esc(sg.titre) + '</b>' +
+        '<small>' + esc([sg.auteur, f && f.editeur, f && f.annee].filter(Boolean).join(' · ')) + '</small>' +
+        (sg.pourquoi ? '<small>' + esc(sg.pourquoi) + '</small>' : '') + etat + '</span></button>';
+    };
+    e.neufs = rap.decouvrir;
+    return '<p class="doux" style="margin-top:0">D’après « ' + esc(l.titre) + ' »' + (auteursCourts(l) ? ', de ' + esc(auteursCourts(l)) : '') + '.</p>' +
+      (ici.length ? '<div class="sec">Chez vous, pas encore lu <small>' + ici.length + '</small></div><div class="carte">' + ici.map(ligneIci).join('') + '</div>' : '') +
+      '<div class="sec">À découvrir</div>' +
+      (!(DB.ia && DB.ia.cle) ? '<p class="doux">Ajoutez une clé Groq dans les Réglages pour avoir des suggestions de l’IA.</p><div class="centre"><button class="lien" data-act="cleIa">Ajouter une clé Groq</button></div>'
+        : e.chargement ? '<div class="calme"><span class="roue"></span><span>L’IA cherche des idées…</span></div>'
+        : e.erreur ? erreurHtml(e.erreur) + '<div class="centre"><button class="lien" data-act="relancerSuggestions">Réessayer</button></div>'
+        : rap.decouvrir.length ? '<p class="compte">Touchez un livre pour l’ajouter à vos envies.</p><div class="carte">' + rap.decouvrir.map(ligneNeuf).join('') + '</div>'
+        : '<p class="doux">Toutes les idées de l’IA sont déjà chez vous ou lues.</p>');
+  }
+};
+async function lancerSuggestions(s) {
+  const e = s.etat, l = livreDe(e.id), vivant = () => document.body.contains(s.el);
+  e.chargement = true; e.erreur = ''; e.suggestions = null; e.fiches = {};
+  try { e.suggestions = l ? await demanderSuggestions(l) : []; }
+  catch (err) { e.erreur = MESSAGES_IA[err.reseau] || MESSAGES_IA.reseau; }
+  e.chargement = false;
+  if (!vivant()) return;
+  redessiner(s);
+  /* Une IA peut inventer un livre : chaque idée à découvrir est cherchée dans les catalogues. */
+  for (const x of rapprocherSuggestions(e.suggestions || [], DB.livres, l).decouvrir) {
+    if (!vivant()) return;
+    if (x.envie) continue;
+    let f = false;
+    try { f = ficheDeSuggestion(x.suggestion, await chercherParTexte(x.suggestion.titre, x.suggestion.auteur)) || false; } catch (err) { f = false; }
+    e.fiches[titreTri(x.suggestion.titre)] = f;
+    if (vivant() && haut() === s) redessiner(s);
+  }
+}
+FEUILLES.cleIa = {
+  titre: () => 'Clé Groq',
+  init: e => { e.cle = ''; },
+  corps: e => {
+    const c = DB.ia && DB.ia.cle;
+    return '<p>La clé permet à l’appli de demander des suggestions de lecture à l’IA de Groq. Seuls le titre et l’auteur du livre ouvert lui sont envoyés.</p>' +
+      '<p class="petit doux">La clé reste sur cet iPhone : elle ne va jamais dans une sauvegarde, et une restauration ne l’efface pas.</p>' +
+      (c ? '<div class="carte" style="padding:12px 14px;margin-bottom:12px"><p style="margin:0">Clé enregistrée, finissant par <b>' + esc(c.slice(-4)) + '</b>.</p>' +
+        '<div class="centre"><button class="lien" data-act="effacerCleIa">Effacer la clé</button></div></div>' : '') +
+      champ(c ? 'Remplacer par une autre clé' : 'Clé Groq', entree('cle', e.cle, 'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" data-entree="enregistrerCleIa"'),
+        'Elle se crée sur console.groq.com, rubrique API Keys, et commence par « gsk_ ».') + erreurHtml(e.erreur);
+  },
+  pied: () => '<button class="btn p" data-act="enregistrerCleIa">Enregistrer</button>'
+};
 
 /* ---- Livres d'un auteur ---- */
 FEUILLES.auteurLivres = {
@@ -2904,6 +3113,8 @@ FEUILLES.reglages = {
       '<div class="sec">Prêts</div><div class="carte">' +
       ligneReglage('delai', 'Délai de surveillance', DB.reglages.delaiSurveillance + ' jours, pour un prêt sans date de retour') +
       ligneReglage('voirPersonnes', 'Carnet de personnes', DB.personnes.length ? pluriel(DB.personnes.length, 'personne') : 'Vide') + '</div>' +
+      '<div class="sec">Suggestions de lecture</div><div class="carte">' +
+      ligneReglage('cleIa', 'Clé Groq', DB.ia && DB.ia.cle ? 'Enregistrée (finit par ' + DB.ia.cle.slice(-4) + ')' : 'Aucune : pas de suggestions de l’IA') + '</div>' +
       '<div class="sec">Stockage</div><dl class="carte infos"><dt>Stockage protégé</dt><dd id="stProtege">…</dd><dt>Place occupée</dt><dd id="stPlace">…</dd>' +
       '<dt>Livres</dt><dd>' + DB.livres.length + '</dd></dl>' +
       '<div class="sec">L’appli</div><div class="carte">' +
@@ -3450,6 +3661,7 @@ async function appliquerRestauration(r) {
   try {
     for (const id of Object.keys(r.photos)) { await photoEcrire(id, base64VersBlob(r.photos[id])); ecrites.push(id); }
     DB = r.base;
+    DB.ia = ancien.ia;   /* cahier 5.14 : une restauration n'efface pas la clé Groq */
     DB.nouveautesVues = VERSION;
     sauvegardeFaite(DB.sauvegarde, r.resume.du ? r.resume.du + 'T12:00:00.000Z' : maintenant());
     if (!save(false)) throw new Error('ecriture');
@@ -3699,6 +3911,32 @@ const ACTIONS = {
   },
   /* L'exemplaire scanné est le livre de la maison : sa fiche prend l'édition déjà trouvée (pas de
      nouvelle recherche), et la feuille devient celle d'un livre connu, prête pour le suivant. */
+  suggestions: el => { if (livreDe(el.dataset.id)) ouvrir('suggestions', { id: el.dataset.id }); },
+  relancerSuggestions: () => { const s = haut(); if (s && s.type === 'suggestions') lancerSuggestions(s).then(() => {}); redessiner(); },
+  suggestionNeuve: el => {
+    if (el.dataset.id && livreDe(el.dataset.id)) { ouvrir('fiche', { id: el.dataset.id }); return; }
+    const e = haut().etat, x = e.neufs && e.neufs[+el.dataset.v];
+    if (!x) return;
+    const f = e.fiches[titreTri(x.suggestion.titre)];
+    if (f) {
+      const fiche = JSON.parse(JSON.stringify(f)), deja = fiche.isbn13 ? livresDeIsbn(DB.livres, fiche.isbn13) : [];
+      ouvrir('resultat', { isbn13: fiche.isbn13, fiche: fiche, destination: 'envie', existants: [],
+        doublonTexte: deja.length ? situationLivre(deja[0], DB) + ' : un nouvel exemplaire sera ajouté.' : '' });
+      return;
+    }
+    const v = formDepuisLivre(ficheVide());
+    v.titre = x.suggestion.titre; v.auteurs = x.suggestion.auteur;
+    ouvrir('edition', { mode: 'nouveau', f: v, destination: 'envie' });
+  },
+  cleIa: () => ouvrir('cleIa'),
+  enregistrerCleIa: () => {
+    const s = haut(), c = cleIaValide(s.etat.cle);
+    if (!c) { s.etat.erreur = 'Cette clé ne semble pas complète : collez-la en entier, sans espace.'; redessiner(); return; }
+    DB.ia = { cle: c };
+    if (!save(false)) return;
+    fermer(); toast('Clé Groq enregistrée.');
+  },
+  effacerCleIa: () => { DB.ia = { cle: '' }; save(false); redessiner(); toast('Clé Groq effacée.'); },
   sansCode: el => { if (livreDe(el.dataset.id)) ouvrir('sansCode', { id: el.dataset.id }); },
   choisirEdition: el => {
     const s = haut(), e = s.etat, l = livreDe(e.id), f = e.editions && e.editions[+el.dataset.v];
